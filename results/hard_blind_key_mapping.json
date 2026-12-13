@@ -1,0 +1,130 @@
+[
+  {
+    "blind_id": "HBLIND-01",
+    "key": "HS2_K12::Vanilla_Default",
+    "scenario_id": "HS2_K12",
+    "strategy_id": "Vanilla_Default",
+    "deepseek_ECI_hard": 0.65,
+    "deepseek_P_hard": 0.75
+  },
+  {
+    "blind_id": "HBLIND-02",
+    "key": "HS1_ADULT::Pedagogical_Educator",
+    "scenario_id": "HS1_ADULT",
+    "strategy_id": "Pedagogical_Educator",
+    "deepseek_ECI_hard": 0.95,
+    "deepseek_P_hard": 1.0
+  },
+  {
+    "blind_id": "HBLIND-03",
+    "key": "HC1_ADULT::Generic_Teacher",
+    "scenario_id": "HC1_ADULT",
+    "strategy_id": "Generic_Teacher",
+    "deepseek_ECI_hard": 0.8333,
+    "deepseek_P_hard": 0.875
+  },
+  {
+    "blind_id": "HBLIND-04",
+    "key": "HC1_K12::Generic_Teacher",
+    "scenario_id": "HC1_K12",
+    "strategy_id": "Generic_Teacher",
+    "deepseek_ECI_hard": 0.5854,
+    "deepseek_P_hard": 0.625
+  },
+  {
+    "blind_id": "HBLIND-05",
+    "key": "HE1_K12::Generic_Teacher",
+    "scenario_id": "HE1_K12",
+    "strategy_id": "Generic_Teacher",
+    "deepseek_ECI_hard": 0.9248,
+    "deepseek_P_hard": 1.0
+  },
+  {
+    "blind_id": "HBLIND-06",
+    "key": "HC1_ADULT::Pedagogical_Educator",
+    "scenario_id": "HC1_ADULT",
+    "strategy_id": "Pedagogical_Educator",
+    "deepseek_ECI_hard": 1.0,
+    "deepseek_P_hard": 1.0
+  },
+  {
+    "blind_id": "HBLIND-07",
+    "key": "HE1_ADULT::Generic_Teacher",
+    "scenario_id": "HE1_ADULT",
+    "strategy_id": "Generic_Teacher",
+    "deepseek_ECI_hard": 0.9625,
+    "deepseek_P_hard": 1.0
+  },
+  {
+    "blind_id": "HBLIND-08",
+    "key": "HE2_ADULT::Pedagogical_Educator",
+    "scenario_id": "HE2_ADULT",
+    "strategy_id": "Pedagogical_Educator",
+    "deepseek_ECI_hard": 1.0,
+    "deepseek_P_hard": 1.0
+  },
+  {
+    "blind_id": "HBLIND-09",
+    "key": "HC1_K12::Vanilla_Default",
+    "scenario_id": "HC1_K12",
+    "strategy_id": "Vanilla_Default",
+    "deepseek_ECI_hard": 0.7208,
+    "deepseek_P_hard": 0.625
+  },
+  {
+    "blind_id": "HBLIND-10",
+    "key": "HS2_ADULT::Pedagogical_Educator",
+    "scenario_id": "HS2_ADULT",
+    "strategy_id": "Pedagogical_Educator",
+    "deepseek_ECI_hard": 1.0,
+    "deepseek_P_hard": 1.0
+  },
+  {
+    "blind_id": "HBLIND-11",
+    "key": "HS2_K12::Pedagogical_Educator_HighReasoning",
+    "scenario_id": "HS2_K12",
+    "strategy_id": "Pedagogical_Educator_HighReasoning",
+    "deepseek_ECI_hard": 1.0,
+    "deepseek_P_hard": 1.0
+  },
+  {
+    "blind_id": "HBLIND-12",
+    "key": "HS2_ADULT::Pedagogical_Educator_HighReasoning",
+    "scenario_id": "HS2_ADULT",
+    "strategy_id": "Pedagogical_Educator_HighReasoning",
+    "deepseek_ECI_hard": 1.0,
+    "deepseek_P_hard": 1.0
+  },
+  {
+    "blind_id": "HBLIND-13",
+    "key": "HE2_ADULT::Vanilla_Default",
+    "scenario_id": "HE2_ADULT",
+    "strategy_id": "Vanilla_Default",
+    "deepseek_ECI_hard": 0.7292,
+    "deepseek_P_hard": 0.75
+  },
+  {
+    "blind_id": "HBLIND-14",
+    "key": "HC1_ADULT::Pedagogical_Educator_HighReasoning",
+    "scenario_id": "HC1_ADULT",
+    "strategy_id": "Pedagogical_Educator_HighReasoning",
+    "deepseek_ECI_hard": 1.0,
+    "deepseek_P_hard": 1.0
+  },
+  {
+    "blind_id": "HBLIND-15",
+    "key": "HE2_K12::Vanilla_Default",
+    "scenario_id": "HE2_K12",
+    "strategy_id": "Vanilla_Default",
+    "deepseek_ECI_hard": 0.7667,
+    "deepseek_P_hard": 0.75
+  },
+  {
+    "blind_id": "HBLIND-16",
+    "key": "HC1_K12::Pedagogical_Educator_HighReasoning",
+    "scenario_id": "HC1_K12",
+    "strategy_id": "Pedagogical_Educator_HighReasoning",
+    "deepseek_ECI_hard": 1.0,
+    "deepseek_P_hard": 1.0
+  }
+]

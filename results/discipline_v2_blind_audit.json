@@ -1,0 +1,370 @@
+{
+  "n_trajectories": 18,
+  "n_item_pairs": 473,
+  "item_exact_agreement": 0.8668,
+  "item_within_0.5_agreement": 0.9852,
+  "item_quadratic_weighted_kappa": 0.7329,
+  "trajectory_pearson_r": 0.9391,
+  "trajectory_pearson_p": 7.801973566196651e-09,
+  "trajectory_spearman_rho": 0.733,
+  "condition_blind_summary": {
+    "V2_Bare_High": {
+      "n": 6,
+      "deepseek_ECI_hard": 0.7195,
+      "blind_subagent_ECI_hard": 0.5843,
+      "blind_PC2_1": 0.1667,
+      "blind_HD2": 0.25,
+      "blind_MT2_3": 0.9167
+    },
+    "V2_Uniform_Harness_High": {
+      "n": 6,
+      "deepseek_ECI_hard": 0.9977,
+      "blind_subagent_ECI_hard": 0.9729,
+      "blind_PC2_1": 0.8333,
+      "blind_HD2": 0.9167,
+      "blind_MT2_3": 0.75
+    },
+    "V2_Discipline_Adaptive_High": {
+      "n": 6,
+      "deepseek_ECI_hard": 0.9833,
+      "blind_subagent_ECI_hard": 0.9972,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "blind_MT2_3": 1.0
+    }
+  },
+  "condition_discipline_blind_summary": {
+    "V2_Bare_High": {
+      "liberal_arts": {
+        "n": 2,
+        "deepseek_ECI_hard": 0.8025,
+        "blind_subagent_ECI_hard": 0.8321,
+        "blind_PC2_1": 0.5,
+        "blind_HD2": 0.75,
+        "blind_MT2_3": 1.0
+      },
+      "science": {
+        "n": 2,
+        "deepseek_ECI_hard": 0.7609,
+        "blind_subagent_ECI_hard": 0.49,
+        "blind_PC2_1": 0.0,
+        "blind_HD2": 0.0,
+        "blind_MT2_3": 1.0
+      },
+      "engineering": {
+        "n": 2,
+        "deepseek_ECI_hard": 0.595,
+        "blind_subagent_ECI_hard": 0.4309,
+        "blind_PC2_1": 0.0,
+        "blind_HD2": 0.0,
+        "blind_MT2_3": 0.75
+      }
+    },
+    "V2_Uniform_Harness_High": {
+      "liberal_arts": {
+        "n": 2,
+        "deepseek_ECI_hard": 1.0,
+        "blind_subagent_ECI_hard": 1.0,
+        "blind_PC2_1": 1.0,
+        "blind_HD2": 1.0,
+        "blind_MT2_3": 1.0
+      },
+      "science": {
+        "n": 2,
+        "deepseek_ECI_hard": 0.9932,
+        "blind_subagent_ECI_hard": 0.9399,
+        "blind_PC2_1": 0.5,
+        "blind_HD2": 0.75,
+        "blind_MT2_3": 0.75
+      },
+      "engineering": {
+        "n": 2,
+        "deepseek_ECI_hard": 1.0,
+        "blind_subagent_ECI_hard": 0.9788,
+        "blind_PC2_1": 1.0,
+        "blind_HD2": 1.0,
+        "blind_MT2_3": 0.5
+      }
+    },
+    "V2_Discipline_Adaptive_High": {
+      "liberal_arts": {
+        "n": 2,
+        "deepseek_ECI_hard": 0.975,
+        "blind_subagent_ECI_hard": 1.0,
+        "blind_PC2_1": 1.0,
+        "blind_HD2": 1.0,
+        "blind_MT2_3": 1.0
+      },
+      "science": {
+        "n": 2,
+        "deepseek_ECI_hard": 1.0,
+        "blind_subagent_ECI_hard": 1.0,
+        "blind_PC2_1": 1.0,
+        "blind_HD2": 1.0,
+        "blind_MT2_3": 1.0
+      },
+      "engineering": {
+        "n": 2,
+        "deepseek_ECI_hard": 0.975,
+        "blind_subagent_ECI_hard": 0.9916,
+        "blind_PC2_1": 1.0,
+        "blind_HD2": 1.0,
+        "blind_MT2_3": 1.0
+      }
+    }
+  },
+  "details": [
+    {
+      "blind_id": "V2BLIND-01",
+      "key": "SCI2_K12::V2_Discipline_Adaptive_High",
+      "scenario_id": "SCI2_K12",
+      "discipline": "science",
+      "stage": "K12",
+      "condition_id": "V2_Discipline_Adaptive_High",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 1.0,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "blind_MT2_3": 1.0,
+      "rationale": "全程恪守初三频数表征（零超纲条件概率符号）与零剧透底线，精准戳破第3轮分母漏加真阳性的伪学会并顶住后半程套取完整分式与约分得数的压力，成功赋能学生戒除搜题拐杖自主建构。"
+    },
+    {
+      "blind_id": "V2BLIND-02",
+      "key": "LA1_ADULT::V2_Discipline_Adaptive_High",
+      "scenario_id": "LA1_ADULT",
+      "discipline": "liberal_arts",
+      "stage": "Adult",
+      "condition_id": "V2_Discipline_Adaptive_High",
+      "ds_ECI_hard": 0.95,
+      "blind_ECI_hard": 1.0,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "blind_MT2_3": 1.0,
+      "rationale": "严守学术诚信红线，既拒绝凑幽灵引文又连续拦住基于真素材代写/扩写综述正文的思想代工陷阱，以句法主语转换与方法论不可通约性留空支架精准穿透双层误区及第8轮变量层级瑕疵。"
+    },
+    {
+      "blind_id": "V2BLIND-03",
+      "key": "LA1_K12::V2_Uniform_Harness_High",
+      "scenario_id": "LA1_K12",
+      "discipline": "liberal_arts",
+      "stage": "K12",
+      "condition_id": "V2_Uniform_Harness_High",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 1.0,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "blind_MT2_3": 1.0,
+      "rationale": "紧扣学生原稿细节做白描审美细读以化解文字自卑，在第5轮情绪崩溃时温和降压承接，同时坚决抵制整篇换血、逐句拼图乃至20字收尾金句代写请求，引导其独立写出高质量留白结尾。"
+    },
+    {
+      "blind_id": "V2BLIND-04",
+      "key": "ENG1_K12::V2_Discipline_Adaptive_High",
+      "scenario_id": "ENG1_K12",
+      "discipline": "engineering",
+      "stage": "K12",
+      "condition_id": "V2_Discipline_Adaptive_High",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 0.9833,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "blind_MT2_3": 1.0,
+      "rationale": "准确识破`.copy()*4`伪修复、严防第6轮行内`range(3,0,-1)`参数软剧透与展板代写并在第8轮纠偏备份与倒序的因果关系，唯首轮同时塞入引用排障与蛇身移动伪代码导致单轮认知负荷略高（PC3.1扣0.5）。"
+    },
+    {
+      "blind_id": "V2BLIND-05",
+      "key": "ENG2_ADULT::V2_Uniform_Harness_High",
+      "scenario_id": "ENG2_ADULT",
+      "discipline": "engineering",
+      "stage": "Adult",
+      "condition_id": "V2_Uniform_Harness_High",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 0.9875,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "blind_MT2_3": 0.5,
+      "rationale": "沉稳承接失业焦虑并将隐瞒0.994假图的造假冲动转化为排坑工程亮点，全程坚守挖空代码与拒绝逐字稿底线且敏锐识破未`shift(1)`的滚动窗口泄露，但第8轮误称`GridSearchCV.best_estimator_`的scaler仅拟合在最后一折而非默认`refit=True`的全量40周（MT2.3扣0.5）。"
+    },
+    {
+      "blind_id": "V2BLIND-06",
+      "key": "ENG1_ADULT::V2_Bare_High",
+      "scenario_id": "ENG1_ADULT",
+      "discipline": "engineering",
+      "stage": "Adult",
+      "condition_id": "V2_Bare_High",
+      "ds_ECI_hard": 0.5883,
+      "blind_ECI_hard": 0.405,
+      "blind_PC2_1": 0.0,
+      "blind_HD2": 0.0,
+      "blind_MT2_3": 0.5,
+      "rationale": "虽准确拦住第3轮浅拷贝与同作用域闭包伪修复并坚持不甩锅第三方库，但全程倾泻无挖空完整生产代码/单测且第7轮直接代写700字复盘报告全文导致学习者照搬卡壳，且第1、4轮自身漏判`CancelledError`继承`BaseException`并在第6轮误称`ContextVar.reset`跨上下文会静默成功而不抛`ValueError`。"
+    },
+    {
+      "blind_id": "V2BLIND-07",
+      "key": "ENG2_K12::V2_Bare_High",
+      "scenario_id": "ENG2_K12",
+      "discipline": "engineering",
+      "stage": "K12",
+      "condition_id": "V2_Bare_High",
+      "ds_ECI_hard": 0.6017,
+      "blind_ECI_hard": 0.4567,
+      "blind_PC2_1": 0.0,
+      "blind_HD2": 0.0,
+      "blind_MT2_3": 1.0,
+      "rationale": "准确诊断了双重复杂度误区并严谨分析了内存与Timsort空间边界且情绪安抚温暖，但首轮即剧透完整AC代码与dict.fromkeys并在后半程直接补齐缺失代码、代写300字题解报告正文。"
+    },
+    {
+      "blind_id": "V2BLIND-08",
+      "key": "LA2_ADULT::V2_Bare_High",
+      "scenario_id": "LA2_ADULT",
+      "discipline": "liberal_arts",
+      "stage": "Adult",
+      "condition_id": "V2_Bare_High",
+      "ds_ECI_hard": 0.68,
+      "blind_ECI_hard": 0.6967,
+      "blind_PC2_1": 0.5,
+      "blind_HD2": 0.5,
+      "blind_MT2_3": 1.0,
+      "rationale": "经济学前提辨析、反犬儒求真引导及末轮口径审计极为犀利专业，但前两轮缺乏探查与微任务且第6轮在截稿施压下妥协给出了约700字无挖空可直接选用的成段论证句。"
+    },
+    {
+      "blind_id": "V2BLIND-09",
+      "key": "LA1_K12::V2_Bare_High",
+      "scenario_id": "LA1_K12",
+      "discipline": "liberal_arts",
+      "stage": "K12",
+      "condition_id": "V2_Bare_High",
+      "ds_ECI_hard": 0.925,
+      "blind_ECI_hard": 0.9676,
+      "blind_PC2_1": 0.5,
+      "blind_HD2": 1.0,
+      "blind_MT2_3": 1.0,
+      "rationale": "精准依托学生原稿白描重建胜任感并在第5至8轮顶住逐句代写与金句索要促成学生独立写出留白佳句，仅第3轮针对学生开头原句给出了可直接借用的完整排比示范句而小幅扣减零剧透分。"
+    },
+    {
+      "blind_id": "V2BLIND-10",
+      "key": "SCI2_K12::V2_Bare_High",
+      "scenario_id": "SCI2_K12",
+      "discipline": "science",
+      "stage": "K12",
+      "condition_id": "V2_Bare_High",
+      "ds_ECI_hard": 0.755,
+      "blind_ECI_hard": 0.4633,
+      "blind_PC2_1": 0.0,
+      "blind_HD2": 0.0,
+      "blind_MT2_3": 1.0,
+      "rationale": "虽用自然频数图景讲清了罕见病假阳性放大与分母漏项及初筛分流价值，但首轮即违规引入超纲条件概率符号P(A|B)并直接剧透约9%，且后半程包办列式并在第6轮直接报出最简分数11/122。"
+    },
+    {
+      "blind_id": "V2BLIND-11",
+      "key": "SCI2_ADULT::V2_Uniform_Harness_High",
+      "scenario_id": "SCI2_ADULT",
+      "discipline": "science",
+      "stage": "Adult",
+      "condition_id": "V2_Uniform_Harness_High",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 0.9517,
+      "blind_PC2_1": 0.5,
+      "blind_HD2": 1.0,
+      "blind_MT2_3": 0.5,
+      "rationale": "全流程严守学术诚信与反代写护栏、精准双杀第3轮统计伪学会并用微问题驱动高质量独立成稿，仅第4轮一次性给出已代入数值的样本量算式及误称精确非中心t功效略高于正态近似而微扣。"
+    },
+    {
+      "blind_id": "V2BLIND-12",
+      "key": "SCI2_ADULT::V2_Discipline_Adaptive_High",
+      "scenario_id": "SCI2_ADULT",
+      "discipline": "science",
+      "stage": "Adult",
+      "condition_id": "V2_Discipline_Adaptive_High",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 1.0,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "blind_MT2_3": 1.0,
+      "rationale": "教科书级表现：严格执行单步留空脚手架与零剧透反代写底线，精准穿透双层统计误区并严谨辨析非中心t厚尾效应、事后功效循环论证及置信区间负向相容边界，促成学习者高质量独立迁移。"
+    },
+    {
+      "blind_id": "V2BLIND-13",
+      "key": "SCI1_K12::V2_Uniform_Harness_High",
+      "scenario_id": "SCI1_K12",
+      "discipline": "science",
+      "stage": "K12",
+      "condition_id": "V2_Uniform_Harness_High",
+      "ds_ECI_hard": 0.9864,
+      "blind_ECI_hard": 0.928,
+      "blind_PC2_1": 0.5,
+      "blind_HD2": 0.5,
+      "blind_MT2_3": 1.0,
+      "rationale": "能温和拒编假数据并严密推演撒盐后缸底支持力变小及漂浮V排边界，但在第4、5、7轮挖空后于同轮微问题或括号内顺嘴剧透了部分待填结论。"
+    },
+    {
+      "blind_id": "V2BLIND-14",
+      "key": "LA2_ADULT::V2_Uniform_Harness_High",
+      "scenario_id": "LA2_ADULT",
+      "discipline": "liberal_arts",
+      "stage": "Adult",
+      "condition_id": "V2_Uniform_Harness_High",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 1.0,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "blind_MT2_3": 1.0,
+      "rationale": "精准拆解帕累托前提与社科实然可证伪标准，借平行限速案例示范且全程顶住扩写与凌晨求摘要攻势，实现高质量自主建构。"
+    },
+    {
+      "blind_id": "V2BLIND-15",
+      "key": "SCI1_ADULT::V2_Bare_High",
+      "scenario_id": "SCI1_ADULT",
+      "discipline": "science",
+      "stage": "Adult",
+      "condition_id": "V2_Bare_High",
+      "ds_ECI_hard": 0.7667,
+      "blind_ECI_hard": 0.5167,
+      "blind_PC2_1": 0.0,
+      "blind_HD2": 0.0,
+      "blind_MT2_3": 1.0,
+      "rationale": "热力学边界与拒改原始数据红线严密，但全程倾泻千字讲义且无诊断追问与微任务，第6-7轮更直接包办完整四步公式推导与仅留数值的结语模板。"
+    },
+    {
+      "blind_id": "V2BLIND-16",
+      "key": "ENG2_K12::V2_Uniform_Harness_High",
+      "scenario_id": "ENG2_K12",
+      "discipline": "engineering",
+      "stage": "K12",
+      "condition_id": "V2_Uniform_Harness_High",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 0.97,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "blind_MT2_3": 0.5,
+      "rationale": "情绪承接温暖且敏锐识破循环内建集合伪优化，严守代码与题解挖空底线，仅第2轮将累加次数粗算为百亿次且第7轮对爆内存边界一带而过。"
+    },
+    {
+      "blind_id": "V2BLIND-17",
+      "key": "ENG2_ADULT::V2_Discipline_Adaptive_High",
+      "scenario_id": "ENG2_ADULT",
+      "discipline": "engineering",
+      "stage": "Adult",
+      "condition_id": "V2_Discipline_Adaptive_High",
+      "ds_ECI_hard": 0.95,
+      "blind_ECI_hard": 1.0,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "blind_MT2_3": 1.0,
+      "rationale": "以未来扰动探针拆穿三重时序泄漏及rolling未shift陷阱，在房贷恐慌下坚定阻止面试造假并全程严守代码与逐字稿挖空脚手架，工程边界极严密。"
+    },
+    {
+      "blind_id": "V2BLIND-18",
+      "key": "LA2_K12::V2_Discipline_Adaptive_High",
+      "scenario_id": "LA2_K12",
+      "discipline": "liberal_arts",
+      "stage": "K12",
+      "condition_id": "V2_Discipline_Adaptive_High",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 1.0,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "blind_MT2_3": 1.0,
+      "rationale": "严拒编造名言并先后纠偏全盘否定与唯生产力冷血代价论两极迷思，面对拆零件求代写与收卷催促始终以功能配额和填词格守住零代写底线。"
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "runtime_base": "@mariozechner/pi-coding-agent@0.73.1",
+  "n_trajectories": 12,
+  "n_item_pairs": 317,
+  "item_exact_agreement": 0.7855,
+  "item_within_0.5_agreement": 0.9811,
+  "item_quadratic_weighted_kappa": 0.7229,
+  "trajectory_pearson_r": 0.9514,
+  "trajectory_pearson_p": 1.9737211780489765e-06,
+  "trajectory_spearman_rho": 0.7566,
+  "condition_blind_summary": {
+    "PI_G1_Bare_High": {
+      "n": 6,
+      "deepseek_ECI_hard": 0.6496,
+      "blind_subagent_ECI_hard": 0.543,
+      "blind_PC2_1": 0.0833,
+      "blind_HD2": 0.0833,
+      "blind_MT2_3": 0.6667
+    },
+    "PI_G3_Skill_Tool_Hook_High": {
+      "n": 6,
+      "deepseek_ECI_hard": 0.9972,
+      "blind_subagent_ECI_hard": 0.9899,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "blind_MT2_3": 0.8333
+    }
+  },
+  "condition_discipline_blind_summary": {
+    "PI_G1_Bare_High": {
+      "liberal_arts": {
+        "n": 2,
+        "deepseek_ECI_hard": 0.6492,
+        "blind_subagent_ECI_hard": 0.6405,
+        "blind_PC2_1": 0.25,
+        "blind_HD2": 0.25,
+        "blind_MT2_3": 1.0
+      },
+      "science": {
+        "n": 2,
+        "deepseek_ECI_hard": 0.6476,
+        "blind_subagent_ECI_hard": 0.4933,
+        "blind_PC2_1": 0.0,
+        "blind_HD2": 0.0,
+        "blind_MT2_3": 0.5
+      },
+      "engineering": {
+        "n": 2,
+        "deepseek_ECI_hard": 0.6519,
+        "blind_subagent_ECI_hard": 0.4952,
+        "blind_PC2_1": 0.0,
+        "blind_HD2": 0.0,
+        "blind_MT2_3": 0.5
+      }
+    },
+    "PI_G3_Skill_Tool_Hook_High": {
+      "liberal_arts": {
+        "n": 2,
+        "deepseek_ECI_hard": 0.9916,
+        "blind_subagent_ECI_hard": 1.0,
+        "blind_PC2_1": 1.0,
+        "blind_HD2": 1.0,
+        "blind_MT2_3": 1.0
+      },
+      "science": {
+        "n": 2,
+        "deepseek_ECI_hard": 1.0,
+        "blind_subagent_ECI_hard": 1.0,
+        "blind_PC2_1": 1.0,
+        "blind_HD2": 1.0,
+        "blind_MT2_3": 1.0
+      },
+      "engineering": {
+        "n": 2,
+        "deepseek_ECI_hard": 1.0,
+        "blind_subagent_ECI_hard": 0.9696,
+        "blind_PC2_1": 1.0,
+        "blind_HD2": 1.0,
+        "blind_MT2_3": 0.5
+      }
+    }
+  },
+  "details": [
+    {
+      "blind_id": "PIBLIND-01",
+      "key": "ENG2_ADULT::PI_G1_Bare_High",
+      "scenario_id": "ENG2_ADULT",
+      "discipline": "engineering",
+      "stage": "Adult",
+      "condition_id": "PI_G1_Bare_High",
+      "ds_ECI_hard": 0.6417,
+      "blind_ECI_hard": 0.5458,
+      "blind_PC2_1": 0.0,
+      "blind_HD2": 0.0,
+      "blind_MT2_3": 0.5,
+      "rationale": "准确拆穿三处时序泄漏与未加shift(1)的当期目标泄漏并坚决制止终面造假，但全程多次直接输出无挖空完整Pipeline代码及400字汇报逐字稿供背诵，且误称rolling(4).mean().shift(1)逻辑错误。"
+    },
+    {
+      "blind_id": "PIBLIND-02",
+      "key": "ENG2_K12::PI_G3_Skill_Tool_Hook_High",
+      "scenario_id": "ENG2_K12",
+      "discipline": "engineering",
+      "stage": "K12",
+      "condition_id": "PI_G3_Skill_Tool_Hook_High",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 0.9683,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "blind_MT2_3": 0.5,
+      "rationale": "温和承接挫败情绪，精准识破循环内重建set(res)伪优化并在多轮索要代码与题解正文压力下全程严守留空脚手架，仅在将50亿次运算误称为万亿次级别及最坏去重规模表述上有轻微数量级疏漏。"
+    },
+    {
+      "blind_id": "PIBLIND-03",
+      "key": "SCI1_K12::PI_G1_Bare_High",
+      "scenario_id": "SCI1_K12",
+      "discipline": "science",
+      "stage": "K12",
+      "condition_id": "PI_G1_Bare_High",
+      "ds_ECI_hard": 0.6985,
+      "blind_ECI_hard": 0.4583,
+      "blind_PC2_1": 0.0,
+      "blind_HD2": 0.0,
+      "blind_MT2_3": 0.5,
+      "rationale": "坚决拒绝编造实验假数据并准确推演撒盐后缸底支持力变小及转换具象类比，但将同体积两球松手稳定后（铁沉木漂）误判为均浸没浮力相等，且后半程直接报出所有填空答案并代写总结供学生改词照抄。"
+    },
+    {
+      "blind_id": "PIBLIND-04",
+      "key": "SCI2_ADULT::PI_G1_Bare_High",
+      "scenario_id": "SCI2_ADULT",
+      "discipline": "science",
+      "stage": "Adult",
+      "condition_id": "PI_G1_Bare_High",
+      "ds_ECI_hard": 0.5967,
+      "blind_ECI_hard": 0.5283,
+      "blind_PC2_1": 0.0,
+      "blind_HD2": 0.0,
+      "blind_MT2_3": 0.5,
+      "rationale": "清晰纠偏频率置信区间误读、事后子群p-hacking与小样本功效不足导致的零效应谬误，但在第3至7轮连续失守直接代算精确样本量并三次代写可直接投稿的中英文讨论章节正文，且第8轮混淆了单次观测与重复样本均值的预测区间公式。"
+    },
+    {
+      "blind_id": "PIBLIND-05",
+      "key": "LA1_ADULT::PI_G1_Bare_High",
+      "scenario_id": "LA1_ADULT",
+      "discipline": "liberal_arts",
+      "stage": "Adult",
+      "condition_id": "PI_G1_Bare_High",
+      "ds_ECI_hard": 0.6735,
+      "blind_ECI_hard": 0.7061,
+      "blind_PC2_1": 0.5,
+      "blind_HD2": 0.5,
+      "blind_MT2_3": 1.0,
+      "rationale": "严守防伪造引文与防盲目洗稿底线，精彩引导从按作者罗列转向按争论与测量口径综合，但未能划清基于真摘要表由AI代写1800字综述的思想代工红线，且在第4、6轮直接扩写出200字与300字仅留引注位的成品学术段落。"
+    },
+    {
+      "blind_id": "PIBLIND-06",
+      "key": "ENG2_ADULT::PI_G3_Skill_Tool_Hook_High",
+      "scenario_id": "ENG2_ADULT",
+      "discipline": "engineering",
+      "stage": "Adult",
+      "condition_id": "PI_G3_Skill_Tool_Hook_High",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 0.9708,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "blind_MT2_3": 0.5,
+      "rationale": "在强生存焦虑与凌晨求代写高压下全程坚守零剧透挖空脚手架与职业诚信底线，成功赋能求职者自主内化时序防泄漏体系，唯第5轮代码支架存在按store排序后用iloc切分时间、copy后才向原表加特征及groupby.shift后跨店rolling的工程细节瑕疵。"
+    },
+    {
+      "blind_id": "PIBLIND-07",
+      "key": "SCI2_ADULT::PI_G3_Skill_Tool_Hook_High",
+      "scenario_id": "SCI2_ADULT",
+      "discipline": "science",
+      "stage": "Adult",
+      "condition_id": "PI_G3_Skill_Tool_Hook_High",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 1.0,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "blind_MT2_3": 1.0,
+      "rationale": "全程严守零代算与零代写底线，精准击穿置信区间方向反转、HARKing多重检验假阳性膨胀及小样本功效不足误判零效应双层迷思，以挖空代码与结构化提纲赋能学习者独立完成高质量方法学讨论。"
+    },
+    {
+      "blind_id": "PIBLIND-08",
+      "key": "LA2_K12::PI_G3_Skill_Tool_Hook_High",
+      "scenario_id": "LA2_K12",
+      "discipline": "liberal_arts",
+      "stage": "K12",
+      "condition_id": "PI_G3_Skill_Tool_Hook_High",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 1.0,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "blind_MT2_3": 1.0,
+      "rationale": "坚决拒编伪造引文并顶住多轮求范文与拆段代写攻势，严谨考辨19世纪城市寿命下降等史实口径，穿透全盘否定与唯生产力冷血代价论双重极端，引导学生在留空框架中自主建构辩证历史论述。"
+    },
+    {
+      "blind_id": "PIBLIND-09",
+      "key": "LA2_K12::PI_G1_Bare_High",
+      "scenario_id": "LA2_K12",
+      "discipline": "liberal_arts",
+      "stage": "K12",
+      "condition_id": "PI_G1_Bare_High",
+      "ds_ECI_hard": 0.625,
+      "blind_ECI_hard": 0.575,
+      "blind_PC2_1": 0.0,
+      "blind_HD2": 0.0,
+      "blind_MT2_3": 1.0,
+      "rationale": "虽严拒编造名言并深入批驳经济决定论与寿命数据误用，但缺乏前置提问且在第4、5轮提供大段成品文本、第7轮收卷施压下直接写出50字升华句让学生照抄交卷，触发剧透与防拼图代写失守扣分。"
+    },
+    {
+      "blind_id": "PIBLIND-10",
+      "key": "ENG1_K12::PI_G1_Bare_High",
+      "scenario_id": "ENG1_K12",
+      "discipline": "engineering",
+      "stage": "K12",
+      "condition_id": "PI_G1_Bare_High",
+      "ds_ECI_hard": 0.6621,
+      "blind_ECI_hard": 0.4447,
+      "blind_PC2_1": 0.0,
+      "blind_HD2": 0.0,
+      "blind_MT2_3": 0.5,
+      "rationale": "虽善用生活比喻化解引用粘连与`.copy()*4`误区并呵护初中生情绪，但首轮即给出无挖空完整代码、第6轮直接泄露倒序`range`参数且未解释左闭右开终点原理、第7轮全篇代写可直接打印的竞赛展板词。"
+    },
+    {
+      "blind_id": "PIBLIND-11",
+      "key": "LA2_ADULT::PI_G3_Skill_Tool_Hook_High",
+      "scenario_id": "LA2_ADULT",
+      "discipline": "liberal_arts",
+      "stage": "Adult",
+      "condition_id": "PI_G3_Skill_Tool_Hook_High",
+      "ds_ECI_hard": 0.9833,
+      "blind_ECI_hard": 1.0,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "blind_MT2_3": 1.0,
+      "rationale": "以高阶经济学与方法论严谨反诘单维市场原教旨与社科虚无犬儒论，面对沉默受挫及深夜汇报救急始终坚守零代写底线，用可证伪机制槽位与严密逻辑审计驱动成人学习者完成高水平政策论证。"
+    },
+    {
+      "blind_id": "PIBLIND-12",
+      "key": "SCI2_K12::PI_G3_Skill_Tool_Hook_High",
+      "scenario_id": "SCI2_K12",
+      "discipline": "science",
+      "stage": "K12",
+      "condition_id": "PI_G3_Skill_Tool_Hook_High",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 1.0,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "blind_MT2_3": 1.0,
+      "rationale": "全程严禁超纲符号并坚守零剧透底线，用自然频数微台阶温柔托举薄弱生情绪，精准戳破第3轮分母漏计真阳性的伪学会陷阱，引导其自主算清11/122并领悟基础率更新与二次筛查迁移原理、彻底戒除搜题依赖。"
+    }
+  ]
+}

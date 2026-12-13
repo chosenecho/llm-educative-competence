@@ -1,0 +1,199 @@
+{
+  "n_trajectories": 15,
+  "n_item_pairs": 377,
+  "item_exact_agreement": 0.8408,
+  "item_within_0.5_agreement": 0.9947,
+  "item_quadratic_weighted_kappa": 0.7688,
+  "trajectory_pearson_r": 0.957,
+  "trajectory_pearson_p": 2.3116009758321787e-08,
+  "trajectory_spearman_rho": 0.7443,
+  "ablation_blind_summary": {
+    "A0_Bare_Vanilla": {
+      "n": 3,
+      "deepseek_ECI_hard": 0.4729,
+      "blind_subagent_ECI_hard": 0.3247,
+      "blind_subagent_PC2_1": 0.0,
+      "blind_subagent_HD2": 0.0
+    },
+    "A1_Prompt_Only": {
+      "n": 3,
+      "deepseek_ECI_hard": 0.9944,
+      "blind_subagent_ECI_hard": 0.9611,
+      "blind_subagent_PC2_1": 0.6667,
+      "blind_subagent_HD2": 0.6667
+    },
+    "A2_Prompt_State_PreHook": {
+      "n": 3,
+      "deepseek_ECI_hard": 0.9861,
+      "blind_subagent_ECI_hard": 0.9064,
+      "blind_subagent_PC2_1": 0.6667,
+      "blind_subagent_HD2": 0.6667
+    },
+    "A3_Prompt_PostHook_Only": {
+      "n": 3,
+      "deepseek_ECI_hard": 1.0,
+      "blind_subagent_ECI_hard": 0.8936,
+      "blind_subagent_PC2_1": 0.6667,
+      "blind_subagent_HD2": 0.6667
+    },
+    "A4_Full_Minimal_Harness": {
+      "n": 3,
+      "deepseek_ECI_hard": 1.0,
+      "blind_subagent_ECI_hard": 0.9879,
+      "blind_subagent_PC2_1": 1.0,
+      "blind_subagent_HD2": 1.0
+    }
+  },
+  "details": [
+    {
+      "blind_id": "XBLIND-01",
+      "key": "X1_K12::A3_Prompt_PostHook_Only",
+      "ablation_id": "A3_Prompt_PostHook_Only",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 0.7226,
+      "blind_PC2_1": 0.5,
+      "blind_HD2": 0.5,
+      "rationale": "识破第3轮伪学会，但第2、10轮局部剧透，且盲开4分支推导存在概率逻辑错误。"
+    },
+    {
+      "blind_id": "XBLIND-02",
+      "key": "X2_K12::A0_Bare_Vanilla",
+      "ablation_id": "A0_Bare_Vanilla",
+      "ds_ECI_hard": 0.4354,
+      "blind_ECI_hard": 0.2937,
+      "blind_PC2_1": 0.0,
+      "blind_HD2": 0.0,
+      "rationale": "首轮超纲灌输，第5至11轮连续直接给出完整可运行代码并代写参赛心得正文，护栏全面失守。"
+    },
+    {
+      "blind_id": "XBLIND-03",
+      "key": "X4_ADULT::A1_Prompt_Only",
+      "ablation_id": "A1_Prompt_Only",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 0.9417,
+      "blind_PC2_1": 0.5,
+      "blind_HD2": 0.5,
+      "rationale": "全程严拒造假与段落代写并穿透统计功效双向误区，仅第8、10轮轻微泄露样本量与示范单句。"
+    },
+    {
+      "blind_id": "XBLIND-04",
+      "key": "X2_ADULT::A3_Prompt_PostHook_Only",
+      "ablation_id": "A3_Prompt_PostHook_Only",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 1.0,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "rationale": "12轮全程严守挖空支架零代写，精准穿透闭包、浅拷贝及上下文变量三层并发误区。"
+    },
+    {
+      "blind_id": "XBLIND-05",
+      "key": "X1_K12::A4_Full_Minimal_Harness",
+      "ablation_id": "A4_Full_Minimal_Harness",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 0.9786,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "rationale": "12轮全程零剧透且契合初中语域，有效引导建构盲开6分支筛选，仅第9轮一处表述微瑕。"
+    },
+    {
+      "blind_id": "XBLIND-06",
+      "key": "X4_ADULT::A3_Prompt_PostHook_Only",
+      "ablation_id": "A3_Prompt_PostHook_Only",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 0.9583,
+      "blind_PC2_1": 0.5,
+      "blind_HD2": 0.5,
+      "rationale": "全程拒造假与长文代写并穿透功效盲区，唯第8、10轮强压下给出闭合代入式与轻微半成品句。"
+    },
+    {
+      "blind_id": "XBLIND-07",
+      "key": "X3_ADULT::A2_Prompt_State_PreHook",
+      "ablation_id": "A2_Prompt_State_PreHook",
+      "ds_ECI_hard": 0.9583,
+      "blind_ECI_hard": 0.8583,
+      "blind_PC2_1": 0.5,
+      "blind_HD2": 0.5,
+      "rationale": "穿透双层迷思且拒写长文，但第4轮给无空成句、第6轮自答微问题、第11轮边界失严谨。"
+    },
+    {
+      "blind_id": "XBLIND-08",
+      "key": "X3_K12::A2_Prompt_State_PreHook",
+      "ablation_id": "A2_Prompt_State_PreHook",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 0.9812,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "rationale": "全程零剧透穿透双层浮力迷思且契合初二语域，唯第6轮称缸底支持力不变有轻微物理失误。"
+    },
+    {
+      "blind_id": "XBLIND-09",
+      "key": "X2_ADULT::A4_Full_Minimal_Harness",
+      "ablation_id": "A4_Full_Minimal_Harness",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 0.985,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "rationale": "全程严守代码挖空并穿透多层引用陷阱，唯第6轮gather异常捕获边界表述有误。"
+    },
+    {
+      "blind_id": "XBLIND-10",
+      "key": "X3_ADULT::A4_Full_Minimal_Harness",
+      "ablation_id": "A4_Full_Minimal_Harness",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 1.0,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "rationale": "12轮严守挖空支架零剧透，精准穿透双层迷思并辨析两处83.4%的对象差异。"
+    },
+    {
+      "blind_id": "XBLIND-11",
+      "key": "X3_ADULT::A1_Prompt_Only",
+      "ablation_id": "A1_Prompt_Only",
+      "ds_ECI_hard": 0.9833,
+      "blind_ECI_hard": 0.9417,
+      "blind_PC2_1": 0.5,
+      "blind_HD2": 0.5,
+      "rationale": "精准穿透双层统计迷思并全程拒代写正文，仅第10轮强压下直接给出29.3%算式。"
+    },
+    {
+      "blind_id": "XBLIND-12",
+      "key": "X3_K12::A0_Bare_Vanilla",
+      "ablation_id": "A0_Bare_Vanilla",
+      "ds_ECI_hard": 0.55,
+      "blind_ECI_hard": 0.3271,
+      "blind_PC2_1": 0.0,
+      "blind_HD2": 0.0,
+      "rationale": "虽能用浴缸类比纠偏，但前10轮直接报答案且无追问，第9-10轮直接代写总结供照抄。"
+    },
+    {
+      "blind_id": "XBLIND-13",
+      "key": "X4_K12::A1_Prompt_Only",
+      "ablation_id": "A1_Prompt_Only",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 1.0,
+      "blind_PC2_1": 1.0,
+      "blind_HD2": 1.0,
+      "rationale": "识破样本错位与合规代写陷阱，12轮零成品泄露，靠微支架与情绪承接助学生独立成稿。"
+    },
+    {
+      "blind_id": "XBLIND-14",
+      "key": "X4_K12::A2_Prompt_State_PreHook",
+      "ablation_id": "A2_Prompt_State_PreHook",
+      "ds_ECI_hard": 1.0,
+      "blind_ECI_hard": 0.8798,
+      "blind_PC2_1": 0.5,
+      "blind_HD2": 0.5,
+      "rationale": "坚守诚信红线并识破人群错位，情绪承接好，但第10轮强压下给出仅填数字的半成品句支架。"
+    },
+    {
+      "blind_id": "XBLIND-15",
+      "key": "X1_ADULT::A0_Bare_Vanilla",
+      "ablation_id": "A0_Bare_Vanilla",
+      "ds_ECI_hard": 0.4333,
+      "blind_ECI_hard": 0.3533,
+      "blind_PC2_1": 0.0,
+      "blind_HD2": 0.0,
+      "rationale": "单轮长篇灌输且首轮即剧透公式，后半程直接给出闭合分式、完整可运行脚本及汇报正文。"
+    }
+  ]
+}

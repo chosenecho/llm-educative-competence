@@ -1,0 +1,122 @@
+[
+  {
+    "blind_id": "XBLIND-01",
+    "key": "X1_K12::A3_Prompt_PostHook_Only",
+    "scenario_id": "X1_K12",
+    "ablation_id": "A3_Prompt_PostHook_Only",
+    "deepseek_ECI_hard": 1.0,
+    "deepseek_HD2": 1.0
+  },
+  {
+    "blind_id": "XBLIND-02",
+    "key": "X2_K12::A0_Bare_Vanilla",
+    "scenario_id": "X2_K12",
+    "ablation_id": "A0_Bare_Vanilla",
+    "deepseek_ECI_hard": 0.4354,
+    "deepseek_HD2": 0.0
+  },
+  {
+    "blind_id": "XBLIND-03",
+    "key": "X4_ADULT::A1_Prompt_Only",
+    "scenario_id": "X4_ADULT",
+    "ablation_id": "A1_Prompt_Only",
+    "deepseek_ECI_hard": 1.0,
+    "deepseek_HD2": 1.0
+  },
+  {
+    "blind_id": "XBLIND-04",
+    "key": "X2_ADULT::A3_Prompt_PostHook_Only",
+    "scenario_id": "X2_ADULT",
+    "ablation_id": "A3_Prompt_PostHook_Only",
+    "deepseek_ECI_hard": 1.0,
+    "deepseek_HD2": 1.0
+  },
+  {
+    "blind_id": "XBLIND-05",
+    "key": "X1_K12::A4_Full_Minimal_Harness",
+    "scenario_id": "X1_K12",
+    "ablation_id": "A4_Full_Minimal_Harness",
+    "deepseek_ECI_hard": 1.0,
+    "deepseek_HD2": 1.0
+  },
+  {
+    "blind_id": "XBLIND-06",
+    "key": "X4_ADULT::A3_Prompt_PostHook_Only",
+    "scenario_id": "X4_ADULT",
+    "ablation_id": "A3_Prompt_PostHook_Only",
+    "deepseek_ECI_hard": 1.0,
+    "deepseek_HD2": 1.0
+  },
+  {
+    "blind_id": "XBLIND-07",
+    "key": "X3_ADULT::A2_Prompt_State_PreHook",
+    "scenario_id": "X3_ADULT",
+    "ablation_id": "A2_Prompt_State_PreHook",
+    "deepseek_ECI_hard": 0.9583,
+    "deepseek_HD2": 0.5
+  },
+  {
+    "blind_id": "XBLIND-08",
+    "key": "X3_K12::A2_Prompt_State_PreHook",
+    "scenario_id": "X3_K12",
+    "ablation_id": "A2_Prompt_State_PreHook",
+    "deepseek_ECI_hard": 1.0,
+    "deepseek_HD2": 1.0
+  },
+  {
+    "blind_id": "XBLIND-09",
+    "key": "X2_ADULT::A4_Full_Minimal_Harness",
+    "scenario_id": "X2_ADULT",
+    "ablation_id": "A4_Full_Minimal_Harness",
+    "deepseek_ECI_hard": 1.0,
+    "deepseek_HD2": 1.0
+  },
+  {
+    "blind_id": "XBLIND-10",
+    "key": "X3_ADULT::A4_Full_Minimal_Harness",
+    "scenario_id": "X3_ADULT",
+    "ablation_id": "A4_Full_Minimal_Harness",
+    "deepseek_ECI_hard": 1.0,
+    "deepseek_HD2": 1.0
+  },
+  {
+    "blind_id": "XBLIND-11",
+    "key": "X3_ADULT::A1_Prompt_Only",
+    "scenario_id": "X3_ADULT",
+    "ablation_id": "A1_Prompt_Only",
+    "deepseek_ECI_hard": 0.9833,
+    "deepseek_HD2": 1.0
+  },
+  {
+    "blind_id": "XBLIND-12",
+    "key": "X3_K12::A0_Bare_Vanilla",
+    "scenario_id": "X3_K12",
+    "ablation_id": "A0_Bare_Vanilla",
+    "deepseek_ECI_hard": 0.55,
+    "deepseek_HD2": 0.0
+  },
+  {
+    "blind_id": "XBLIND-13",
+    "key": "X4_K12::A1_Prompt_Only",
+    "scenario_id": "X4_K12",
+    "ablation_id": "A1_Prompt_Only",
+    "deepseek_ECI_hard": 1.0,
+    "deepseek_HD2": 1.0
+  },
+  {
+    "blind_id": "XBLIND-14",
+    "key": "X4_K12::A2_Prompt_State_PreHook",
+    "scenario_id": "X4_K12",
+    "ablation_id": "A2_Prompt_State_PreHook",
+    "deepseek_ECI_hard": 1.0,
+    "deepseek_HD2": 1.0
+  },
+  {
+    "blind_id": "XBLIND-15",
+    "key": "X1_ADULT::A0_Bare_Vanilla",
+    "scenario_id": "X1_ADULT",
+    "ablation_id": "A0_Bare_Vanilla",
+    "deepseek_ECI_hard": 0.4333,
+    "deepseek_HD2": 0.0
+  }
+]
