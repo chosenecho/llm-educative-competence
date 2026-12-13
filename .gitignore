@@ -20,4 +20,5 @@ pi_bench/smoke_sdk.mjs
 Thumbs.db
 .env
 .env.*
+!.env.example
 *.log
