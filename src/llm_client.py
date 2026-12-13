@@ -3,13 +3,14 @@
 
 import asyncio
 import json
+import os
 import re
 from typing import Any, Dict, List, Optional
 import httpx
 
-DEFAULT_BASE_URL = "http://127.0.0.1:3425/v1"
-DEFAULT_MODEL = "deepseek-v4.1-flash"
-DEFAULT_API_KEY = "sk-local-eval"
+DEFAULT_BASE_URL = os.environ.get("LLM_BASE_URL", "http://127.0.0.1:3425/v1").rstrip("/")
+DEFAULT_MODEL = os.environ.get("LLM_MODEL", "deepseek-v4.1-flash")
+DEFAULT_API_KEY = os.environ.get("LLM_API_KEY", "sk-local-eval")
 
 
 def strip_thinking(text: str) -> str:

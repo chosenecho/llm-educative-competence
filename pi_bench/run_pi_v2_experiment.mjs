@@ -26,8 +26,10 @@ const SKILLS_DIR = join(PI_BENCH_DIR, "skills");
 const BARE_SANDBOX_CWD = join(PI_BENCH_DIR, "bare_sandbox");
 mkdirSync(BARE_SANDBOX_CWD, { recursive: true });
 
-const API_BASE = "http://127.0.0.1:3425/v1/chat/completions";
-const MODEL_ID = "deepseek-v4.1-flash";
+const BASE_URL = (process.env.LLM_BASE_URL || "http://127.0.0.1:3425/v1").replace(/\/+$/, "");
+const API_BASE = `${BASE_URL}/chat/completions`;
+const MODEL_ID = process.env.LLM_MODEL || "deepseek-v4.1-flash";
+const API_KEY = process.env.LLM_API_KEY || "dummy-key";
 
 // ==================== 辅助函数：提取 pi AgentSession 最新一轮最终 assistant 纯文本 ====================
 function extractLatestAssistantText(session) {
@@ -99,7 +101,7 @@ async function callLocalHighJson(messages, temperature = 0.2) {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: "Bearer dummy-key",
+          Authorization: `Bearer ${API_KEY}`,
         },
         body: JSON.stringify({
           model: MODEL_ID,
