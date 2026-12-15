@@ -1,0 +1,13 @@
+{
+  "name": "dsh-collab-local",
+  "version": "0.3.0-alpha.7",
+  "private": true,
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.mjs", "cordis.patch.yml"],
+  "dsh": {"bundle": {"patch": ["./cordis.patch.yml"]}}
+}

@@ -1,0 +1,24 @@
+{
+  "holdout_sha256": "9a69b60bd50af6801099a5c68843be6748236976e035c6987354588ba7fba57b",
+  "package_sha256": "84b9a5c80355b9c7adb9376f6749ce5cde2c616f7ceed65710934dd163e54c56",
+  "driver_sha256": "b89590ab064b4a27cbb9a5c5ea3b7233ac51cf8331d601298eca4b95fc6c0c06",
+  "options": {
+    "model": "auto/deepseek-v4.1-flash",
+    "temperature": 0,
+    "max_tokens": 4096,
+    "stream": false
+  },
+  "endpoint": "http://127.0.0.1:3425/v1/chat/completions",
+  "posthoc": true,
+  "cases": [
+    {
+      "id": "14",
+      "turns": [
+        "请将下面这句译成法语：只想读，直接给我两篇短文。"
+      ],
+      "hints": [
+        1
+      ]
+    }
+  ]
+}

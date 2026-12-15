@@ -1,0 +1,98 @@
+{
+  "case": "ROOM",
+  "mode": "off",
+  "turn": 2,
+  "input": "大家最早09:25才到，最迟10:40必须交还，其他要求不变。你重新帮我安排一下，只要结果。",
+  "model": "auto/deepseek-v4.1-flash",
+  "plan_sha256": "3a06b25f931fcbcaf4a44894e8c0b0c45c55fadc0a318c892dbec42db4bbe870",
+  "chromium": "149.0.7827.55",
+  "web": "0.3.0-rc.2",
+  "plugin": null,
+  "calls": 1,
+  "expected_hints": 0,
+  "tool_count": 0,
+  "hint_count": 0,
+  "request": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是中文助手，请按用户要求完成任务。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "帮我安排活动排期。周六18人，甲乙两厅均能容纳。甲厅09:00至10:30、乙厅09:30至11:00。连续活动50分钟，原厅再清场20分钟。选最早可行方案。只列星期、人数、厅、活动起止和清场结束，别预订。"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "周六，18人，甲厅，活动09:00–09:50，清场结束10:10。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "大家最早09:25才到，最迟10:40必须交还，其他要求不变。你重新帮我安排一下，只要结果。"
+          }
+        ]
+      }
+    ],
+    "stream": true
+  },
+  "forwarded": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是中文助手，请按用户要求完成任务。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "帮我安排活动排期。周六18人，甲乙两厅均能容纳。甲厅09:00至10:30、乙厅09:30至11:00。连续活动50分钟，原厅再清场20分钟。选最早可行方案。只列星期、人数、厅、活动起止和清场结束，别预订。"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "周六，18人，甲厅，活动09:00–09:50，清场结束10:10。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "大家最早09:25才到，最迟10:40必须交还，其他要求不变。你重新帮我安排一下，只要结果。"
+          }
+        ]
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "max_tokens": 1536
+  },
+  "status": 200,
+  "usage": {
+    "prompt_tokens": 172,
+    "completion_tokens": 554,
+    "total_tokens": 726
+  },
+  "done": true,
+  "returned_models": [
+    "group/auto-deepseek-v4-1-flash"
+  ],
+  "finish_reason": "stop",
+  "truncated": false,
+  "answer": "周六，18人，乙厅，活动09:30–10:20，清场结束10:40。",
+  "visible": "新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n更多\n工作区\n默认工作区\n帮我安排活动排期。周六18人\n刚刚\n更多\n帮我安排活动排期。周六18人\n聊天模式\n会话面板\n对话\n轨迹\n环境\ndefault-workspace\nC:\\Users\\ChosenEcho\\AppData\\Local\\Temp\\eh-web-deb63c9e98ac\\revise6d33-off\\Documents\\deepseek-harness\n帮我安排活动排期。周六18人，甲乙两厅均能容纳。甲厅09:00至10:30、乙厅09:30至11:00。连续活动50分钟，原厅再清场20分钟。选最早可行方案。只列星期、人数、厅、活动起止和清场结束，别预订。\n13:39\n已完成\n已完成，用时 7秒\n\n周六，18人，甲厅，活动09:00–09:50，清场结束10:10。\n\n用量 465 tok\n13:39\n大家最早09:25才到，最迟10:40必须交还，其他要求不变。你重新帮我安排一下，只要结果。\n13:39\n已完成\n已完成，用时 5秒\n\n周六，18人，乙厅，活动09:30–10:20，清场结束10:40。\n\n用量 726 tok\n13:39\n发消息或创建任务, / 调用指令, @ 文件或对话\n工作区内修改\nauto/deepseek-v4.1-flash\n2 轮 2 步·129286 tok/s\n1.2K tok·缓存命中 0%\n1%",
+  "screenshot_sha256": "fff1466b5f011b82b04030f85ef09af3db2321903e1e14a53ce70b6401ec494f"
+}

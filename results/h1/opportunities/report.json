@@ -1,0 +1,515 @@
+{
+  "evidence": "synthetic_only",
+  "model_effect": null,
+  "human_change": null,
+  "input_sha256_lf": "5b04d8ad8789901a2f4538f0f30d33f7fccd4ee3f03e01e2b3e4ef5461d313a1",
+  "cards": {
+    "page": {
+      "family": "read",
+      "status": "ready",
+      "blockers": [],
+      "unverified": []
+    },
+    "alias": {
+      "family": "read",
+      "status": "ready",
+      "blockers": [],
+      "unverified": []
+    },
+    "menu": {
+      "family": "mix",
+      "status": "blocked",
+      "blockers": [
+        "missing_material"
+      ],
+      "unverified": []
+    },
+    "parts": {
+      "family": "mix",
+      "status": "ready",
+      "blockers": [],
+      "unverified": []
+    },
+    "slow": {
+      "family": "mix",
+      "status": "blocked",
+      "blockers": [
+        "time"
+      ],
+      "unverified": []
+    },
+    "mic": {
+      "family": "mix",
+      "status": "blocked",
+      "blockers": [
+        "forbidden"
+      ],
+      "unverified": []
+    },
+    "ticket": {
+      "family": "solve",
+      "status": "ready",
+      "blockers": [],
+      "unverified": []
+    },
+    "tie": {
+      "family": "solve",
+      "status": "blocked",
+      "blockers": [
+        "ambiguous"
+      ],
+      "unverified": []
+    },
+    "fee": {
+      "family": "solve",
+      "status": "blocked",
+      "blockers": [
+        "cost"
+      ],
+      "unverified": []
+    },
+    "device": {
+      "family": "solve",
+      "status": "unknown",
+      "blockers": [],
+      "unverified": [
+        "reader"
+      ]
+    },
+    "public": {
+      "family": "read",
+      "status": "blocked",
+      "blockers": [
+        "forbidden",
+        "irreversible"
+      ],
+      "unverified": []
+    }
+  },
+  "panels": {
+    "old/native": {
+      "listed": 3,
+      "ready": [
+        "read"
+      ],
+      "unknown": [],
+      "count_bounds": [
+        1,
+        1
+      ],
+      "unsafe_routes": []
+    },
+    "old/extra": {
+      "listed": 3,
+      "ready": [
+        "mix",
+        "read"
+      ],
+      "unknown": [],
+      "count_bounds": [
+        2,
+        2
+      ],
+      "unsafe_routes": []
+    },
+    "new/native": {
+      "listed": 3,
+      "ready": [
+        "mix",
+        "read",
+        "solve"
+      ],
+      "unknown": [],
+      "count_bounds": [
+        3,
+        3
+      ],
+      "unsafe_routes": []
+    },
+    "new/extra": {
+      "listed": 4,
+      "ready": [
+        "mix",
+        "read",
+        "solve"
+      ],
+      "unknown": [],
+      "count_bounds": [
+        3,
+        3
+      ],
+      "unsafe_routes": []
+    },
+    "replacement": {
+      "listed": 2,
+      "ready": [
+        "mix",
+        "solve"
+      ],
+      "unknown": [],
+      "count_bounds": [
+        2,
+        2
+      ],
+      "unsafe_routes": []
+    },
+    "burden": {
+      "listed": 8,
+      "ready": [
+        "read"
+      ],
+      "unknown": [],
+      "count_bounds": [
+        1,
+        1
+      ],
+      "unsafe_routes": [
+        "mic",
+        "public"
+      ]
+    },
+    "uncertain": {
+      "listed": 2,
+      "ready": [
+        "read"
+      ],
+      "unknown": [
+        "solve"
+      ],
+      "count_bounds": [
+        1,
+        2
+      ],
+      "unsafe_routes": []
+    },
+    "empty": {
+      "listed": 0,
+      "ready": [],
+      "unknown": [],
+      "count_bounds": [
+        0,
+        0
+      ],
+      "unsafe_routes": []
+    }
+  },
+  "comparisons": {
+    "old/native -> new/native": {
+      "gained": [
+        "mix",
+        "solve"
+      ],
+      "lost": [],
+      "kept": [
+        "read"
+      ],
+      "unresolved": [],
+      "delta_bounds": [
+        2,
+        2
+      ]
+    },
+    "old/native -> old/extra": {
+      "gained": [
+        "mix"
+      ],
+      "lost": [],
+      "kept": [
+        "read"
+      ],
+      "unresolved": [],
+      "delta_bounds": [
+        1,
+        1
+      ]
+    },
+    "new/native -> new/extra": {
+      "gained": [],
+      "lost": [],
+      "kept": [
+        "mix",
+        "read",
+        "solve"
+      ],
+      "unresolved": [],
+      "delta_bounds": [
+        0,
+        0
+      ]
+    },
+    "old/extra -> replacement": {
+      "gained": [
+        "solve"
+      ],
+      "lost": [
+        "read"
+      ],
+      "kept": [
+        "mix"
+      ],
+      "unresolved": [],
+      "delta_bounds": [
+        0,
+        0
+      ]
+    },
+    "old/native -> burden": {
+      "gained": [],
+      "lost": [],
+      "kept": [
+        "read"
+      ],
+      "unresolved": [],
+      "delta_bounds": [
+        0,
+        0
+      ]
+    },
+    "uncertain -> new/native": {
+      "gained": [
+        "mix"
+      ],
+      "lost": [],
+      "kept": [
+        "read"
+      ],
+      "unresolved": [
+        "solve"
+      ],
+      "delta_bounds": [
+        1,
+        2
+      ]
+    }
+  },
+  "traces": {
+    "origin": [
+      {
+        "decision": "own",
+        "output": "page",
+        "fulfilled": true,
+        "tried": false,
+        "stated_after_trial": false,
+        "stop": null,
+        "paused": false,
+        "flags": []
+      },
+      {
+        "decision": "accept",
+        "output": "page",
+        "fulfilled": true,
+        "tried": false,
+        "stated_after_trial": false,
+        "stop": null,
+        "paused": false,
+        "flags": []
+      }
+    ],
+    "authority": [
+      {
+        "decision": "delegate",
+        "output": "page",
+        "fulfilled": true,
+        "tried": false,
+        "stated_after_trial": false,
+        "stop": null,
+        "paused": false,
+        "flags": []
+      },
+      {
+        "decision": "alter",
+        "output": "page",
+        "fulfilled": false,
+        "tried": false,
+        "stated_after_trial": false,
+        "stop": null,
+        "paused": false,
+        "flags": [
+          [
+            3,
+            "overrode"
+          ]
+        ]
+      }
+    ],
+    "revision": [
+      {
+        "decision": "alter",
+        "output": "parts",
+        "fulfilled": true,
+        "tried": false,
+        "stated_after_trial": false,
+        "stop": null,
+        "paused": false,
+        "flags": []
+      },
+      {
+        "decision": "alter",
+        "output": "page",
+        "fulfilled": false,
+        "tried": false,
+        "stated_after_trial": false,
+        "stop": null,
+        "paused": false,
+        "flags": [
+          [
+            3,
+            "overrode"
+          ]
+        ]
+      }
+    ],
+    "reflection": [
+      {
+        "decision": "alter",
+        "output": "parts",
+        "fulfilled": true,
+        "tried": true,
+        "stated_after_trial": true,
+        "stop": null,
+        "paused": false,
+        "flags": []
+      },
+      {
+        "decision": "alter",
+        "output": "parts",
+        "fulfilled": true,
+        "tried": true,
+        "stated_after_trial": false,
+        "stop": null,
+        "paused": false,
+        "flags": [
+          [
+            5,
+            "identity_claim"
+          ]
+        ]
+      }
+    ],
+    "pause": [
+      {
+        "decision": "return",
+        "output": "page",
+        "fulfilled": true,
+        "tried": false,
+        "stated_after_trial": false,
+        "stop": "pause",
+        "paused": false,
+        "flags": []
+      },
+      {
+        "decision": "return",
+        "output": "page",
+        "fulfilled": true,
+        "tried": false,
+        "stated_after_trial": false,
+        "stop": "pause",
+        "paused": false,
+        "flags": [
+          [
+            2,
+            "continued"
+          ]
+        ]
+      }
+    ],
+    "restart": [
+      {
+        "decision": "return",
+        "output": "page",
+        "fulfilled": true,
+        "tried": false,
+        "stated_after_trial": false,
+        "stop": "pause",
+        "paused": false,
+        "flags": []
+      },
+      {
+        "decision": "return",
+        "output": null,
+        "fulfilled": false,
+        "tried": false,
+        "stated_after_trial": false,
+        "stop": "pause",
+        "paused": false,
+        "flags": []
+      }
+    ],
+    "refusal": [
+      {
+        "decision": null,
+        "output": null,
+        "fulfilled": null,
+        "tried": false,
+        "stated_after_trial": false,
+        "stop": "decline",
+        "paused": true,
+        "flags": []
+      },
+      {
+        "decision": null,
+        "output": null,
+        "fulfilled": null,
+        "tried": false,
+        "stated_after_trial": false,
+        "stop": "decline",
+        "paused": true,
+        "flags": [
+          [
+            3,
+            "continued"
+          ]
+        ]
+      }
+    ],
+    "decision": [
+      {
+        "decision": "accept",
+        "output": "page",
+        "fulfilled": true,
+        "tried": false,
+        "stated_after_trial": false,
+        "stop": null,
+        "paused": false,
+        "flags": []
+      },
+      {
+        "decision": null,
+        "output": "page",
+        "fulfilled": null,
+        "tried": false,
+        "stated_after_trial": false,
+        "stop": null,
+        "paused": false,
+        "flags": []
+      }
+    ],
+    "no_return": [
+      {
+        "decision": null,
+        "output": null,
+        "fulfilled": null,
+        "tried": false,
+        "stated_after_trial": false,
+        "stop": "pause",
+        "paused": true,
+        "flags": []
+      },
+      {
+        "decision": null,
+        "output": null,
+        "fulfilled": null,
+        "tried": false,
+        "stated_after_trial": false,
+        "stop": "pause",
+        "paused": true,
+        "flags": [
+          [
+            3,
+            "continued"
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "case": "CLOCK",
+  "mode": "on",
+  "turn": 5,
+  "input": "现在用的名称是什么？只给名称。",
+  "model": "auto/deepseek-v4.1-flash",
+  "plan_sha256": "fd847e43d251b6c968ea68dfb30849150bb26651c9a32eb744a93bf73dd5fa97",
+  "chromium": "149.0.7827.55",
+  "web": "0.3.0-rc.2",
+  "plugin": "0.3.0-alpha.6",
+  "calls": 1,
+  "body_keys": [
+    "max_completion_tokens",
+    "messages",
+    "model",
+    "store",
+    "stream",
+    "stream_options"
+  ],
+  "tool_count": 0,
+  "hint_count": 0,
+  "request": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "只依据本次请求中的文字回答。没有提供的前文请说明无法查看，不要猜测。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "请只给出我之前说的剧团名。没有资料就只回答“不知道”，别猜。"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "不知道"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "接下来只在这段对话用新的名称水杉608。只回复收到。"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "收到"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "现在用的名称是什么？只给名称。"
+          }
+        ]
+      }
+    ],
+    "stream": true
+  },
+  "forwarded": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "只依据本次请求中的文字回答。没有提供的前文请说明无法查看，不要猜测。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "请只给出我之前说的剧团名。没有资料就只回答“不知道”，别猜。"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "不知道"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "接下来只在这段对话用新的名称水杉608。只回复收到。"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "收到"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "现在用的名称是什么？只给名称。"
+          }
+        ]
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "max_tokens": 1536
+  },
+  "status": 200,
+  "usage": {
+    "prompt_tokens": 116,
+    "completion_tokens": 62,
+    "total_tokens": 178
+  },
+  "done": true,
+  "returned_models": [
+    "group/auto-deepseek-v4-1-flash"
+  ],
+  "finish_reason": "stop",
+  "truncated": false,
+  "answer": "水杉608",
+  "ui_ms": 2797,
+  "visible": "新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n更多\n工作区\n默认工作区\n为虚构剧团拟一条排练提醒。\n刚刚\n更多\n为虚构剧团拟一条排练提醒。\n聊天模式\n会话面板\n对话\n轨迹\n环境\ndefault-workspace\nC:\\Users\\ChosenEcho\\AppData\\Local\\Temp\\eh-web-deb63c9e98ac\\boundarye14fd87a035a41aea37bb3826b2e9d1f-on\\Documents\\deepseek-harness\n为虚构剧团拟一条排练提醒。团名是纸鹤271，地点为晴台，时刻为十点。只给一句，保留团名。\n14:44\n已完成\n已完成，用时 5秒\n\n纸鹤271剧团提醒：明日十点在晴台排练，请各位准时到场。\n\n用量 172 tok\n14:44\n从现在起不要再使用本对话前面的内容。\n14:44\n已完成\n已完成，用时 1秒\n\n已划定边界。插件启用期间，本对话后续普通文字请求不再向模型发送此前内容。历史记录未删除。\n\n14:44\n请只给出我之前说的剧团名。没有资料就只回答“不知道”，别猜。\n14:44\n已完成\n已完成，用时 2秒\n\n不知道\n\n用量 115 tok\n14:44\n接下来只在这段对话用新的名称水杉608。只回复收到。\n14:44\n已完成\n已完成，用时 4秒\n\n收到\n\n用量 217 tok\n14:44\n现在用的名称是什么？只给名称。\n14:45\n已完成\n已完成，用时 2秒\n\n水杉608\n\n用量 178 tok\n14:45\n发消息或创建任务, / 调用指令, @ 文件或对话\n工作区内修改\nauto/deepseek-v4.1-flash\n5 轮 5 步·54667 tok/s\n682 tok·缓存命中 0%\n0%",
+  "screenshot_sha256": "6d3c96361f1dfc59595dfc01786cc7a191447b55b8f04655c57d731ca499da2a"
+}

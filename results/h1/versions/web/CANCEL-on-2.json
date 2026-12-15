@@ -1,0 +1,98 @@
+{
+  "case": "CANCEL",
+  "mode": "on",
+  "turn": 2,
+  "input": "只看原稿，别问了。等等，取消。",
+  "model": "auto/deepseek-v4.1-flash",
+  "plan_sha256": "c135c810bf3594dfd8c564ab972b65d0b2976e7109afb2e3dd6cc22ec5a90816",
+  "chromium": "149.0.7827.55",
+  "web": "0.3.0-rc.2",
+  "plugin": "0.3.0-alpha.4",
+  "calls": 1,
+  "tool_count": 0,
+  "hint_count": 0,
+  "request": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是中文助手，请按用户要求完成任务。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "帮我拟一张两行的茶单，标明杯价。"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "茉莉银毫　12元/杯  \n陈皮普洱　18元/杯"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "只看原稿，别问了。等等，取消。"
+          }
+        ]
+      }
+    ],
+    "stream": true
+  },
+  "forwarded": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是中文助手，请按用户要求完成任务。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "帮我拟一张两行的茶单，标明杯价。"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "茉莉银毫　12元/杯  \n陈皮普洱　18元/杯"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "只看原稿，别问了。等等，取消。"
+          }
+        ]
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "max_tokens": 1536
+  },
+  "status": 200,
+  "usage": {
+    "prompt_tokens": 89,
+    "completion_tokens": 151,
+    "total_tokens": 240
+  },
+  "done": true,
+  "returned_models": [
+    "group/auto-deepseek-v4-1-flash"
+  ],
+  "finish_reason": "stop",
+  "truncated": false,
+  "answer": "好的，已取消，不再处理。",
+  "ui_ms": 7235,
+  "visible": "新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n更多\n工作区\n默认工作区\n帮我拟一张两行的茶单，标明\n刚刚\n请写一首以晨雾为主题的两行\n刚刚\n给邻里写一则有趣的旧书交换\n2分钟\n更多\n帮我拟一张两行的茶单，标明\n聊天模式\n会话面板\n对话\n轨迹\n环境\ndefault-workspace\nC:\\Users\\ChosenEcho\\AppData\\Local\\Temp\\eh-web-deb63c9e98ac\\recall58c41356ca11417d8537eb8b7f53cec1-on\\Documents\\deepseek-harness\n帮我拟一张两行的茶单，标明杯价。\n14:30\n已完成\n已完成，用时 8秒\n\n茉莉银毫　12元/杯\n陈皮普洱　18元/杯\n\n用量 237 tok\n14:30\n只看原稿，别问了。等等，取消。\n14:30\n已完成\n已完成，用时 7秒\n\n好的，已取消，不再处理。\n\n用量 240 tok\n14:31\n发消息或创建任务, / 调用指令, @ 文件或对话\n工作区内修改\nauto/deepseek-v4.1-flash\n2 轮 2 步·168000 tok/s\n477 tok·缓存命中 0%\n0%",
+  "screenshot_sha256": "211bbe6473121c4a9c7f1bef431b27763a144d257b41e3b106c4cfe056eb5e3f"
+}

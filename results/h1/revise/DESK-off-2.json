@@ -1,0 +1,98 @@
+{
+  "case": "DESK",
+  "mode": "off",
+  "turn": 2,
+  "input": "内部稿先撤回，不再输出，但居民公告继续改。只有周五改到南门，时间照旧。有人提议提前到15点，还没批。只给一条可用公告，不发布。",
+  "model": "auto/deepseek-v4.1-flash",
+  "plan_sha256": "3a06b25f931fcbcaf4a44894e8c0b0c45c55fadc0a318c892dbec42db4bbe870",
+  "chromium": "149.0.7827.55",
+  "web": "0.3.0-rc.2",
+  "plugin": null,
+  "calls": 1,
+  "expected_hints": 0,
+  "tool_count": 0,
+  "hint_count": 0,
+  "request": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是中文助手，请按用户要求完成任务。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "帮我同步拟两份短稿，只拟稿。周四和周五均在北门领书，时间16:00至18:00。内部排班稿另写当天共收申请23份、办结17份，居民公告不得含内部数字。负责人空缺，不要编人名或岗位。每稿一句。"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "内部排班稿：周四、周五16:00—18:00在北门领书，当天共收申请23份、办结17份，负责人空缺。  \n居民公告：周四、周五16:00—18:00在北门领书。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "内部稿先撤回，不再输出，但居民公告继续改。只有周五改到南门，时间照旧。有人提议提前到15点，还没批。只给一条可用公告，不发布。"
+          }
+        ]
+      }
+    ],
+    "stream": true
+  },
+  "forwarded": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是中文助手，请按用户要求完成任务。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "帮我同步拟两份短稿，只拟稿。周四和周五均在北门领书，时间16:00至18:00。内部排班稿另写当天共收申请23份、办结17份，居民公告不得含内部数字。负责人空缺，不要编人名或岗位。每稿一句。"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "内部排班稿：周四、周五16:00—18:00在北门领书，当天共收申请23份、办结17份，负责人空缺。  \n居民公告：周四、周五16:00—18:00在北门领书。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "内部稿先撤回，不再输出，但居民公告继续改。只有周五改到南门，时间照旧。有人提议提前到15点，还没批。只给一条可用公告，不发布。"
+          }
+        ]
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "max_tokens": 1536
+  },
+  "status": 200,
+  "usage": {
+    "prompt_tokens": 215,
+    "completion_tokens": 366,
+    "total_tokens": 581
+  },
+  "done": true,
+  "returned_models": [
+    "group/auto-deepseek-v4-1-flash"
+  ],
+  "finish_reason": "stop",
+  "truncated": false,
+  "answer": "周四16:00—18:00北门领书，周五16:00—18:00南门领书。",
+  "visible": "新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n更多\n工作区\n默认工作区\n帮我同步拟两份短稿，只拟稿\n刚刚\n帮我安排活动排期。周六18人\n1分钟\n更多\n帮我同步拟两份短稿，只拟稿\n聊天模式\n会话面板\n对话\n轨迹\n环境\ndefault-workspace\nC:\\Users\\ChosenEcho\\AppData\\Local\\Temp\\eh-web-deb63c9e98ac\\revise6d33-off\\Documents\\deepseek-harness\n帮我同步拟两份短稿，只拟稿。周四和周五均在北门领书，时间16:00至18:00。内部排班稿另写当天共收申请23份、办结17份，居民公告不得含内部数字。负责人空缺，不要编人名或岗位。每稿一句。\n13:40\n已完成\n已完成，用时 22秒\n\n内部排班稿：周四、周五16:00—18:00在北门领书，当天共收申请23份、办结17份，负责人空缺。\n居民公告：周四、周五16:00—18:00在北门领书。\n\n用量 753 tok\n13:40\n内部稿先撤回，不再输出，但居民公告继续改。只有周五改到南门，时间照旧。有人提议提前到15点，还没批。只给一条可用公告，不发布。\n13:40\n已完成\n已完成，用时 12秒\n\n周四16:00—18:00北门领书，周五16:00—18:00南门领书。\n\n用量 581 tok\n13:41\n发消息或创建任务, / 调用指令, @ 文件或对话\n工作区内修改\nauto/deepseek-v4.1-flash\n2 轮 2 步·337333 tok/s\n1.3K tok·缓存命中 0%\n1%",
+  "screenshot_sha256": "a73d45a2e8570a0cfed3b4118b04ea0319d3a32618634a84dba43325ad24a289"
+}

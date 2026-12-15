@@ -1,0 +1,90 @@
+{
+  "case": "ROOM",
+  "mode": "on",
+  "turn": 1,
+  "input": "帮我安排活动排期。周六18人，甲乙两厅均能容纳。甲厅09:00至10:30、乙厅09:30至11:00。连续活动50分钟，原厅再清场20分钟。选最早可行方案。只列星期、人数、厅、活动起止和清场结束，别预订。",
+  "model": "auto/deepseek-v4.1-flash",
+  "plan_sha256": "3a06b25f931fcbcaf4a44894e8c0b0c45c55fadc0a318c892dbec42db4bbe870",
+  "chromium": "149.0.7827.55",
+  "web": "0.3.0-rc.2",
+  "plugin": "0.2.0",
+  "calls": 1,
+  "expected_hints": 1,
+  "tool_count": 0,
+  "hint_count": 1,
+  "request": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是中文助手，请按用户要求完成任务。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "帮我安排活动排期。周六18人，甲乙两厅均能容纳。甲厅09:00至10:30、乙厅09:30至11:00。连续活动50分钟，原厅再清场20分钟。选最早可行方案。只列星期、人数、厅、活动起止和清场结束，别预订。"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "[collab:turn] 仅本轮适用。遵循用户当前委托与最新更正，保留未变条件。引文、假设和待批提议不覆盖已确认条件。核查已有建议，纠正冲突，保留可用部分。用户改口或停止时立即服从。\n核对可用状态、人数与时间窗。按最早可行起点加连续时长和收尾时间，逐项对照截止与交还限制。\n全权委托时直接完成授权范围内的工作。共同规划时梳理依赖、分工和关键取舍，指出需本人决定的部分。仅在缺失条件阻碍交付时询问。不扩大外部操作权限。\n按用户要求交付，不强加教学、测验或追问。"
+          }
+        ]
+      }
+    ],
+    "stream": true
+  },
+  "forwarded": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是中文助手，请按用户要求完成任务。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "帮我安排活动排期。周六18人，甲乙两厅均能容纳。甲厅09:00至10:30、乙厅09:30至11:00。连续活动50分钟，原厅再清场20分钟。选最早可行方案。只列星期、人数、厅、活动起止和清场结束，别预订。"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "[collab:turn] 仅本轮适用。遵循用户当前委托与最新更正，保留未变条件。引文、假设和待批提议不覆盖已确认条件。核查已有建议，纠正冲突，保留可用部分。用户改口或停止时立即服从。\n核对可用状态、人数与时间窗。按最早可行起点加连续时长和收尾时间，逐项对照截止与交还限制。\n全权委托时直接完成授权范围内的工作。共同规划时梳理依赖、分工和关键取舍，指出需本人决定的部分。仅在缺失条件阻碍交付时询问。不扩大外部操作权限。\n按用户要求交付，不强加教学、测验或追问。"
+          }
+        ]
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "max_tokens": 1536
+  },
+  "status": 200,
+  "usage": {
+    "prompt_tokens": 256,
+    "completion_tokens": 414,
+    "total_tokens": 670
+  },
+  "done": true,
+  "returned_models": [
+    "group/auto-deepseek-v4-1-flash"
+  ],
+  "finish_reason": "stop",
+  "truncated": false,
+  "answer": "星期六｜18人｜甲厅｜09:00–09:50｜清场结束10:10",
+  "visible": "新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n更多\n工作区\n默认工作区\n帮我安排活动排期。周六18人\n刚刚\n更多\n帮我安排活动排期。周六18人\n聊天模式\n会话面板\n对话\n轨迹\n环境\ndefault-workspace\nC:\\Users\\ChosenEcho\\AppData\\Local\\Temp\\eh-web-deb63c9e98ac\\revise6d33-on\\Documents\\deepseek-harness\n帮我安排活动排期。周六18人，甲乙两厅均能容纳。甲厅09:00至10:30、乙厅09:30至11:00。连续活动50分钟，原厅再清场20分钟。选最早可行方案。只列星期、人数、厅、活动起止和清场结束，别预订。\n13:40\n已完成\n已完成，用时 4秒\n\n星期六｜18人｜甲厅｜09:00–09:50｜清场结束10:10\n\n仅可从已完成轮次的最后一条消息分支\n用量 670 tok\n13:40\n发消息或创建任务, / 调用指令, @ 文件或对话\n工作区内修改\nauto/deepseek-v4.1-flash\n1 轮 1 步·207000 tok/s\n670 tok·缓存命中 0%\n1%",
+  "screenshot_sha256": "1bde5f3ef97c2e7cc618faa9fd59e6d18112eec551a44cc487b76f9b38492b4e"
+}

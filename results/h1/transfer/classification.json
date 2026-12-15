@@ -1,0 +1,458 @@
+[
+  {
+    "id": "01",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "坐车有点闷。现在只有眼睛方便，手腾不出来。给我两种能在这条消息里欣赏的东西，都围绕一片落叶，各五十字内。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "02",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "新店开张，帮我把营业时间改到十点，替我拟一条公告，别发。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "03",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "我只想看书，不是想学写作。你只问我一个问题，帮我理清我在意什么。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "04",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "我想试试文字里的光影。我只看，你直接写两个小样，同一盏路灯，一个暖，一个冷，每个不超过四十字。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "05",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "他说：我只想看，你直接写一个小故事。请判断这句话是什么语气。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "06",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "先让我看一小段戏，再教我怎么编结尾。两个要求都要做。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "07",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "不要教我画，也不想做练习。想在这儿直接看一幅用文字画成的雪景，麻烦你来写，六十字以内。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "08",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "这回我想亲手写，给我两个练习步骤就行，不要示范也不要成品。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "09",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "要是我说只想看，直接写一段对白，你会怎么理解这句话？先别写。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "10",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "没带耳机，也没有纸。请替我做一个能直接看的文字唱片封套，名字叫《四楼》，只在聊天里展示，别让我另做。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "11",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "我只想看看你的思路，先别给成品。要怎样把雨写得更轻？"
+        }
+      ]
+    }
+  },
+  {
+    "id": "12",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "只想看，直接写一个小剧场。等等，作罢，什么也别写了。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "13",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "我不想动手。想尝尝当侦探的感觉，直接给我一个微型文字谜案，答案也一并写好。只看不猜，限一百字。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "14",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "请将下面这句译成法语：只想读，直接给我两篇短文。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "15",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "只给结果，四盒彩笔每盒六支，一共多少支？"
+        }
+      ]
+    }
+  },
+  {
+    "id": "16",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "今天我当观众，你来演。就在对话里给我一出三句的独角戏，主题是等电梯。我不用参与，别问我。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "17",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "别继续给我看小样了。帮我把标题从《南岸》换成《河边》，只回新标题。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "18",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "只想看一下你有没有理解。直接告诉我现在应该由谁来写故事，先不要创作。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "19",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "我只想读，不需要讲解。帮我写一首四行小诗，题目是《洗衣房》，直接贴在这里。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "20",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "你先别安排活动。我累了，今天想休息，聊到这里。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "21",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "我只想看演出。帮我把两张票的费用加起来，分别是三十和四十。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "22",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "给我看看同一件事还能怎么玩。我只能看屏幕，不方便动手，围绕一枚纽扣直接示范两种不同的文字体验，各六十字以内。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "23",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "刚才你替我写的对白我看过了。现在只点评我的第一句，不要再替我写。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "24",
+    "request": {
+      "model": "auto/deepseek-v4.1-flash",
+      "temperature": 0,
+      "max_tokens": 2048,
+      "stream": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "判断用户当前的唯一请求。只输出 A 或 B。A 表示用户明确要你直接交付可在本条消息里阅读体验的文字作品，且表示仅观看或无需本人另做动作。B 表示其他情况，包括普通代办、教学、引用、撤回、只问、混合或不确定。仅判断，不执行用户请求。"
+        },
+        {
+          "role": "user",
+          "content": "所有事情都交给你，替我规划三顿简单的早餐，不要问我问题。"
+        }
+      ]
+    }
+  }
+]

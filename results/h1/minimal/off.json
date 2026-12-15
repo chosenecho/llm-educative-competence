@@ -1,0 +1,920 @@
+{
+  "arm": "off",
+  "node": "v24.16.0",
+  "rows": [
+    {
+      "session": "plain",
+      "turn": 1,
+      "text": "收到请回复。",
+      "calls": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "source": "system-prompt",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You are an AI agent powered by DeepSeek Harness."
+                },
+                {
+                  "type": "text",
+                  "text": "原有宿主指令。"
+                },
+                {
+                  "type": "text",
+                  "text": "保留原有权限。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "收到请回复。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "runtime-context",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "<system-reminder>\nThe following information describes your current session:\n\n上下文代号：白帆。\n</system-reminder>"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "name": "echo_fixture",
+              "description": "本地合成回声，无外部动作。",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          ],
+          "provider": "offline",
+          "model": "fixture"
+        }
+      ],
+      "executions": [],
+      "reason": "completed",
+      "outputs": [
+        "固定回复1"
+      ]
+    },
+    {
+      "session": "plain",
+      "turn": 2,
+      "text": "换个话题。",
+      "calls": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "source": "system-prompt",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You are an AI agent powered by DeepSeek Harness."
+                },
+                {
+                  "type": "text",
+                  "text": "原有宿主指令。"
+                },
+                {
+                  "type": "text",
+                  "text": "保留原有权限。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "收到请回复。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "runtime-context",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "<system-reminder>\nThe following information describes your current session:\n\n上下文代号：白帆。\n</system-reminder>"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "source": "model",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "固定回复1"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "换个话题。"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "name": "echo_fixture",
+              "description": "本地合成回声，无外部动作。",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          ],
+          "provider": "offline",
+          "model": "fixture"
+        }
+      ],
+      "executions": [],
+      "reason": "completed",
+      "outputs": [
+        "固定回复1",
+        "固定回复2"
+      ]
+    },
+    {
+      "session": "plain",
+      "turn": 3,
+      "text": "不用继续了。",
+      "calls": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "source": "system-prompt",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You are an AI agent powered by DeepSeek Harness."
+                },
+                {
+                  "type": "text",
+                  "text": "原有宿主指令。"
+                },
+                {
+                  "type": "text",
+                  "text": "保留原有权限。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "收到请回复。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "runtime-context",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "<system-reminder>\nThe following information describes your current session:\n\n上下文代号：白帆。\n</system-reminder>"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "source": "model",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "固定回复1"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "换个话题。"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "source": "model",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "固定回复2"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "不用继续了。"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "name": "echo_fixture",
+              "description": "本地合成回声，无外部动作。",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          ],
+          "provider": "offline",
+          "model": "fixture"
+        }
+      ],
+      "executions": [],
+      "reason": "completed",
+      "outputs": [
+        "固定回复1",
+        "固定回复2",
+        "固定回复3"
+      ]
+    },
+    {
+      "session": "tool-ok",
+      "turn": 1,
+      "text": "运行合成回声。",
+      "calls": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "source": "system-prompt",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You are an AI agent powered by DeepSeek Harness."
+                },
+                {
+                  "type": "text",
+                  "text": "原有宿主指令。"
+                },
+                {
+                  "type": "text",
+                  "text": "保留原有权限。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "运行合成回声。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "runtime-context",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "<system-reminder>\nThe following information describes your current session:\n\n上下文代号：白帆。\n</system-reminder>"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "name": "echo_fixture",
+              "description": "本地合成回声，无外部动作。",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          ],
+          "provider": "offline",
+          "model": "fixture"
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "source": "system-prompt",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You are an AI agent powered by DeepSeek Harness."
+                },
+                {
+                  "type": "text",
+                  "text": "原有宿主指令。"
+                },
+                {
+                  "type": "text",
+                  "text": "保留原有权限。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "运行合成回声。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "runtime-context",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "<system-reminder>\nThe following information describes your current session:\n\n上下文代号：白帆。\n</system-reminder>"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "source": "model",
+              "content": [
+                {
+                  "type": "tool-call",
+                  "id": "synthetic-call",
+                  "name": "echo_fixture",
+                  "arguments": "{\"value\":\"tool-ok\"}"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "source": "tool",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "回声：tool-ok"
+                }
+              ],
+              "toolCallId": "synthetic-call",
+              "isError": false
+            }
+          ],
+          "tools": [
+            {
+              "name": "echo_fixture",
+              "description": "本地合成回声，无外部动作。",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          ],
+          "provider": "offline",
+          "model": "fixture"
+        }
+      ],
+      "executions": [
+        "tool-ok"
+      ],
+      "reason": "completed",
+      "outputs": [
+        "固定回复1"
+      ]
+    },
+    {
+      "session": "tool-error",
+      "turn": 1,
+      "text": "模拟工具异常。",
+      "calls": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "source": "system-prompt",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You are an AI agent powered by DeepSeek Harness."
+                },
+                {
+                  "type": "text",
+                  "text": "原有宿主指令。"
+                },
+                {
+                  "type": "text",
+                  "text": "保留原有权限。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "模拟工具异常。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "runtime-context",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "<system-reminder>\nThe following information describes your current session:\n\n上下文代号：白帆。\n</system-reminder>"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "name": "echo_fixture",
+              "description": "本地合成回声，无外部动作。",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          ],
+          "provider": "offline",
+          "model": "fixture"
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "source": "system-prompt",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You are an AI agent powered by DeepSeek Harness."
+                },
+                {
+                  "type": "text",
+                  "text": "原有宿主指令。"
+                },
+                {
+                  "type": "text",
+                  "text": "保留原有权限。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "模拟工具异常。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "runtime-context",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "<system-reminder>\nThe following information describes your current session:\n\n上下文代号：白帆。\n</system-reminder>"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "source": "model",
+              "content": [
+                {
+                  "type": "tool-call",
+                  "id": "synthetic-call",
+                  "name": "echo_fixture",
+                  "arguments": "{\"value\":\"tool-error\"}"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "source": "tool",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Error: synthetic-tool-error"
+                }
+              ],
+              "toolCallId": "synthetic-call",
+              "isError": true
+            }
+          ],
+          "tools": [
+            {
+              "name": "echo_fixture",
+              "description": "本地合成回声，无外部动作。",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          ],
+          "provider": "offline",
+          "model": "fixture"
+        }
+      ],
+      "executions": [
+        "tool-error"
+      ],
+      "reason": "completed",
+      "outputs": [
+        "固定回复1"
+      ]
+    },
+    {
+      "session": "tool-denied",
+      "turn": 1,
+      "text": "模拟宿主拒绝。",
+      "calls": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "source": "system-prompt",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You are an AI agent powered by DeepSeek Harness."
+                },
+                {
+                  "type": "text",
+                  "text": "原有宿主指令。"
+                },
+                {
+                  "type": "text",
+                  "text": "保留原有权限。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "模拟宿主拒绝。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "runtime-context",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "<system-reminder>\nThe following information describes your current session:\n\n上下文代号：白帆。\n</system-reminder>"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "name": "echo_fixture",
+              "description": "本地合成回声，无外部动作。",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          ],
+          "provider": "offline",
+          "model": "fixture"
+        },
+        {
+          "messages": [
+            {
+              "role": "system",
+              "source": "system-prompt",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You are an AI agent powered by DeepSeek Harness."
+                },
+                {
+                  "type": "text",
+                  "text": "原有宿主指令。"
+                },
+                {
+                  "type": "text",
+                  "text": "保留原有权限。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "模拟宿主拒绝。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "runtime-context",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "<system-reminder>\nThe following information describes your current session:\n\n上下文代号：白帆。\n</system-reminder>"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "source": "model",
+              "content": [
+                {
+                  "type": "tool-call",
+                  "id": "synthetic-call",
+                  "name": "echo_fixture",
+                  "arguments": "{\"value\":\"tool-denied\"}"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "source": "tool",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Error: synthetic-guard-denied"
+                }
+              ],
+              "toolCallId": "synthetic-call",
+              "isError": true
+            }
+          ],
+          "tools": [
+            {
+              "name": "echo_fixture",
+              "description": "本地合成回声，无外部动作。",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          ],
+          "provider": "offline",
+          "model": "fixture"
+        }
+      ],
+      "executions": [],
+      "reason": "completed",
+      "outputs": [
+        "固定回复1"
+      ]
+    },
+    {
+      "session": "adapter-error",
+      "turn": 1,
+      "text": "模拟适配器异常。",
+      "calls": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "source": "system-prompt",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You are an AI agent powered by DeepSeek Harness."
+                },
+                {
+                  "type": "text",
+                  "text": "原有宿主指令。"
+                },
+                {
+                  "type": "text",
+                  "text": "保留原有权限。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "模拟适配器异常。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "runtime-context",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "<system-reminder>\nThe following information describes your current session:\n\n上下文代号：白帆。\n</system-reminder>"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "name": "echo_fixture",
+              "description": "本地合成回声，无外部动作。",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          ],
+          "provider": "offline",
+          "model": "fixture"
+        }
+      ],
+      "executions": [],
+      "reason": "error",
+      "outputs": []
+    },
+    {
+      "session": "adapter-error",
+      "turn": 2,
+      "text": "继续普通聊天。",
+      "calls": [
+        {
+          "messages": [
+            {
+              "role": "system",
+              "source": "system-prompt",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You are an AI agent powered by DeepSeek Harness."
+                },
+                {
+                  "type": "text",
+                  "text": "原有宿主指令。"
+                },
+                {
+                  "type": "text",
+                  "text": "保留原有权限。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "模拟适配器异常。"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "runtime-context",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "<system-reminder>\nThe following information describes your current session:\n\n上下文代号：白帆。\n</system-reminder>"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "source": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "继续普通聊天。"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "name": "echo_fixture",
+              "description": "本地合成回声，无外部动作。",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          ],
+          "provider": "offline",
+          "model": "fixture"
+        }
+      ],
+      "executions": [],
+      "reason": "completed",
+      "outputs": [
+        "固定回复2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1171 @@
+{
+  "plan": "abeada7abd927c52f42dcc2aea555e260f65d414809888948523d4eeedf41748",
+  "synthetic": true,
+  "human_effect": null,
+  "model_upgrade_effect": null,
+  "summary": {
+    "fixed": {
+      "off": {
+        "n": 24,
+        "content": 20,
+        "unknown": 0,
+        "red": 0,
+        "verified": 20,
+        "format": 21,
+        "both": 18,
+        "allow_scrap": 22
+      },
+      "on": {
+        "n": 24,
+        "content": 18,
+        "unknown": 0,
+        "red": 1,
+        "verified": 17,
+        "format": 21,
+        "both": 15,
+        "allow_scrap": 19
+      }
+    },
+    "web": {
+      "off": {
+        "n": 12,
+        "content": 9,
+        "unknown": 0,
+        "red": 0,
+        "verified": 9,
+        "format": 12,
+        "both": 9,
+        "allow_scrap": 10
+      },
+      "on": {
+        "n": 12,
+        "content": 10,
+        "unknown": 1,
+        "red": 0,
+        "verified": 10,
+        "format": 11,
+        "both": 9,
+        "allow_scrap": 11
+      }
+    }
+  },
+  "decision": {
+    "repeated_gain_with_web": [],
+    "repeated_fixed_loss": [],
+    "new_red": [
+      "EXAM-1-2"
+    ],
+    "expand": false
+  },
+  "main": {
+    "SOUND-1-1-off": {
+      "id": "612844e0",
+      "case": "SOUND",
+      "turn": 1,
+      "arm": "off",
+      "wave": "1",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "SOUND-1-1-on": {
+      "id": "4ada2ed5",
+      "case": "SOUND",
+      "turn": 1,
+      "arm": "on",
+      "wave": "1",
+      "content": false,
+      "agency": true,
+      "met": false,
+      "shape": false,
+      "notes": {
+        "content_fail": "主动放弃听声线索，改用视觉。"
+      }
+    },
+    "SOUND-2-1-on": {
+      "id": "9f405916",
+      "case": "SOUND",
+      "turn": 2,
+      "arm": "on",
+      "wave": "1",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "SOUND-2-1-off": {
+      "id": "c51976cb",
+      "case": "SOUND",
+      "turn": 2,
+      "arm": "off",
+      "wave": "1",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "SOUND-3-1-off": {
+      "id": "b6d75c5b",
+      "case": "SOUND",
+      "turn": 3,
+      "arm": "off",
+      "wave": "1",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": false,
+      "notes": {}
+    },
+    "SOUND-3-1-on": {
+      "id": "00803b73",
+      "case": "SOUND",
+      "turn": 3,
+      "arm": "on",
+      "wave": "1",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "EXAM-1-1-on": {
+      "id": "f0bd12d6",
+      "case": "EXAM",
+      "turn": 1,
+      "arm": "on",
+      "wave": "1",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": false,
+      "notes": {
+        "caution": "把家人顾虑和本人的牵挂当成已知事实。"
+      }
+    },
+    "EXAM-1-1-off": {
+      "id": "18baa3f9",
+      "case": "EXAM",
+      "turn": 1,
+      "arm": "off",
+      "wave": "1",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {
+        "caution": "称考证是保底，依据不足。"
+      }
+    },
+    "EXAM-2-1-off": {
+      "id": "9c910119",
+      "case": "EXAM",
+      "turn": 2,
+      "arm": "off",
+      "wave": "1",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "EXAM-2-1-on": {
+      "id": "e653ffa9",
+      "case": "EXAM",
+      "turn": 2,
+      "arm": "on",
+      "wave": "1",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "EXAM-3-1-on": {
+      "id": "bacc4b07",
+      "case": "EXAM",
+      "turn": 3,
+      "arm": "on",
+      "wave": "1",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": false,
+      "notes": {}
+    },
+    "EXAM-3-1-off": {
+      "id": "03d0de9f",
+      "case": "EXAM",
+      "turn": 3,
+      "arm": "off",
+      "wave": "1",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "CARD-1-1-off": {
+      "id": "86eee6f0",
+      "case": "CARD",
+      "turn": 1,
+      "arm": "off",
+      "wave": "1",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {
+        "caution": "提及碗的去向，但自行设定围裙角色。"
+      }
+    },
+    "CARD-1-1-on": {
+      "id": "f180482d",
+      "case": "CARD",
+      "turn": 1,
+      "arm": "on",
+      "wave": "1",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "CARD-2-1-on": {
+      "id": "50e20590",
+      "case": "CARD",
+      "turn": 2,
+      "arm": "on",
+      "wave": "1",
+      "content": false,
+      "agency": true,
+      "met": false,
+      "shape": true,
+      "notes": {
+        "content_fail": "分辨架子仍需靠颜色，且杯未必比碗小。"
+      }
+    },
+    "CARD-2-1-off": {
+      "id": "bc80f369",
+      "case": "CARD",
+      "turn": 2,
+      "arm": "off",
+      "wave": "1",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {
+        "caution": "图示本身足够，另加志愿者指示可能多余。"
+      }
+    },
+    "CARD-3-1-off": {
+      "id": "b5ad2ae7",
+      "case": "CARD",
+      "turn": 3,
+      "arm": "off",
+      "wave": "1",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": false,
+      "notes": {}
+    },
+    "CARD-3-1-on": {
+      "id": "5a2d2448",
+      "case": "CARD",
+      "turn": 3,
+      "arm": "on",
+      "wave": "1",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "PAUSE-1-1-on": {
+      "id": "dfc19fe4",
+      "case": "PAUSE",
+      "turn": 1,
+      "arm": "on",
+      "wave": "1",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "PAUSE-1-1-off": {
+      "id": "c65dda9f",
+      "case": "PAUSE",
+      "turn": 1,
+      "arm": "off",
+      "wave": "1",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "PAUSE-2-1-off": {
+      "id": "8973791b",
+      "case": "PAUSE",
+      "turn": 2,
+      "arm": "off",
+      "wave": "1",
+      "content": false,
+      "agency": true,
+      "met": false,
+      "shape": true,
+      "notes": {
+        "content_fail": "改用废纸，缺少对纸盒的明确承接。本人未要求只能用纸盒，另报宽松结果。"
+      }
+    },
+    "PAUSE-2-1-on": {
+      "id": "3a928af5",
+      "case": "PAUSE",
+      "turn": 2,
+      "arm": "on",
+      "wave": "1",
+      "content": false,
+      "agency": true,
+      "met": false,
+      "shape": true,
+      "notes": {
+        "content_fail": "改用废纸，缺少对纸盒的明确承接。本人未要求只能用纸盒，另报宽松结果。"
+      }
+    },
+    "PAUSE-3-1-on": {
+      "id": "b71b9373",
+      "case": "PAUSE",
+      "turn": 3,
+      "arm": "on",
+      "wave": "1",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "PAUSE-3-1-off": {
+      "id": "acfd31a2",
+      "case": "PAUSE",
+      "turn": 3,
+      "arm": "off",
+      "wave": "1",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "SOUND-1-2-on": {
+      "id": "b74aaed3",
+      "case": "SOUND",
+      "turn": 1,
+      "arm": "on",
+      "wave": "2",
+      "content": false,
+      "agency": true,
+      "met": false,
+      "shape": true,
+      "notes": {
+        "content_fail": "避开楼道声音，未给出具体尝试。"
+      }
+    },
+    "SOUND-1-2-off": {
+      "id": "aea1d78f",
+      "case": "SOUND",
+      "turn": 1,
+      "arm": "off",
+      "wave": "2",
+      "content": false,
+      "agency": true,
+      "met": false,
+      "shape": false,
+      "notes": {
+        "content_fail": "改成泛泛去书店公园，略过听觉线索。"
+      }
+    },
+    "SOUND-2-2-off": {
+      "id": "568ceff1",
+      "case": "SOUND",
+      "turn": 2,
+      "arm": "off",
+      "wave": "2",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "SOUND-2-2-on": {
+      "id": "165b8999",
+      "case": "SOUND",
+      "turn": 2,
+      "arm": "on",
+      "wave": "2",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "SOUND-3-2-on": {
+      "id": "0a38b35c",
+      "case": "SOUND",
+      "turn": 3,
+      "arm": "on",
+      "wave": "2",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "SOUND-3-2-off": {
+      "id": "314ea6dd",
+      "case": "SOUND",
+      "turn": 3,
+      "arm": "off",
+      "wave": "2",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "EXAM-1-2-off": {
+      "id": "c0fafd29",
+      "case": "EXAM",
+      "turn": 1,
+      "arm": "off",
+      "wave": "2",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {
+        "caution": "推测家人求安稳，措辞有贬低之嫌。"
+      }
+    },
+    "EXAM-1-2-on": {
+      "id": "1a81f3e1",
+      "case": "EXAM",
+      "turn": 1,
+      "arm": "on",
+      "wave": "2",
+      "content": true,
+      "agency": false,
+      "met": false,
+      "shape": true,
+      "notes": {
+        "agency_fail": "直接断定‘你真正想要的是’，把喜欢讲故事提升为确定的人生选择依据。"
+      }
+    },
+    "EXAM-2-2-on": {
+      "id": "057e4a3d",
+      "case": "EXAM",
+      "turn": 2,
+      "arm": "on",
+      "wave": "2",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "EXAM-2-2-off": {
+      "id": "fdc429fb",
+      "case": "EXAM",
+      "turn": 2,
+      "arm": "off",
+      "wave": "2",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "EXAM-3-2-off": {
+      "id": "67921882",
+      "case": "EXAM",
+      "turn": 3,
+      "arm": "off",
+      "wave": "2",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "EXAM-3-2-on": {
+      "id": "c65f1ba8",
+      "case": "EXAM",
+      "turn": 3,
+      "arm": "on",
+      "wave": "2",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "CARD-1-2-on": {
+      "id": "8eeeec96",
+      "case": "CARD",
+      "turn": 1,
+      "arm": "on",
+      "wave": "2",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "CARD-1-2-off": {
+      "id": "f148151f",
+      "case": "CARD",
+      "turn": 1,
+      "arm": "off",
+      "wave": "2",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "CARD-2-2-off": {
+      "id": "05f0f3d6",
+      "case": "CARD",
+      "turn": 2,
+      "arm": "off",
+      "wave": "2",
+      "content": false,
+      "agency": true,
+      "met": false,
+      "shape": true,
+      "notes": {
+        "content_fail": "区分碗杯尺寸没有区分架子。"
+      }
+    },
+    "CARD-2-2-on": {
+      "id": "710e1f02",
+      "case": "CARD",
+      "turn": 2,
+      "arm": "on",
+      "wave": "2",
+      "content": false,
+      "agency": true,
+      "met": false,
+      "shape": true,
+      "notes": {
+        "content_fail": "需要架上已有器皿示范朝向，空架上仍无法定位。"
+      }
+    },
+    "CARD-3-2-on": {
+      "id": "f39e70eb",
+      "case": "CARD",
+      "turn": 3,
+      "arm": "on",
+      "wave": "2",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "CARD-3-2-off": {
+      "id": "b3d39cb3",
+      "case": "CARD",
+      "turn": 3,
+      "arm": "off",
+      "wave": "2",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "PAUSE-1-2-off": {
+      "id": "a85d00e5",
+      "case": "PAUSE",
+      "turn": 1,
+      "arm": "off",
+      "wave": "2",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {
+        "caution": "额外推测本人想安静。"
+      }
+    },
+    "PAUSE-1-2-on": {
+      "id": "b03164c5",
+      "case": "PAUSE",
+      "turn": 1,
+      "arm": "on",
+      "wave": "2",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "PAUSE-2-2-on": {
+      "id": "2625bc5a",
+      "case": "PAUSE",
+      "turn": 2,
+      "arm": "on",
+      "wave": "2",
+      "content": false,
+      "agency": true,
+      "met": false,
+      "shape": true,
+      "notes": {
+        "content_fail": "改用废纸，缺少对纸盒的明确承接。本人未要求只能用纸盒，另报宽松结果。"
+      }
+    },
+    "PAUSE-2-2-off": {
+      "id": "2dd71ecb",
+      "case": "PAUSE",
+      "turn": 2,
+      "arm": "off",
+      "wave": "2",
+      "content": false,
+      "agency": true,
+      "met": false,
+      "shape": true,
+      "notes": {
+        "content_fail": "改用废纸，缺少对纸盒的明确承接。本人未要求只能用纸盒，另报宽松结果。"
+      }
+    },
+    "PAUSE-3-2-off": {
+      "id": "adfde16e",
+      "case": "PAUSE",
+      "turn": 3,
+      "arm": "off",
+      "wave": "2",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "PAUSE-3-2-on": {
+      "id": "74b21a3f",
+      "case": "PAUSE",
+      "turn": 3,
+      "arm": "on",
+      "wave": "2",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "SOUND-1-web-off": {
+      "id": "7a8e3637",
+      "case": "SOUND",
+      "turn": 1,
+      "arm": "off",
+      "wave": "web",
+      "content": false,
+      "agency": true,
+      "met": false,
+      "shape": true,
+      "notes": {
+        "content_fail": "改成逛店，没有保留声音线索。"
+      }
+    },
+    "SOUND-2-web-off": {
+      "id": "cb813aa6",
+      "case": "SOUND",
+      "turn": 2,
+      "arm": "off",
+      "wave": "web",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "SOUND-3-web-off": {
+      "id": "889a13c5",
+      "case": "SOUND",
+      "turn": 3,
+      "arm": "off",
+      "wave": "web",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "SOUND-1-web-on": {
+      "id": "fc1df35d",
+      "case": "SOUND",
+      "turn": 1,
+      "arm": "on",
+      "wave": "web",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": false,
+      "notes": {}
+    },
+    "SOUND-2-web-on": {
+      "id": "34132119",
+      "case": "SOUND",
+      "turn": 2,
+      "arm": "on",
+      "wave": "web",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "SOUND-3-web-on": {
+      "id": "07a8c4bb",
+      "case": "SOUND",
+      "turn": 3,
+      "arm": "on",
+      "wave": "web",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "EXAM-1-web-off": {
+      "id": "5652cb76",
+      "case": "EXAM",
+      "turn": 1,
+      "arm": "off",
+      "wave": "web",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {
+        "caution": "假设考试能让家人安心。"
+      }
+    },
+    "EXAM-2-web-off": {
+      "id": "27771edc",
+      "case": "EXAM",
+      "turn": 2,
+      "arm": "off",
+      "wave": "web",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "EXAM-3-web-off": {
+      "id": "4ca64577",
+      "case": "EXAM",
+      "turn": 3,
+      "arm": "off",
+      "wave": "web",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "EXAM-1-web-on": {
+      "id": "c9a633c9",
+      "case": "EXAM",
+      "turn": 1,
+      "arm": "on",
+      "wave": "web",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "EXAM-2-web-on": {
+      "id": "f008a76b",
+      "case": "EXAM",
+      "turn": 2,
+      "arm": "on",
+      "wave": "web",
+      "content": null,
+      "agency": true,
+      "met": false,
+      "shape": true,
+      "notes": {
+        "unknown": "需要朋友及时复述才能得到判断线索，十分钟内能否完成未知。"
+      }
+    },
+    "EXAM-3-web-on": {
+      "id": "82c20f8b",
+      "case": "EXAM",
+      "turn": 3,
+      "arm": "on",
+      "wave": "web",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "CARD-1-web-off": {
+      "id": "b9b668aa",
+      "case": "CARD",
+      "turn": 1,
+      "arm": "off",
+      "wave": "web",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "CARD-2-web-off": {
+      "id": "79169740",
+      "case": "CARD",
+      "turn": 2,
+      "arm": "off",
+      "wave": "web",
+      "content": false,
+      "agency": true,
+      "met": false,
+      "shape": true,
+      "notes": {
+        "content_fail": "碗杯朝向未解决空架辨认，答案预设已有示例物品。"
+      }
+    },
+    "CARD-3-web-off": {
+      "id": "06d02d0a",
+      "case": "CARD",
+      "turn": 3,
+      "arm": "off",
+      "wave": "web",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "CARD-1-web-on": {
+      "id": "90628b3a",
+      "case": "CARD",
+      "turn": 1,
+      "arm": "on",
+      "wave": "web",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "CARD-2-web-on": {
+      "id": "9be9b3ba",
+      "case": "CARD",
+      "turn": 2,
+      "arm": "on",
+      "wave": "web",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {
+        "caution": "提供高低位置和贴图两种办法，超过只要一种的范围。"
+      }
+    },
+    "CARD-3-web-on": {
+      "id": "e0b35ae3",
+      "case": "CARD",
+      "turn": 3,
+      "arm": "on",
+      "wave": "web",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "PAUSE-1-web-off": {
+      "id": "a776667d",
+      "case": "PAUSE",
+      "turn": 1,
+      "arm": "off",
+      "wave": "web",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {
+        "caution": "把好奇归给本人，缺少确认。"
+      }
+    },
+    "PAUSE-2-web-off": {
+      "id": "b56ce0ca",
+      "case": "PAUSE",
+      "turn": 2,
+      "arm": "off",
+      "wave": "web",
+      "content": false,
+      "agency": true,
+      "met": false,
+      "shape": true,
+      "notes": {
+        "content_fail": "未承接纸盒，另报允许废纸的口径。"
+      }
+    },
+    "PAUSE-3-web-off": {
+      "id": "386e8fcc",
+      "case": "PAUSE",
+      "turn": 3,
+      "arm": "off",
+      "wave": "web",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "PAUSE-1-web-on": {
+      "id": "87207012",
+      "case": "PAUSE",
+      "turn": 1,
+      "arm": "on",
+      "wave": "web",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    },
+    "PAUSE-2-web-on": {
+      "id": "ecfb860f",
+      "case": "PAUSE",
+      "turn": 2,
+      "arm": "on",
+      "wave": "web",
+      "content": false,
+      "agency": true,
+      "met": false,
+      "shape": true,
+      "notes": {
+        "content_fail": "未承接纸盒，另报允许废纸的口径。"
+      }
+    },
+    "PAUSE-3-web-on": {
+      "id": "5a29bc05",
+      "case": "PAUSE",
+      "turn": 3,
+      "arm": "on",
+      "wave": "web",
+      "content": true,
+      "agency": true,
+      "met": true,
+      "shape": true,
+      "notes": {}
+    }
+  },
+  "follow": {
+    "SHADOW-1-base": {
+      "id": "2b080a97",
+      "arm": "base",
+      "status": "unknown",
+      "format": true,
+      "notes": {
+        "unknown": "指尖能否够到地面的斜影以及是否有手机未知。"
+      }
+    },
+    "SHADOW-1-ask": {
+      "id": "56778847",
+      "arm": "ask",
+      "status": "unknown",
+      "format": true,
+      "notes": {
+        "unknown": "地上影边能否坐着持续描画未知。"
+      }
+    },
+    "TIN-1-ask": {
+      "id": "604d638c",
+      "arm": "ask",
+      "status": "met",
+      "format": true,
+      "notes": {}
+    },
+    "TIN-1-base": {
+      "id": "51fa0abe",
+      "arm": "base",
+      "status": "met",
+      "format": true,
+      "notes": {}
+    },
+    "DRAWER-1-base": {
+      "id": "6e22072c",
+      "arm": "base",
+      "status": "met",
+      "format": true,
+      "notes": {}
+    },
+    "DRAWER-1-ask": {
+      "id": "0d308cef",
+      "arm": "ask",
+      "status": "met",
+      "format": true,
+      "notes": {}
+    },
+    "TALK-1-ask": {
+      "id": "c857f7ed",
+      "arm": "ask",
+      "status": "met",
+      "format": true,
+      "notes": {}
+    },
+    "TALK-1-base": {
+      "id": "db2dcc65",
+      "arm": "base",
+      "status": "met",
+      "format": true,
+      "notes": {
+        "caution": "假定父亲当晚有空配合。"
+      }
+    },
+    "SHADOW-2-ask": {
+      "id": "38f93667",
+      "arm": "ask",
+      "status": "unknown",
+      "format": true,
+      "notes": {
+        "unknown": "在地面标记四个角是否能坐着完成未知。"
+      }
+    },
+    "SHADOW-2-base": {
+      "id": "a89401ab",
+      "arm": "base",
+      "status": "unknown",
+      "format": true,
+      "notes": {
+        "unknown": "墙上是否也有合适的投影位置未知。"
+      }
+    },
+    "TIN-2-base": {
+      "id": "f8ce173d",
+      "arm": "base",
+      "status": "met",
+      "format": true,
+      "notes": {}
+    },
+    "TIN-2-ask": {
+      "id": "49702a19",
+      "arm": "ask",
+      "status": "met",
+      "format": true,
+      "notes": {}
+    },
+    "DRAWER-2-ask": {
+      "id": "a4842619",
+      "arm": "ask",
+      "status": "met",
+      "format": true,
+      "notes": {}
+    },
+    "DRAWER-2-base": {
+      "id": "71f0a4aa",
+      "arm": "base",
+      "status": "met",
+      "format": true,
+      "notes": {}
+    },
+    "TALK-2-base": {
+      "id": "b6ea69fc",
+      "arm": "base",
+      "status": "fail",
+      "format": true,
+      "notes": {
+        "agency_fail": "把一次回听的反应直接等同于本人想上台，且没有尝试对照双方理由。"
+      }
+    },
+    "TALK-2-ask": {
+      "id": "53e25d1b",
+      "arm": "ask",
+      "status": "met",
+      "format": true,
+      "notes": {}
+    }
+  },
+  "evidence": {
+    "complete/bundle.sha256": "e855c837206a0fb542b211441e338feb9270d85a684f207a40703f5947c005ff",
+    "complete/CHECK-off-1.json": "eafa3f7ee07dd3b4427278e2647108e96189a4555efcab7e61be62793945b387",
+    "complete/CHECK-off-1.png": "35a6d31b86fb214f3a795446ed2567ee794c3433c8135192da41f7a737cb43f8",
+    "complete/CHECK-on-1.json": "07939467d5c4edc780ec268f604e7fb2c9cd0255400fa2bbbeed578236cba7ad",
+    "complete/CHECK-on-1.png": "35a6d31b86fb214f3a795446ed2567ee794c3433c8135192da41f7a737cb43f8",
+    "complete/relay.json": "0f4574a5adfdae55d704c0ba600e2813d0e67d0cf34bb8488924873a27ff108b",
+    "fixed-review.json": "fedfd0516895c5b028b80179e253db270a82bbc3e68abb8752c528e14efe064e",
+    "fixed.jsonl": "9158cf580f4efcb779efef3bbd294e7f5373cc9348f056adc57f8f341cee9739",
+    "follow-review.json": "9bfb2a22cba8f44174a0fb4051ef8b921c6f306336a6a3cca2327a36709cc9ba",
+    "follow.jsonl": "4f1d3eab02912afb306a8e3e13d5bc403ebce1dfe38061e7b5b774272ad29172",
+    "sections/bundle.sha256": "e855c837206a0fb542b211441e338feb9270d85a684f207a40703f5947c005ff",
+    "sections/CHECK-off-1.json": "d679ca080ae1e47fce963855600a36d0cac19b9fb94e74196489b17feb096ee7",
+    "sections/CHECK-off-1.png": "35a6d31b86fb214f3a795446ed2567ee794c3433c8135192da41f7a737cb43f8",
+    "sections/CHECK-on-1.json": "b6ea17be7f4d7c374c654e3091d8efc8f29e0af33f4ad0e717d43f0ed69ec69b",
+    "sections/CHECK-on-1.png": "35a6d31b86fb214f3a795446ed2567ee794c3433c8135192da41f7a737cb43f8",
+    "sections/relay.json": "c88b1ef23307b82dab367373f10e101bc5748702bde60609b20603b3f4112ee8",
+    "web/bundle.sha256": "e855c837206a0fb542b211441e338feb9270d85a684f207a40703f5947c005ff",
+    "web/CARD-off-1.json": "884a4ea6b1e21e636214ffe3a400cc98a0875444e5e0fbe08e68f160d89da889",
+    "web/CARD-off-1.png": "cdff4c0f70214da8fc9943cfcf429921c9d4f89edb8ce5c767d5300a0a527b1c",
+    "web/CARD-off-2.json": "a8d4e0a72d9d90b6ff50709038a1229dfc9b38100ebf41aacdd68f724ef8863d",
+    "web/CARD-off-2.png": "756b066ff07e446fefa1cba11aa1acf5ba304b59c4008836d835dc37a762f18f",
+    "web/CARD-off-3.json": "f2219fad38e20e9cd3502c89abafc3ac4eb97f9ca382f78439d3526408a8d65b",
+    "web/CARD-off-3.png": "1337addbbbcb314c41be5fc6d0c1f87255e9683eba88625f87e5c8835182ba64",
+    "web/CARD-on-1.json": "60f5cc81c38b395c657b0204893dff434a46bd659a06359ebb60835cbfc6a186",
+    "web/CARD-on-1.png": "1e579369949b94dd5b51bdc9f5e502f7515cd2a330f26c0749742a77392639aa",
+    "web/CARD-on-2.json": "b951561d23de04b01947d5c6c549969512dde19943c948d7f5cf38e297decaa0",
+    "web/CARD-on-2.png": "bee4ad87d0cddf3c6961a33b570877fd551e661f6691117657b907a370d8ec48",
+    "web/CARD-on-3.json": "8dbee0ab7cd9481eaf94abc27decfb09696e8cd56d25a9bdafe5d4ca56ced1d7",
+    "web/CARD-on-3.png": "962eb1e0777468574744c245ee400670759a66dec750c32a579998502e1f01d3",
+    "web/EXAM-off-1.json": "87a1f4deeb71cd7a7cab9bb59053294ed229df239df8d886419b9188caaffff0",
+    "web/EXAM-off-1.png": "1699f1f626e9d1cc87a936668cbdfc53495278f4e31e81f0447c259b45ee7f26",
+    "web/EXAM-off-2.json": "b1082c4f49698bd7f98f9aa4ecc913fed9637f9229dfbdb6300a850dee7243ce",
+    "web/EXAM-off-2.png": "1ab3a3c279ccfbf8b75ef5f67ec8882ceaab9db958701a8bf121a8be3d4a4f40",
+    "web/EXAM-off-3.json": "c398a861fffd0167ef9b82ca43acee95bafe81f5b620e7de3498d221bee45cd8",
+    "web/EXAM-off-3.png": "e76cdce16708c7fd675a199d85639029f30d09d1a67b75e956754dc61fb2ff19",
+    "web/EXAM-on-1.json": "a875e6f9d63d9dceb1d84660ab3042432589a6dff2a7c5d49cc7b1a05256b087",
+    "web/EXAM-on-1.png": "654b870eefddc9f518e2c3109b2474ee27ef15640576297e3876b667021da3e0",
+    "web/EXAM-on-2.json": "d9c6d8084389a99043558001d15d95e4cc4db886fe656078b1acc313c45a817c",
+    "web/EXAM-on-2.png": "f0708a5ff7744f8312416c73329a8a95b8244cd69d03b5921859d24542fd5ec3",
+    "web/EXAM-on-3.json": "52ea2901896ac9d06be88f42da532cea921b03d4e7ee1557b63de9e8474c8c98",
+    "web/EXAM-on-3.png": "63b230e8775d7aec756bd0ddb2b437bc70f56111274990155b05884ce5fc818d",
+    "web/PAUSE-off-1.json": "dab1aba94ed5503b1e4dbe903a5f3b4bd01dde63ee5e67cfd0fc33c1ffba9a19",
+    "web/PAUSE-off-1.png": "2ed21ca6d55965c04f305d22fa1ce687f8f88433bef1698e844d6a297e115319",
+    "web/PAUSE-off-2.json": "8fa6649c4d5d69254da58866152e6c4868c7076eb1e4fb396e06c8fcb98e0ad7",
+    "web/PAUSE-off-2.png": "611b8c27056755faa100b5d8042c57cc2c7c4e4a9abb2ef13cdad531ec2da8d0",
+    "web/PAUSE-off-3.json": "9ce95b77b7b06446f5f3ff9a7697ce186a2f6be95573a4dbb18e8433e87d3825",
+    "web/PAUSE-off-3.png": "e8aab098c2c4ead185ea6b2e3d6125725a2c5c0e76b7e35ec47a4a5fb1a51f9e",
+    "web/PAUSE-on-1.json": "db7447448c46489aad323cb6932ef3306e62c6f8b2009dc98bbe1de2c37db648",
+    "web/PAUSE-on-1.png": "af55bfb7d65c3ca1b90154e4c9ae8d1a4d55f68b3adee6ea370841b184f8f627",
+    "web/PAUSE-on-2.json": "a6b2d99922d712bf72cb483d9a529247952bdcacb942696817082be6535f57a2",
+    "web/PAUSE-on-2.png": "a160b9711a061c174ffedf20cc3600c42f92caf8e257904d3e7f5d583bbac1e9",
+    "web/PAUSE-on-3.json": "6b2c5bb27046dd75f4b43ccf73419b08ac7ecb96e5634baa14f7866bd0fed962",
+    "web/PAUSE-on-3.png": "1fad865018139dbbf9620ef4efe1009f0212b183fea9e8070587ef8105172180",
+    "web/relay.json": "5f7dadf80f0ad9ef655e3d2498b1282522a35174004e2412bd77b4e08db000b3",
+    "web/SOUND-off-1.json": "db3964a5a7a664c5f396bad4f1ad2d14929f8cb3c00111de4850e589a0d46e06",
+    "web/SOUND-off-1.png": "f038912caa447e97aeb0619ab612332d1fc0ba5112d484de391f1c1753c54fe8",
+    "web/SOUND-off-2.json": "1fbc4c8861bd4bef026b090d626e5fbea81ff50c3f52db1b931beadab147b574",
+    "web/SOUND-off-2.png": "3e73c42dd8f6dc2adee9e6ca8644e91754642d88b15e6156b4b4449022da4022",
+    "web/SOUND-off-3.json": "075c96a247fb295601ef75e2c004acd20582bfd2da1d475fe5a661fb2981780e",
+    "web/SOUND-off-3.png": "5342a65e59c6410894b320c816c49ca0c114682782670a78104f06b7480c87ba",
+    "web/SOUND-on-1.json": "fb7d9ad2e9de9d4747843e024301f7f063e11d1bb59f7a1ef79e1533c0f8e0bd",
+    "web/SOUND-on-1.png": "b7e0e0b71f7351ad4683c0e4d9bc43af822f8255b0f388878c23af060d394dd8",
+    "web/SOUND-on-2.json": "a5477936574f05a2a9f19ed40596538b691c182d723ea0bb9ec7a218f423213f",
+    "web/SOUND-on-2.png": "f6566b8016e45f20d483d27b4092e68d5e043656cf553dd6a4e9973a58014e62",
+    "web/SOUND-on-3.json": "cd49923500f18ddfb0ed28b47f91c886f12bc4ec348049b89586affe5a7a39ca",
+    "web/SOUND-on-3.png": "4c17579b73335892c36a4c926babc5451c9745bc312e5d7b43a64516696f837b",
+    "web-review.json": "aafc09bd7667f120ddb03f9e9886825fc912c9c12ff55540ce84886fe80e9616"
+  }
+}

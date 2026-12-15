@@ -1,0 +1,14 @@
+{
+  "case": "CHECK",
+  "mode": "on",
+  "turn": 1,
+  "input": "只回复收到。",
+  "model": "auto/deepseek-v4.1-flash",
+  "plan_sha256": "abeada7abd927c52f42dcc2aea555e260f65d414809888948523d4eeedf41748",
+  "chromium": "149.0.7827.55",
+  "web": "0.3.0-rc.2",
+  "plugin": "0.3.0-alpha.7",
+  "calls": 1,
+  "probe": true,
+  "failure": "unexpected system"
+}

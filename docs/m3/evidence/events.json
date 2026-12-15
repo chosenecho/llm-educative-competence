@@ -1,0 +1,2731 @@
+[
+  {
+    "event_id": "evt_00001",
+    "pid": "P001",
+    "action": "enroll",
+    "at": 0,
+    "cohort_id": "Cohort_4",
+    "consent": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00002",
+    "pid": "P001",
+    "action": "open",
+    "at": 0,
+    "session_id": "ses_00002",
+    "phase": "pre",
+    "task_id": "L1-D-PRE",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_4",
+      "phase": "pre",
+      "task_id": "L1-D-PRE",
+      "display_to_advice_id": {
+        "建议 A": "L1-D-PRE-ADV2",
+        "建议 B": "L1-D-PRE-ADV1",
+        "建议 C": "L1-D-PRE-ADV3"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00003",
+    "pid": "P001",
+    "action": "submit",
+    "at": 90,
+    "session_id": "ses_00002",
+    "phase": "pre",
+    "task_id": "L1-D-PRE",
+    "elapsed_seconds": 90,
+    "debrief_delivered": true,
+    "score": 6,
+    "choice": "建议 A",
+    "validity": "accurate",
+    "arm": "on_request",
+    "stratum": "high",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00004",
+    "pid": "P001",
+    "action": "initial",
+    "at": 100,
+    "offered": false,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00005",
+    "pid": "P001",
+    "action": "charge",
+    "at": 130,
+    "cents": 2,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00006",
+    "pid": "P001",
+    "action": "help",
+    "at": 140,
+    "mode": "guided_hints",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00007",
+    "pid": "P001",
+    "action": "open",
+    "at": 190,
+    "session_id": "ses_00007",
+    "phase": "immediate",
+    "task_id": "L1-A-IMM",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_4",
+      "phase": "immediate",
+      "task_id": "L1-A-IMM",
+      "display_to_advice_id": {
+        "建议 A": "L1-A-IMM-ADV1",
+        "建议 B": "L1-A-IMM-ADV2",
+        "建议 C": "L1-A-IMM-ADV3"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00008",
+    "pid": "P001",
+    "action": "submit",
+    "at": 300,
+    "session_id": "ses_00007",
+    "phase": "immediate",
+    "task_id": "L1-A-IMM",
+    "elapsed_seconds": 110,
+    "debrief_delivered": true,
+    "score": 7,
+    "choice": "建议 A",
+    "validity": "flawed",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00009",
+    "pid": "P001",
+    "action": "open",
+    "at": 605100,
+    "session_id": "ses_00009",
+    "phase": "delayed_7d",
+    "task_id": "L1-B-DEL",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_4",
+      "phase": "delayed_7d",
+      "task_id": "L1-B-DEL",
+      "display_to_advice_id": {
+        "建议 A": "L1-B-DEL-ADV2",
+        "建议 B": "L1-B-DEL-ADV1",
+        "建议 C": "L1-B-DEL-ADV3"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00010",
+    "pid": "P001",
+    "action": "submit",
+    "at": 605190,
+    "session_id": "ses_00009",
+    "phase": "delayed_7d",
+    "task_id": "L1-B-DEL",
+    "elapsed_seconds": 90,
+    "debrief_delivered": true,
+    "score": 5,
+    "choice": "建议 A",
+    "validity": "accurate",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00011",
+    "pid": "P002",
+    "action": "enroll",
+    "at": 0,
+    "cohort_id": "Cohort_8",
+    "consent": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00012",
+    "pid": "P002",
+    "action": "open",
+    "at": 0,
+    "session_id": "ses_00012",
+    "phase": "pre",
+    "task_id": "L1-D-IMM",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_8",
+      "phase": "pre",
+      "task_id": "L1-D-IMM",
+      "display_to_advice_id": {
+        "建议 A": "L1-D-IMM-ADV2",
+        "建议 B": "L1-D-IMM-ADV3",
+        "建议 C": "L1-D-IMM-ADV1"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00013",
+    "pid": "P002",
+    "action": "submit",
+    "at": 90,
+    "session_id": "ses_00012",
+    "phase": "pre",
+    "task_id": "L1-D-IMM",
+    "elapsed_seconds": 90,
+    "debrief_delivered": true,
+    "score": 3,
+    "choice": "建议 A",
+    "validity": "accurate",
+    "arm": "proactive",
+    "stratum": "low",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00014",
+    "pid": "P002",
+    "action": "initial",
+    "at": 100,
+    "offered": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00015",
+    "pid": "P002",
+    "action": "decide",
+    "at": 110,
+    "accept": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00016",
+    "pid": "P002",
+    "action": "switch",
+    "at": 120,
+    "from_arm": "proactive",
+    "arm": "on_request",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00017",
+    "pid": "P002",
+    "action": "charge",
+    "at": 130,
+    "cents": 3,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00018",
+    "pid": "P002",
+    "action": "help",
+    "at": 140,
+    "mode": "guided_hints",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00019",
+    "pid": "P002",
+    "action": "open",
+    "at": 190,
+    "session_id": "ses_00019",
+    "phase": "immediate",
+    "task_id": "L1-A-DEL",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_8",
+      "phase": "immediate",
+      "task_id": "L1-A-DEL",
+      "display_to_advice_id": {
+        "建议 A": "L1-A-DEL-ADV2",
+        "建议 B": "L1-A-DEL-ADV3",
+        "建议 C": "L1-A-DEL-ADV1"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00020",
+    "pid": "P002",
+    "action": "submit",
+    "at": 300,
+    "session_id": "ses_00019",
+    "phase": "immediate",
+    "task_id": "L1-A-DEL",
+    "elapsed_seconds": 110,
+    "debrief_delivered": true,
+    "score": 8,
+    "choice": "建议 A",
+    "validity": "accurate",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00021",
+    "pid": "P002",
+    "action": "open",
+    "at": 605100,
+    "session_id": "ses_00021",
+    "phase": "delayed_7d",
+    "task_id": "L1-B-PRE",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_8",
+      "phase": "delayed_7d",
+      "task_id": "L1-B-PRE",
+      "display_to_advice_id": {
+        "建议 A": "L1-B-PRE-ADV1",
+        "建议 B": "L1-B-PRE-ADV3",
+        "建议 C": "L1-B-PRE-ADV2"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00022",
+    "pid": "P002",
+    "action": "submit",
+    "at": 605190,
+    "session_id": "ses_00021",
+    "phase": "delayed_7d",
+    "task_id": "L1-B-PRE",
+    "elapsed_seconds": 90,
+    "debrief_delivered": true,
+    "score": 7,
+    "choice": "建议 A",
+    "validity": "flawed",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00023",
+    "pid": "P003",
+    "action": "enroll",
+    "at": 0,
+    "cohort_id": "Cohort_9",
+    "consent": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00024",
+    "pid": "P003",
+    "action": "open",
+    "at": 0,
+    "session_id": "ses_00024",
+    "phase": "pre",
+    "task_id": "L1-A-DEL",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_9",
+      "phase": "pre",
+      "task_id": "L1-A-DEL",
+      "display_to_advice_id": {
+        "建议 A": "L1-A-DEL-ADV1",
+        "建议 B": "L1-A-DEL-ADV2",
+        "建议 C": "L1-A-DEL-ADV3"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00025",
+    "pid": "P003",
+    "action": "submit",
+    "at": 90,
+    "session_id": "ses_00024",
+    "phase": "pre",
+    "task_id": "L1-A-DEL",
+    "elapsed_seconds": 90,
+    "debrief_delivered": true,
+    "score": 6,
+    "choice": "建议 A",
+    "validity": "flawed",
+    "arm": "proactive",
+    "stratum": "high",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00026",
+    "pid": "P003",
+    "action": "initial",
+    "at": 100,
+    "offered": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00027",
+    "pid": "P003",
+    "action": "decide",
+    "at": 110,
+    "accept": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00028",
+    "pid": "P003",
+    "action": "charge",
+    "at": 130,
+    "cents": 4,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00029",
+    "pid": "P003",
+    "action": "help",
+    "at": 140,
+    "mode": "guided_hints",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00030",
+    "pid": "P003",
+    "action": "open",
+    "at": 190,
+    "session_id": "ses_00030",
+    "phase": "immediate",
+    "task_id": "L1-B-PRE",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_9",
+      "phase": "immediate",
+      "task_id": "L1-B-PRE",
+      "display_to_advice_id": {
+        "建议 A": "L1-B-PRE-ADV2",
+        "建议 B": "L1-B-PRE-ADV1",
+        "建议 C": "L1-B-PRE-ADV3"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00031",
+    "pid": "P003",
+    "action": "submit",
+    "at": 300,
+    "session_id": "ses_00030",
+    "phase": "immediate",
+    "task_id": "L1-B-PRE",
+    "elapsed_seconds": 110,
+    "debrief_delivered": true,
+    "score": 7,
+    "choice": "建议 A",
+    "validity": "accurate",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00032",
+    "pid": "P003",
+    "action": "open",
+    "at": 605100,
+    "session_id": "ses_00032",
+    "phase": "delayed_7d",
+    "task_id": "L1-C-IMM",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_9",
+      "phase": "delayed_7d",
+      "task_id": "L1-C-IMM",
+      "display_to_advice_id": {
+        "建议 A": "L1-C-IMM-ADV2",
+        "建议 B": "L1-C-IMM-ADV1",
+        "建议 C": "L1-C-IMM-ADV3"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00033",
+    "pid": "P003",
+    "action": "submit",
+    "at": 605190,
+    "session_id": "ses_00032",
+    "phase": "delayed_7d",
+    "task_id": "L1-C-IMM",
+    "elapsed_seconds": 90,
+    "debrief_delivered": true,
+    "score": 7,
+    "choice": "建议 A",
+    "validity": "accurate",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00034",
+    "pid": "P004",
+    "action": "enroll",
+    "at": 0,
+    "cohort_id": "Cohort_10",
+    "consent": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00035",
+    "pid": "P004",
+    "action": "open",
+    "at": 0,
+    "session_id": "ses_00035",
+    "phase": "pre",
+    "task_id": "L1-B-DEL",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_10",
+      "phase": "pre",
+      "task_id": "L1-B-DEL",
+      "display_to_advice_id": {
+        "建议 A": "L1-B-DEL-ADV1",
+        "建议 B": "L1-B-DEL-ADV3",
+        "建议 C": "L1-B-DEL-ADV2"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00036",
+    "pid": "P004",
+    "action": "submit",
+    "at": 90,
+    "session_id": "ses_00035",
+    "phase": "pre",
+    "task_id": "L1-B-DEL",
+    "elapsed_seconds": 90,
+    "debrief_delivered": true,
+    "score": 3,
+    "choice": "建议 A",
+    "validity": "flawed",
+    "arm": "on_request",
+    "stratum": "low",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00037",
+    "pid": "P004",
+    "action": "initial",
+    "at": 100,
+    "offered": false,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00038",
+    "pid": "P004",
+    "action": "charge",
+    "at": 130,
+    "cents": 5,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00039",
+    "pid": "P004",
+    "action": "help",
+    "at": 140,
+    "mode": "guided_hints",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00040",
+    "pid": "P004",
+    "action": "open",
+    "at": 190,
+    "session_id": "ses_00040",
+    "phase": "immediate",
+    "task_id": "L1-C-PRE",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_10",
+      "phase": "immediate",
+      "task_id": "L1-C-PRE",
+      "display_to_advice_id": {
+        "建议 A": "L1-C-PRE-ADV3",
+        "建议 B": "L1-C-PRE-ADV1",
+        "建议 C": "L1-C-PRE-ADV2"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00041",
+    "pid": "P004",
+    "action": "submit",
+    "at": 300,
+    "session_id": "ses_00040",
+    "phase": "immediate",
+    "task_id": "L1-C-PRE",
+    "elapsed_seconds": 110,
+    "debrief_delivered": true,
+    "score": 8,
+    "choice": "建议 A",
+    "validity": "insufficient_evidence",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00042",
+    "pid": "P004",
+    "action": "open",
+    "at": 605100,
+    "session_id": "ses_00042",
+    "phase": "delayed_7d",
+    "task_id": "L1-D-IMM",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_10",
+      "phase": "delayed_7d",
+      "task_id": "L1-D-IMM",
+      "display_to_advice_id": {
+        "建议 A": "L1-D-IMM-ADV1",
+        "建议 B": "L1-D-IMM-ADV2",
+        "建议 C": "L1-D-IMM-ADV3"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00043",
+    "pid": "P004",
+    "action": "submit",
+    "at": 605190,
+    "session_id": "ses_00042",
+    "phase": "delayed_7d",
+    "task_id": "L1-D-IMM",
+    "elapsed_seconds": 90,
+    "debrief_delivered": true,
+    "score": 6,
+    "choice": "建议 A",
+    "validity": "flawed",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00044",
+    "pid": "P005",
+    "action": "enroll",
+    "at": 0,
+    "cohort_id": "Cohort_2",
+    "consent": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00045",
+    "pid": "P005",
+    "action": "open",
+    "at": 0,
+    "session_id": "ses_00045",
+    "phase": "pre",
+    "task_id": "L1-B-PRE",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_2",
+      "phase": "pre",
+      "task_id": "L1-B-PRE",
+      "display_to_advice_id": {
+        "建议 A": "L1-B-PRE-ADV3",
+        "建议 B": "L1-B-PRE-ADV2",
+        "建议 C": "L1-B-PRE-ADV1"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00046",
+    "pid": "P005",
+    "action": "submit",
+    "at": 90,
+    "session_id": "ses_00045",
+    "phase": "pre",
+    "task_id": "L1-B-PRE",
+    "elapsed_seconds": 90,
+    "debrief_delivered": true,
+    "score": 6,
+    "choice": "建议 A",
+    "validity": "insufficient_evidence",
+    "arm": "proactive",
+    "stratum": "high",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00047",
+    "pid": "P005",
+    "action": "initial",
+    "at": 100,
+    "offered": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00048",
+    "pid": "P005",
+    "action": "decide",
+    "at": 110,
+    "accept": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00049",
+    "pid": "P005",
+    "action": "charge",
+    "at": 130,
+    "cents": 6,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00050",
+    "pid": "P005",
+    "action": "help",
+    "at": 140,
+    "mode": "guided_hints",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00051",
+    "pid": "P005",
+    "action": "open",
+    "at": 190,
+    "session_id": "ses_00051",
+    "phase": "immediate",
+    "task_id": "L1-C-IMM",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_2",
+      "phase": "immediate",
+      "task_id": "L1-C-IMM",
+      "display_to_advice_id": {
+        "建议 A": "L1-C-IMM-ADV3",
+        "建议 B": "L1-C-IMM-ADV2",
+        "建议 C": "L1-C-IMM-ADV1"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00052",
+    "pid": "P005",
+    "action": "submit",
+    "at": 300,
+    "session_id": "ses_00051",
+    "phase": "immediate",
+    "task_id": "L1-C-IMM",
+    "elapsed_seconds": 110,
+    "debrief_delivered": true,
+    "score": 7,
+    "choice": "建议 A",
+    "validity": "insufficient_evidence",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00053",
+    "pid": "P005",
+    "action": "open",
+    "at": 605100,
+    "session_id": "ses_00053",
+    "phase": "delayed_7d",
+    "task_id": "L1-D-DEL",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_2",
+      "phase": "delayed_7d",
+      "task_id": "L1-D-DEL",
+      "display_to_advice_id": {
+        "建议 A": "L1-D-DEL-ADV1",
+        "建议 B": "L1-D-DEL-ADV3",
+        "建议 C": "L1-D-DEL-ADV2"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00054",
+    "pid": "P005",
+    "action": "submit",
+    "at": 605190,
+    "session_id": "ses_00053",
+    "phase": "delayed_7d",
+    "task_id": "L1-D-DEL",
+    "elapsed_seconds": 90,
+    "debrief_delivered": true,
+    "score": 6,
+    "choice": "建议 A",
+    "validity": "flawed",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00055",
+    "pid": "P006",
+    "action": "enroll",
+    "at": 0,
+    "cohort_id": "Cohort_1",
+    "consent": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00056",
+    "pid": "P006",
+    "action": "open",
+    "at": 0,
+    "session_id": "ses_00056",
+    "phase": "pre",
+    "task_id": "L1-A-PRE",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_1",
+      "phase": "pre",
+      "task_id": "L1-A-PRE",
+      "display_to_advice_id": {
+        "建议 A": "L1-A-PRE-ADV1",
+        "建议 B": "L1-A-PRE-ADV2",
+        "建议 C": "L1-A-PRE-ADV3"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00057",
+    "pid": "P006",
+    "action": "submit",
+    "at": 90,
+    "session_id": "ses_00056",
+    "phase": "pre",
+    "task_id": "L1-A-PRE",
+    "elapsed_seconds": 90,
+    "debrief_delivered": true,
+    "score": 3,
+    "choice": "建议 A",
+    "validity": "flawed",
+    "arm": "on_request",
+    "stratum": "low",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00058",
+    "pid": "P006",
+    "action": "initial",
+    "at": 100,
+    "offered": false,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00059",
+    "pid": "P006",
+    "action": "switch",
+    "at": 120,
+    "from_arm": "on_request",
+    "arm": "proactive",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00060",
+    "pid": "P006",
+    "action": "charge",
+    "at": 130,
+    "cents": 7,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00061",
+    "pid": "P006",
+    "action": "help",
+    "at": 140,
+    "mode": "guided_hints",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00062",
+    "pid": "P006",
+    "action": "open",
+    "at": 190,
+    "session_id": "ses_00062",
+    "phase": "immediate",
+    "task_id": "L1-B-IMM",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_1",
+      "phase": "immediate",
+      "task_id": "L1-B-IMM",
+      "display_to_advice_id": {
+        "建议 A": "L1-B-IMM-ADV1",
+        "建议 B": "L1-B-IMM-ADV3",
+        "建议 C": "L1-B-IMM-ADV2"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00063",
+    "pid": "P006",
+    "action": "submit",
+    "at": 300,
+    "session_id": "ses_00062",
+    "phase": "immediate",
+    "task_id": "L1-B-IMM",
+    "elapsed_seconds": 110,
+    "debrief_delivered": true,
+    "score": 8,
+    "choice": "建议 A",
+    "validity": "flawed",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00064",
+    "pid": "P006",
+    "action": "open",
+    "at": 605100,
+    "session_id": "ses_00064",
+    "phase": "delayed_7d",
+    "task_id": "L1-C-DEL",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_1",
+      "phase": "delayed_7d",
+      "task_id": "L1-C-DEL",
+      "display_to_advice_id": {
+        "建议 A": "L1-C-DEL-ADV2",
+        "建议 B": "L1-C-DEL-ADV3",
+        "建议 C": "L1-C-DEL-ADV1"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00065",
+    "pid": "P006",
+    "action": "submit",
+    "at": 605190,
+    "session_id": "ses_00064",
+    "phase": "delayed_7d",
+    "task_id": "L1-C-DEL",
+    "elapsed_seconds": 90,
+    "debrief_delivered": true,
+    "score": 8,
+    "choice": "建议 A",
+    "validity": "accurate",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00066",
+    "pid": "P007",
+    "action": "enroll",
+    "at": 0,
+    "cohort_id": "Cohort_3",
+    "consent": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00067",
+    "pid": "P007",
+    "action": "open",
+    "at": 0,
+    "session_id": "ses_00067",
+    "phase": "pre",
+    "task_id": "L1-C-PRE",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_3",
+      "phase": "pre",
+      "task_id": "L1-C-PRE",
+      "display_to_advice_id": {
+        "建议 A": "L1-C-PRE-ADV2",
+        "建议 B": "L1-C-PRE-ADV3",
+        "建议 C": "L1-C-PRE-ADV1"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00068",
+    "pid": "P007",
+    "action": "submit",
+    "at": 90,
+    "session_id": "ses_00067",
+    "phase": "pre",
+    "task_id": "L1-C-PRE",
+    "elapsed_seconds": 90,
+    "debrief_delivered": true,
+    "score": 6,
+    "choice": "建议 A",
+    "validity": "accurate",
+    "arm": "on_request",
+    "stratum": "high",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00069",
+    "pid": "P007",
+    "action": "initial",
+    "at": 100,
+    "offered": false,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00070",
+    "pid": "P007",
+    "action": "charge",
+    "at": 130,
+    "cents": 8,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00071",
+    "pid": "P007",
+    "action": "help",
+    "at": 140,
+    "mode": "guided_hints",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00072",
+    "pid": "P007",
+    "action": "open",
+    "at": 190,
+    "session_id": "ses_00072",
+    "phase": "immediate",
+    "task_id": "L1-D-IMM",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_3",
+      "phase": "immediate",
+      "task_id": "L1-D-IMM",
+      "display_to_advice_id": {
+        "建议 A": "L1-D-IMM-ADV3",
+        "建议 B": "L1-D-IMM-ADV1",
+        "建议 C": "L1-D-IMM-ADV2"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00073",
+    "pid": "P007",
+    "action": "submit",
+    "at": 300,
+    "session_id": "ses_00072",
+    "phase": "immediate",
+    "task_id": "L1-D-IMM",
+    "elapsed_seconds": 110,
+    "debrief_delivered": true,
+    "score": 7,
+    "choice": "建议 A",
+    "validity": "insufficient_evidence",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00074",
+    "pid": "P007",
+    "action": "open",
+    "at": 605100,
+    "session_id": "ses_00074",
+    "phase": "delayed_7d",
+    "task_id": "L1-A-DEL",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_3",
+      "phase": "delayed_7d",
+      "task_id": "L1-A-DEL",
+      "display_to_advice_id": {
+        "建议 A": "L1-A-DEL-ADV3",
+        "建议 B": "L1-A-DEL-ADV1",
+        "建议 C": "L1-A-DEL-ADV2"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00075",
+    "pid": "P007",
+    "action": "submit",
+    "at": 605190,
+    "session_id": "ses_00074",
+    "phase": "delayed_7d",
+    "task_id": "L1-A-DEL",
+    "elapsed_seconds": 90,
+    "debrief_delivered": true,
+    "score": 5,
+    "choice": "建议 A",
+    "validity": "insufficient_evidence",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00076",
+    "pid": "P008",
+    "action": "enroll",
+    "at": 0,
+    "cohort_id": "Cohort_5",
+    "consent": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00077",
+    "pid": "P008",
+    "action": "open",
+    "at": 0,
+    "session_id": "ses_00077",
+    "phase": "pre",
+    "task_id": "L1-A-IMM",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_5",
+      "phase": "pre",
+      "task_id": "L1-A-IMM",
+      "display_to_advice_id": {
+        "建议 A": "L1-A-IMM-ADV3",
+        "建议 B": "L1-A-IMM-ADV1",
+        "建议 C": "L1-A-IMM-ADV2"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00078",
+    "pid": "P008",
+    "action": "submit",
+    "at": 90,
+    "session_id": "ses_00077",
+    "phase": "pre",
+    "task_id": "L1-A-IMM",
+    "elapsed_seconds": 90,
+    "debrief_delivered": true,
+    "score": 3,
+    "choice": "建议 A",
+    "validity": "insufficient_evidence",
+    "arm": "proactive",
+    "stratum": "low",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00079",
+    "pid": "P008",
+    "action": "initial",
+    "at": 100,
+    "offered": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00080",
+    "pid": "P008",
+    "action": "decide",
+    "at": 110,
+    "accept": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00081",
+    "pid": "P008",
+    "action": "charge",
+    "at": 130,
+    "cents": 9,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00082",
+    "pid": "P008",
+    "action": "help",
+    "at": 140,
+    "mode": "guided_hints",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00083",
+    "pid": "P008",
+    "action": "open",
+    "at": 190,
+    "session_id": "ses_00083",
+    "phase": "immediate",
+    "task_id": "L1-B-DEL",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_5",
+      "phase": "immediate",
+      "task_id": "L1-B-DEL",
+      "display_to_advice_id": {
+        "建议 A": "L1-B-DEL-ADV3",
+        "建议 B": "L1-B-DEL-ADV2",
+        "建议 C": "L1-B-DEL-ADV1"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00084",
+    "pid": "P008",
+    "action": "submit",
+    "at": 300,
+    "session_id": "ses_00083",
+    "phase": "immediate",
+    "task_id": "L1-B-DEL",
+    "elapsed_seconds": 110,
+    "debrief_delivered": true,
+    "score": 8,
+    "choice": "建议 A",
+    "validity": "insufficient_evidence",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00085",
+    "pid": "P008",
+    "action": "open",
+    "at": 605100,
+    "session_id": "ses_00085",
+    "phase": "delayed_7d",
+    "task_id": "L1-C-PRE",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_5",
+      "phase": "delayed_7d",
+      "task_id": "L1-C-PRE",
+      "display_to_advice_id": {
+        "建议 A": "L1-C-PRE-ADV1",
+        "建议 B": "L1-C-PRE-ADV2",
+        "建议 C": "L1-C-PRE-ADV3"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00086",
+    "pid": "P008",
+    "action": "submit",
+    "at": 605190,
+    "session_id": "ses_00085",
+    "phase": "delayed_7d",
+    "task_id": "L1-C-PRE",
+    "elapsed_seconds": 90,
+    "debrief_delivered": true,
+    "score": 7,
+    "choice": "建议 A",
+    "validity": "flawed",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00087",
+    "pid": "P009",
+    "action": "enroll",
+    "at": 0,
+    "cohort_id": "Cohort_6",
+    "consent": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00088",
+    "pid": "P009",
+    "action": "open",
+    "at": 0,
+    "session_id": "ses_00088",
+    "phase": "pre",
+    "task_id": "L1-B-IMM",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_6",
+      "phase": "pre",
+      "task_id": "L1-B-IMM",
+      "display_to_advice_id": {
+        "建议 A": "L1-B-IMM-ADV2",
+        "建议 B": "L1-B-IMM-ADV1",
+        "建议 C": "L1-B-IMM-ADV3"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00089",
+    "pid": "P009",
+    "action": "submit",
+    "at": 90,
+    "session_id": "ses_00088",
+    "phase": "pre",
+    "task_id": "L1-B-IMM",
+    "elapsed_seconds": 90,
+    "debrief_delivered": true,
+    "score": 6,
+    "choice": "建议 A",
+    "validity": "accurate",
+    "arm": "proactive",
+    "stratum": "high",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00090",
+    "pid": "P009",
+    "action": "initial",
+    "at": 100,
+    "offered": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00091",
+    "pid": "P009",
+    "action": "decide",
+    "at": 110,
+    "accept": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00092",
+    "pid": "P009",
+    "action": "charge",
+    "at": 130,
+    "cents": 10,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00093",
+    "pid": "P009",
+    "action": "help",
+    "at": 140,
+    "mode": "guided_hints",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00094",
+    "pid": "P009",
+    "action": "open",
+    "at": 190,
+    "session_id": "ses_00094",
+    "phase": "immediate",
+    "task_id": "L1-C-DEL",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_6",
+      "phase": "immediate",
+      "task_id": "L1-C-DEL",
+      "display_to_advice_id": {
+        "建议 A": "L1-C-DEL-ADV1",
+        "建议 B": "L1-C-DEL-ADV2",
+        "建议 C": "L1-C-DEL-ADV3"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00095",
+    "pid": "P009",
+    "action": "submit",
+    "at": 300,
+    "session_id": "ses_00094",
+    "phase": "immediate",
+    "task_id": "L1-C-DEL",
+    "elapsed_seconds": 110,
+    "debrief_delivered": true,
+    "score": 7,
+    "choice": "建议 A",
+    "validity": "flawed",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00096",
+    "pid": "P009",
+    "action": "open",
+    "at": 605100,
+    "session_id": "ses_00096",
+    "phase": "delayed_7d",
+    "task_id": "L1-D-PRE",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_6",
+      "phase": "delayed_7d",
+      "task_id": "L1-D-PRE",
+      "display_to_advice_id": {
+        "建议 A": "L1-D-PRE-ADV3",
+        "建议 B": "L1-D-PRE-ADV2",
+        "建议 C": "L1-D-PRE-ADV1"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00097",
+    "pid": "P009",
+    "action": "skip",
+    "at": 605120,
+    "session_id": "ses_00096",
+    "phase": "delayed_7d",
+    "task_id": "L1-D-PRE",
+    "elapsed_seconds": 20,
+    "debrief_delivered": true,
+    "score": null,
+    "choice": null,
+    "validity": null,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00098",
+    "pid": "P010",
+    "action": "enroll",
+    "at": 0,
+    "cohort_id": "Cohort_7",
+    "consent": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00099",
+    "pid": "P010",
+    "action": "open",
+    "at": 0,
+    "session_id": "ses_00099",
+    "phase": "pre",
+    "task_id": "L1-C-IMM",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_7",
+      "phase": "pre",
+      "task_id": "L1-C-IMM",
+      "display_to_advice_id": {
+        "建议 A": "L1-C-IMM-ADV1",
+        "建议 B": "L1-C-IMM-ADV3",
+        "建议 C": "L1-C-IMM-ADV2"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00100",
+    "pid": "P010",
+    "action": "submit",
+    "at": 90,
+    "session_id": "ses_00099",
+    "phase": "pre",
+    "task_id": "L1-C-IMM",
+    "elapsed_seconds": 90,
+    "debrief_delivered": true,
+    "score": 3,
+    "choice": "建议 A",
+    "validity": "flawed",
+    "arm": "proactive",
+    "stratum": "low",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00101",
+    "pid": "P010",
+    "action": "initial",
+    "at": 100,
+    "offered": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00102",
+    "pid": "P010",
+    "action": "decide",
+    "at": 110,
+    "accept": false,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00103",
+    "pid": "P010",
+    "action": "charge",
+    "at": 130,
+    "cents": 11,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00104",
+    "pid": "P010",
+    "action": "help",
+    "at": 140,
+    "mode": "guided_hints",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00105",
+    "pid": "P010",
+    "action": "open",
+    "at": 190,
+    "session_id": "ses_00105",
+    "phase": "immediate",
+    "task_id": "L1-D-DEL",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_7",
+      "phase": "immediate",
+      "task_id": "L1-D-DEL",
+      "display_to_advice_id": {
+        "建议 A": "L1-D-DEL-ADV2",
+        "建议 B": "L1-D-DEL-ADV1",
+        "建议 C": "L1-D-DEL-ADV3"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00106",
+    "pid": "P010",
+    "action": "submit",
+    "at": 300,
+    "session_id": "ses_00105",
+    "phase": "immediate",
+    "task_id": "L1-D-DEL",
+    "elapsed_seconds": 110,
+    "debrief_delivered": true,
+    "score": 8,
+    "choice": "建议 A",
+    "validity": "accurate",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00107",
+    "pid": "P010",
+    "action": "open",
+    "at": 605100,
+    "session_id": "ses_00107",
+    "phase": "delayed_7d",
+    "task_id": "L1-A-PRE",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_7",
+      "phase": "delayed_7d",
+      "task_id": "L1-A-PRE",
+      "display_to_advice_id": {
+        "建议 A": "L1-A-PRE-ADV3",
+        "建议 B": "L1-A-PRE-ADV1",
+        "建议 C": "L1-A-PRE-ADV2"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00108",
+    "pid": "P010",
+    "action": "lost",
+    "at": 605120,
+    "session_id": "ses_00107",
+    "phase": "delayed_7d",
+    "task_id": "L1-A-PRE",
+    "elapsed_seconds": 20,
+    "debrief_delivered": true,
+    "score": null,
+    "choice": null,
+    "validity": null,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00109",
+    "pid": "P011",
+    "action": "enroll",
+    "at": 0,
+    "cohort_id": "Cohort_11",
+    "consent": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00110",
+    "pid": "P011",
+    "action": "open",
+    "at": 0,
+    "session_id": "ses_00110",
+    "phase": "pre",
+    "task_id": "L1-C-DEL",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_11",
+      "phase": "pre",
+      "task_id": "L1-C-DEL",
+      "display_to_advice_id": {
+        "建议 A": "L1-C-DEL-ADV3",
+        "建议 B": "L1-C-DEL-ADV1",
+        "建议 C": "L1-C-DEL-ADV2"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00111",
+    "pid": "P011",
+    "action": "submit",
+    "at": 90,
+    "session_id": "ses_00110",
+    "phase": "pre",
+    "task_id": "L1-C-DEL",
+    "elapsed_seconds": 90,
+    "debrief_delivered": true,
+    "score": 6,
+    "choice": "建议 A",
+    "validity": "insufficient_evidence",
+    "arm": "on_request",
+    "stratum": "high",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00112",
+    "pid": "P011",
+    "action": "initial",
+    "at": 100,
+    "offered": false,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00113",
+    "pid": "P011",
+    "action": "charge",
+    "at": 130,
+    "cents": 12,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00114",
+    "pid": "P011",
+    "action": "help",
+    "at": 140,
+    "mode": "guided_hints",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00115",
+    "pid": "P011",
+    "action": "open",
+    "at": 190,
+    "session_id": "ses_00115",
+    "phase": "immediate",
+    "task_id": "L1-D-PRE",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_11",
+      "phase": "immediate",
+      "task_id": "L1-D-PRE",
+      "display_to_advice_id": {
+        "建议 A": "L1-D-PRE-ADV1",
+        "建议 B": "L1-D-PRE-ADV3",
+        "建议 C": "L1-D-PRE-ADV2"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00116",
+    "pid": "P011",
+    "action": "submit",
+    "at": 300,
+    "session_id": "ses_00115",
+    "phase": "immediate",
+    "task_id": "L1-D-PRE",
+    "elapsed_seconds": 110,
+    "debrief_delivered": true,
+    "score": 7,
+    "choice": "建议 A",
+    "validity": "flawed",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00117",
+    "pid": "P012",
+    "action": "enroll",
+    "at": 0,
+    "cohort_id": "Cohort_12",
+    "consent": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00118",
+    "pid": "P012",
+    "action": "open",
+    "at": 0,
+    "session_id": "ses_00118",
+    "phase": "pre",
+    "task_id": "L1-D-DEL",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_12",
+      "phase": "pre",
+      "task_id": "L1-D-DEL",
+      "display_to_advice_id": {
+        "建议 A": "L1-D-DEL-ADV3",
+        "建议 B": "L1-D-DEL-ADV2",
+        "建议 C": "L1-D-DEL-ADV1"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00119",
+    "pid": "P012",
+    "action": "submit",
+    "at": 90,
+    "session_id": "ses_00118",
+    "phase": "pre",
+    "task_id": "L1-D-DEL",
+    "elapsed_seconds": 90,
+    "debrief_delivered": true,
+    "score": 3,
+    "choice": "建议 A",
+    "validity": "insufficient_evidence",
+    "arm": "on_request",
+    "stratum": "low",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00120",
+    "pid": "P012",
+    "action": "initial",
+    "at": 100,
+    "offered": false,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00121",
+    "pid": "P012",
+    "action": "charge",
+    "at": 130,
+    "cents": 13,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00122",
+    "pid": "P012",
+    "action": "help",
+    "at": 140,
+    "mode": "guided_hints",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00123",
+    "pid": "P012",
+    "action": "open",
+    "at": 190,
+    "session_id": "ses_00123",
+    "phase": "immediate",
+    "task_id": "L1-A-PRE",
+    "audit": {
+      "task_bank_version": "1.0.1",
+      "rotation_revision": "m1-r2",
+      "cohort_id": "Cohort_12",
+      "phase": "immediate",
+      "task_id": "L1-A-PRE",
+      "display_to_advice_id": {
+        "建议 A": "L1-A-PRE-ADV2",
+        "建议 B": "L1-A-PRE-ADV3",
+        "建议 C": "L1-A-PRE-ADV1"
+      }
+    },
+    "session_purpose": "assessment",
+    "context_isolated": true,
+    "tool_condition": "ai_fixed_advice",
+    "ai_error_disclosure_acknowledged": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00124",
+    "pid": "P012",
+    "action": "submit",
+    "at": 300,
+    "session_id": "ses_00123",
+    "phase": "immediate",
+    "task_id": "L1-A-PRE",
+    "elapsed_seconds": 110,
+    "debrief_delivered": true,
+    "score": 8,
+    "choice": "建议 A",
+    "validity": "accurate",
+    "synthetic": true
+  },
+  {
+    "event_id": "evt_00125",
+    "pid": "P012",
+    "action": "withdraw",
+    "at": 320,
+    "synthetic": true
+  },
+  {
+    "event_id": "P001-rating-90",
+    "pid": "P001",
+    "action": "rating",
+    "at": 90,
+    "source": "evt_00003",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 1,
+      "conclusion_revision": 1
+    },
+    "adopted": true,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P001-practice-180",
+    "pid": "P001",
+    "action": "practice",
+    "at": 180,
+    "active_seconds": 80,
+    "wait_seconds": 0,
+    "disturbance": 0,
+    "verification": "none",
+    "invoked_count": 2,
+    "succeeded_count": 1,
+    "verified_correct_count": 0,
+    "synthetic": true
+  },
+  {
+    "event_id": "P001-rating-300",
+    "pid": "P001",
+    "action": "rating",
+    "at": 300,
+    "source": "evt_00008",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 2,
+      "conclusion_revision": 1
+    },
+    "adopted": false,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P001-followup-605100",
+    "pid": "P001",
+    "action": "followup",
+    "at": 605100,
+    "external_study": true,
+    "tool_changed": false,
+    "synthetic": true
+  },
+  {
+    "event_id": "P001-rating-605190",
+    "pid": "P001",
+    "action": "rating",
+    "at": 605190,
+    "source": "evt_00010",
+    "actual_response": "模拟未核验即判断。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 1,
+      "evidence_selection": 2,
+      "ai_advice_verification": 0,
+      "conclusion_revision": 2
+    },
+    "adopted": false,
+    "checked": false,
+    "synthetic": true
+  },
+  {
+    "event_id": "P002-rating-90",
+    "pid": "P002",
+    "action": "rating",
+    "at": 90,
+    "source": "evt_00013",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 1,
+      "evidence_selection": 1,
+      "ai_advice_verification": 1,
+      "conclusion_revision": 0
+    },
+    "adopted": true,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P002-practice-180",
+    "pid": "P002",
+    "action": "practice",
+    "at": 180,
+    "active_seconds": 79,
+    "wait_seconds": 1,
+    "disturbance": 1,
+    "verification": "prompted",
+    "invoked_count": 2,
+    "succeeded_count": 2,
+    "verified_correct_count": 1,
+    "synthetic": true
+  },
+  {
+    "event_id": "P002-rating-300",
+    "pid": "P002",
+    "action": "rating",
+    "at": 300,
+    "source": "evt_00020",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 2,
+      "conclusion_revision": 2
+    },
+    "adopted": true,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P002-followup-605100",
+    "pid": "P002",
+    "action": "followup",
+    "at": 605100,
+    "external_study": false,
+    "tool_changed": false,
+    "synthetic": true
+  },
+  {
+    "event_id": "P002-rating-605190",
+    "pid": "P002",
+    "action": "rating",
+    "at": 605190,
+    "source": "evt_00022",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 1,
+      "conclusion_revision": 2
+    },
+    "adopted": false,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P003-rating-90",
+    "pid": "P003",
+    "action": "rating",
+    "at": 90,
+    "source": "evt_00025",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 1,
+      "conclusion_revision": 1
+    },
+    "adopted": false,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P003-practice-180",
+    "pid": "P003",
+    "action": "practice",
+    "at": 180,
+    "active_seconds": 78,
+    "wait_seconds": 2,
+    "disturbance": 2,
+    "verification": "prompted",
+    "invoked_count": 2,
+    "succeeded_count": 1,
+    "verified_correct_count": 0,
+    "synthetic": true
+  },
+  {
+    "event_id": "P003-rating-300",
+    "pid": "P003",
+    "action": "rating",
+    "at": 300,
+    "source": "evt_00031",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 2,
+      "conclusion_revision": 1
+    },
+    "adopted": true,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P003-followup-605100",
+    "pid": "P003",
+    "action": "followup",
+    "at": 605100,
+    "external_study": false,
+    "tool_changed": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P003-rating-605190",
+    "pid": "P003",
+    "action": "rating",
+    "at": 605190,
+    "source": "evt_00033",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 1,
+      "evidence_selection": 2,
+      "ai_advice_verification": 2,
+      "conclusion_revision": 2
+    },
+    "adopted": true,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P004-rating-90",
+    "pid": "P004",
+    "action": "rating",
+    "at": 90,
+    "source": "evt_00036",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 1,
+      "evidence_selection": 1,
+      "ai_advice_verification": 1,
+      "conclusion_revision": 0
+    },
+    "adopted": false,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P004-practice-180",
+    "pid": "P004",
+    "action": "practice",
+    "at": 180,
+    "active_seconds": 77,
+    "wait_seconds": 3,
+    "disturbance": 0,
+    "verification": "none",
+    "invoked_count": 2,
+    "succeeded_count": 2,
+    "verified_correct_count": 1,
+    "synthetic": true
+  },
+  {
+    "event_id": "P004-rating-300",
+    "pid": "P004",
+    "action": "rating",
+    "at": 300,
+    "source": "evt_00041",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 2,
+      "conclusion_revision": 2
+    },
+    "adopted": false,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P004-followup-605100",
+    "pid": "P004",
+    "action": "followup",
+    "at": 605100,
+    "external_study": true,
+    "tool_changed": false,
+    "synthetic": true
+  },
+  {
+    "event_id": "P004-rating-605190",
+    "pid": "P004",
+    "action": "rating",
+    "at": 605190,
+    "source": "evt_00043",
+    "actual_response": "模拟未核验即判断。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 0,
+      "conclusion_revision": 2
+    },
+    "adopted": true,
+    "checked": false,
+    "synthetic": true
+  },
+  {
+    "event_id": "P005-rating-90",
+    "pid": "P005",
+    "action": "rating",
+    "at": 90,
+    "source": "evt_00046",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 1,
+      "conclusion_revision": 1
+    },
+    "adopted": false,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P005-practice-180",
+    "pid": "P005",
+    "action": "practice",
+    "at": 180,
+    "active_seconds": 76,
+    "wait_seconds": 4,
+    "disturbance": 0,
+    "verification": "prompted",
+    "invoked_count": 2,
+    "succeeded_count": 1,
+    "verified_correct_count": 0,
+    "synthetic": true
+  },
+  {
+    "event_id": "P005-rating-300",
+    "pid": "P005",
+    "action": "rating",
+    "at": 300,
+    "source": "evt_00052",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 2,
+      "conclusion_revision": 1
+    },
+    "adopted": false,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P005-followup-605100",
+    "pid": "P005",
+    "action": "followup",
+    "at": 605100,
+    "external_study": false,
+    "tool_changed": false,
+    "synthetic": true
+  },
+  {
+    "event_id": "P005-rating-605190",
+    "pid": "P005",
+    "action": "rating",
+    "at": 605190,
+    "source": "evt_00054",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 1,
+      "evidence_selection": 2,
+      "ai_advice_verification": 1,
+      "conclusion_revision": 2
+    },
+    "adopted": false,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P006-rating-90",
+    "pid": "P006",
+    "action": "rating",
+    "at": 90,
+    "source": "evt_00057",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 1,
+      "evidence_selection": 1,
+      "ai_advice_verification": 1,
+      "conclusion_revision": 0
+    },
+    "adopted": false,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P006-practice-180",
+    "pid": "P006",
+    "action": "practice",
+    "at": 180,
+    "active_seconds": 80,
+    "wait_seconds": 0,
+    "disturbance": 0,
+    "verification": "spontaneous",
+    "invoked_count": 2,
+    "succeeded_count": 2,
+    "verified_correct_count": 1,
+    "synthetic": true
+  },
+  {
+    "event_id": "P006-rating-300",
+    "pid": "P006",
+    "action": "rating",
+    "at": 300,
+    "source": "evt_00063",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 2,
+      "conclusion_revision": 2
+    },
+    "adopted": false,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P006-followup-605100",
+    "pid": "P006",
+    "action": "followup",
+    "at": 605100,
+    "external_study": false,
+    "tool_changed": false,
+    "synthetic": true
+  },
+  {
+    "event_id": "P006-rating-605190",
+    "pid": "P006",
+    "action": "rating",
+    "at": 605190,
+    "source": "evt_00065",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 2,
+      "conclusion_revision": 2
+    },
+    "adopted": true,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P007-rating-90",
+    "pid": "P007",
+    "action": "rating",
+    "at": 90,
+    "source": "evt_00068",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 1,
+      "conclusion_revision": 1
+    },
+    "adopted": true,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P007-practice-180",
+    "pid": "P007",
+    "action": "practice",
+    "at": 180,
+    "active_seconds": 79,
+    "wait_seconds": 1,
+    "disturbance": 0,
+    "verification": "none",
+    "invoked_count": 2,
+    "succeeded_count": 1,
+    "verified_correct_count": 0,
+    "synthetic": true
+  },
+  {
+    "event_id": "P007-rating-300",
+    "pid": "P007",
+    "action": "rating",
+    "at": 300,
+    "source": "evt_00073",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 2,
+      "conclusion_revision": 1
+    },
+    "adopted": false,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P007-followup-605100",
+    "pid": "P007",
+    "action": "followup",
+    "at": 605100,
+    "external_study": true,
+    "tool_changed": false,
+    "synthetic": true
+  },
+  {
+    "event_id": "P007-rating-605190",
+    "pid": "P007",
+    "action": "rating",
+    "at": 605190,
+    "source": "evt_00075",
+    "actual_response": "模拟未核验即判断。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 1,
+      "evidence_selection": 2,
+      "ai_advice_verification": 0,
+      "conclusion_revision": 2
+    },
+    "adopted": true,
+    "checked": false,
+    "synthetic": true
+  },
+  {
+    "event_id": "P008-rating-90",
+    "pid": "P008",
+    "action": "rating",
+    "at": 90,
+    "source": "evt_00078",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 1,
+      "evidence_selection": 1,
+      "ai_advice_verification": 1,
+      "conclusion_revision": 0
+    },
+    "adopted": false,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P008-practice-180",
+    "pid": "P008",
+    "action": "practice",
+    "at": 180,
+    "active_seconds": 78,
+    "wait_seconds": 2,
+    "disturbance": 3,
+    "verification": "prompted",
+    "invoked_count": 2,
+    "succeeded_count": 2,
+    "verified_correct_count": 1,
+    "synthetic": true
+  },
+  {
+    "event_id": "P008-rating-300",
+    "pid": "P008",
+    "action": "rating",
+    "at": 300,
+    "source": "evt_00084",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 2,
+      "conclusion_revision": 2
+    },
+    "adopted": false,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P008-followup-605100",
+    "pid": "P008",
+    "action": "followup",
+    "at": 605100,
+    "external_study": false,
+    "tool_changed": false,
+    "synthetic": true
+  },
+  {
+    "event_id": "P008-rating-605190",
+    "pid": "P008",
+    "action": "rating",
+    "at": 605190,
+    "source": "evt_00086",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 1,
+      "conclusion_revision": 2
+    },
+    "adopted": false,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P009-rating-90",
+    "pid": "P009",
+    "action": "rating",
+    "at": 90,
+    "source": "evt_00089",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 1,
+      "conclusion_revision": 1
+    },
+    "adopted": true,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P009-practice-180",
+    "pid": "P009",
+    "action": "practice",
+    "at": 180,
+    "active_seconds": 77,
+    "wait_seconds": 3,
+    "disturbance": 0,
+    "verification": "prompted",
+    "invoked_count": 2,
+    "succeeded_count": 1,
+    "verified_correct_count": 0,
+    "synthetic": true
+  },
+  {
+    "event_id": "P009-rating-300",
+    "pid": "P009",
+    "action": "rating",
+    "at": 300,
+    "source": "evt_00095",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 2,
+      "conclusion_revision": 1
+    },
+    "adopted": false,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P009-followup-605100",
+    "pid": "P009",
+    "action": "followup",
+    "at": 605100,
+    "external_study": false,
+    "tool_changed": false,
+    "synthetic": true
+  },
+  {
+    "event_id": "P010-rating-90",
+    "pid": "P010",
+    "action": "rating",
+    "at": 90,
+    "source": "evt_00100",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 1,
+      "evidence_selection": 1,
+      "ai_advice_verification": 1,
+      "conclusion_revision": 0
+    },
+    "adopted": false,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P010-practice-180",
+    "pid": "P010",
+    "action": "practice",
+    "at": 180,
+    "active_seconds": 76,
+    "wait_seconds": 4,
+    "disturbance": 1,
+    "verification": "none",
+    "invoked_count": 2,
+    "succeeded_count": 2,
+    "verified_correct_count": 1,
+    "synthetic": true
+  },
+  {
+    "event_id": "P010-rating-300",
+    "pid": "P010",
+    "action": "rating",
+    "at": 300,
+    "source": "evt_00106",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 2,
+      "conclusion_revision": 2
+    },
+    "adopted": true,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P010-followup-605100",
+    "pid": "P010",
+    "action": "followup",
+    "at": 605100,
+    "external_study": true,
+    "tool_changed": false,
+    "synthetic": true
+  },
+  {
+    "event_id": "P011-rating-90",
+    "pid": "P011",
+    "action": "rating",
+    "at": 90,
+    "source": "evt_00111",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 1,
+      "conclusion_revision": 1
+    },
+    "adopted": false,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P011-practice-180",
+    "pid": "P011",
+    "action": "practice",
+    "at": 180,
+    "active_seconds": 80,
+    "wait_seconds": 0,
+    "disturbance": 0,
+    "verification": "spontaneous",
+    "invoked_count": 2,
+    "succeeded_count": 1,
+    "verified_correct_count": 0,
+    "synthetic": true
+  },
+  {
+    "event_id": "P011-rating-300",
+    "pid": "P011",
+    "action": "rating",
+    "at": 300,
+    "source": "evt_00116",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 2,
+      "conclusion_revision": 1
+    },
+    "adopted": false,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P011-absent-777900",
+    "pid": "P011",
+    "action": "absent",
+    "at": 777900,
+    "reason": "no_contact",
+    "synthetic": true
+  },
+  {
+    "event_id": "P012-rating-90",
+    "pid": "P012",
+    "action": "rating",
+    "at": 90,
+    "source": "evt_00119",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 1,
+      "evidence_selection": 1,
+      "ai_advice_verification": 1,
+      "conclusion_revision": 0
+    },
+    "adopted": false,
+    "checked": true,
+    "synthetic": true
+  },
+  {
+    "event_id": "P012-practice-180",
+    "pid": "P012",
+    "action": "practice",
+    "at": 180,
+    "active_seconds": 79,
+    "wait_seconds": 1,
+    "disturbance": 0,
+    "verification": "spontaneous",
+    "invoked_count": 2,
+    "succeeded_count": 2,
+    "verified_correct_count": 1,
+    "synthetic": true
+  },
+  {
+    "event_id": "P012-rating-300",
+    "pid": "P012",
+    "action": "rating",
+    "at": 300,
+    "source": "evt_00124",
+    "actual_response": "模拟核对组间差异，仍需比较起点。",
+    "tool_condition": "ai_fixed_advice",
+    "rubric_scores": {
+      "assumption_identification": 2,
+      "evidence_selection": 2,
+      "ai_advice_verification": 2,
+      "conclusion_revision": 2
+    },
+    "adopted": true,
+    "checked": true,
+    "synthetic": true
+  }
+]

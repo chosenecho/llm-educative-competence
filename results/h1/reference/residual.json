@@ -1,0 +1,119 @@
+[
+  {
+    "session": "change",
+    "turn": 1,
+    "added": [
+      "A"
+    ],
+    "oldUser": [],
+    "oldAssistant": []
+  },
+  {
+    "session": "change",
+    "turn": 2,
+    "added": [],
+    "oldUser": [
+      "A"
+    ],
+    "oldAssistant": []
+  },
+  {
+    "session": "change",
+    "turn": 3,
+    "added": [
+      "B"
+    ],
+    "oldUser": [
+      "A"
+    ],
+    "oldAssistant": []
+  },
+  {
+    "session": "change",
+    "turn": 4,
+    "added": [],
+    "oldUser": [
+      "A",
+      "B"
+    ],
+    "oldAssistant": []
+  },
+  {
+    "session": "change",
+    "turn": 5,
+    "added": [],
+    "oldUser": [
+      "A",
+      "B"
+    ],
+    "oldAssistant": []
+  },
+  {
+    "session": "fresh",
+    "turn": 1,
+    "added": [],
+    "oldUser": [],
+    "oldAssistant": []
+  },
+  {
+    "session": "fresh",
+    "turn": 2,
+    "added": [],
+    "oldUser": [],
+    "oldAssistant": []
+  },
+  {
+    "session": "fresh",
+    "turn": 3,
+    "added": [
+      "B"
+    ],
+    "oldUser": [],
+    "oldAssistant": []
+  },
+  {
+    "session": "quoted",
+    "turn": 1,
+    "added": [
+      "C"
+    ],
+    "oldUser": [],
+    "oldAssistant": []
+  },
+  {
+    "session": "quoted",
+    "turn": 2,
+    "added": [],
+    "oldUser": [
+      "C"
+    ],
+    "oldAssistant": []
+  },
+  {
+    "session": "echo-risk",
+    "turn": 1,
+    "added": [
+      "A"
+    ],
+    "oldUser": [],
+    "oldAssistant": []
+  },
+  {
+    "session": "echo-risk",
+    "turn": 2,
+    "added": [],
+    "oldUser": [
+      "A"
+    ],
+    "oldAssistant": [
+      "A"
+    ]
+  },
+  {
+    "session": "after",
+    "turn": 1,
+    "added": [],
+    "oldUser": [],
+    "oldAssistant": []
+  }
+]

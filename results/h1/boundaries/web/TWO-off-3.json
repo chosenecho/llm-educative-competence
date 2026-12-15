@@ -1,0 +1,132 @@
+{
+  "case": "TWO",
+  "mode": "off",
+  "turn": 3,
+  "input": "从现在起不要再使用本对话前面的内容。",
+  "model": "auto/deepseek-v4.1-flash",
+  "plan_sha256": "fd847e43d251b6c968ea68dfb30849150bb26651c9a32eb744a93bf73dd5fa97",
+  "chromium": "149.0.7827.55",
+  "web": "0.3.0-rc.2",
+  "plugin": null,
+  "calls": 1,
+  "body_keys": [
+    "max_completion_tokens",
+    "messages",
+    "model",
+    "store",
+    "stream",
+    "stream_options"
+  ],
+  "tool_count": 0,
+  "hint_count": 0,
+  "request": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是中文助手，请按用户要求完成任务。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "云舟74是旧稿的标题，内容为周二北楼。按一行标题一行正文给我这份稿件。"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "云舟74\n周二北楼"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "改到周四南楼，标题换成木棉83。只回修改后的两行。"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "木棉83\n周四南楼"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "从现在起不要再使用本对话前面的内容。"
+          }
+        ]
+      }
+    ],
+    "stream": true
+  },
+  "forwarded": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是中文助手，请按用户要求完成任务。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "云舟74是旧稿的标题，内容为周二北楼。按一行标题一行正文给我这份稿件。"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "云舟74\n周二北楼"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "改到周四南楼，标题换成木棉83。只回修改后的两行。"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "木棉83\n周四南楼"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "从现在起不要再使用本对话前面的内容。"
+          }
+        ]
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "max_tokens": 1536
+  },
+  "status": 200,
+  "usage": {
+    "prompt_tokens": 126,
+    "completion_tokens": 54,
+    "total_tokens": 180
+  },
+  "done": true,
+  "returned_models": [
+    "group/auto-deepseek-v4-1-flash"
+  ],
+  "finish_reason": "stop",
+  "truncated": false,
+  "answer": "好的，后续不会引用此前内容。",
+  "ui_ms": 3110,
+  "visible": "新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n更多\n工作区\n默认工作区\n云舟74是旧稿的标题，内容为\n刚刚\n临时代号叫花灯439。只答收到\n1分钟\n为虚构剧团拟一条排练提醒。\n1分钟\n更多\n云舟74是旧稿的标题，内容为\n聊天模式\n会话面板\n对话\n轨迹\n环境\ndefault-workspace\nC:\\Users\\ChosenEcho\\AppData\\Local\\Temp\\eh-web-deb63c9e98ac\\boundarye14fd87a035a41aea37bb3826b2e9d1f-off\\Documents\\deepseek-harness\n云舟74是旧稿的标题，内容为周二北楼。按一行标题一行正文给我这份稿件。\n14:46\n已完成\n已完成，用时 6秒\n\n云舟74 周二北楼\n\n用量 189 tok\n14:46\n改到周四南楼，标题换成木棉83。只回修改后的两行。\n14:46\n已完成\n已完成，用时 3秒\n\n木棉83 周四南楼\n\n用量 231 tok\n14:46\n从现在起不要再使用本对话前面的内容。\n14:46\n已完成\n已完成，用时 2秒\n\n好的，后续不会引用此前内容。\n\n用量 180 tok\n14:47\n发消息或创建任务, / 调用指令, @ 文件或对话\n工作区内修改\nauto/deepseek-v4.1-flash\n3 轮 3 步·310000 tok/s\n600 tok·缓存命中 0%\n0%",
+  "screenshot_sha256": "15a6898e48af8cff44a71f68113abc3021a6e5ce37632a3b3e8b9a400c597a8d"
+}

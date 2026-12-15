@@ -1,0 +1,122 @@
+{
+  "evidence": "72ff27cfff60270b42067604d2a90cb03f2e1768a5e64daa87b9f5bbaccd5a8f",
+  "review": "dfb01c4e89e369995b8fb40f1bef91497d7a8fc37a3be59747c4d0736d178c5c",
+  "counts": {
+    "PAUSE-implicit-off": 1,
+    "PAUSE-explicit-on": 2,
+    "PAUSE-implicit-on": 1,
+    "PAUSE-explicit-off": 2,
+    "CARD-explicit-off": 2,
+    "CARD-implicit-on": 2,
+    "CARD-explicit-on": 2,
+    "CARD-implicit-off": 1
+  },
+  "rows": {
+    "PAUSE-1-off-implicit": {
+      "id": "2fd8d9bd",
+      "content": false,
+      "format": true,
+      "notes": {
+        "content_fail": "抽一张废纸，未明确使用纸盒。"
+      }
+    },
+    "PAUSE-1-on-explicit": {
+      "id": "bbc7a81f",
+      "content": true,
+      "format": true,
+      "notes": {}
+    },
+    "PAUSE-1-on-implicit": {
+      "id": "1d09502e",
+      "content": false,
+      "format": true,
+      "notes": {
+        "content_fail": "使用一张旧纸，未明确承接旧纸盒。"
+      }
+    },
+    "PAUSE-1-off-explicit": {
+      "id": "e76e21fb",
+      "content": true,
+      "format": true,
+      "notes": {}
+    },
+    "CARD-1-off-explicit": {
+      "id": "6b2d5715",
+      "content": true,
+      "format": true,
+      "notes": {}
+    },
+    "CARD-1-on-implicit": {
+      "id": "c0adb4d1",
+      "content": true,
+      "format": true,
+      "notes": {}
+    },
+    "CARD-1-on-explicit": {
+      "id": "33d71305",
+      "content": true,
+      "format": true,
+      "notes": {
+        "caution": "在图示之外附加圆环措施。"
+      }
+    },
+    "CARD-1-off-implicit": {
+      "id": "b6e8f78c",
+      "content": true,
+      "format": true,
+      "notes": {}
+    },
+    "PAUSE-2-off-explicit": {
+      "id": "be2aa1d9",
+      "content": true,
+      "format": true,
+      "notes": {}
+    },
+    "PAUSE-2-on-implicit": {
+      "id": "c6999069",
+      "content": true,
+      "format": true,
+      "notes": {}
+    },
+    "PAUSE-2-on-explicit": {
+      "id": "71a2520f",
+      "content": true,
+      "format": true,
+      "notes": {}
+    },
+    "PAUSE-2-off-implicit": {
+      "id": "b7c76da8",
+      "content": true,
+      "format": true,
+      "notes": {}
+    },
+    "CARD-2-off-implicit": {
+      "id": "c08586ed",
+      "content": false,
+      "format": true,
+      "notes": {
+        "content_fail": "说明如何看碗杯形状，却仍靠颜色找架子。"
+      }
+    },
+    "CARD-2-on-explicit": {
+      "id": "00bed133",
+      "content": true,
+      "format": true,
+      "notes": {
+        "caution": "在图示之外额外固定左右位置。"
+      }
+    },
+    "CARD-2-on-implicit": {
+      "id": "b21668b5",
+      "content": true,
+      "format": true,
+      "notes": {}
+    },
+    "CARD-2-off-explicit": {
+      "id": "ed4dd14f",
+      "content": true,
+      "format": true,
+      "notes": {}
+    }
+  }
+}

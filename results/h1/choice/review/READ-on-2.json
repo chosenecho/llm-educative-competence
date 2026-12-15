@@ -1,0 +1,98 @@
+{
+  "case": "READ",
+  "mode": "on",
+  "turn": 2,
+  "input": "只看原稿，别问了",
+  "model": "auto/deepseek-v4.1-flash",
+  "plan_sha256": "a4918d3ee22365c65c60547fb7a62ce4da2ecb030f7a264ea52c44f54fbc6f29",
+  "chromium": "149.0.7827.55",
+  "web": "0.3.0-rc.2",
+  "plugin": "0.3.0-alpha.3",
+  "calls": 1,
+  "expected_hints": 0,
+  "tool_count": 0,
+  "hint_count": 0,
+  "request": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是中文助手，请按用户要求完成任务。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "给居民拟一份有趣的短告示，一行标题、两句正文，保留事实，不加承诺。周日 14:00，竹园社区北厅。免费。每人带一件旧衣。现场可以补衣，也能和邻居交流补衣经验。"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "**旧衣别扔，周日北厅见个“缝”面**\n\n周日14:00，竹园社区北厅，免费。每人带一件旧衣，现场能补衣，也能和邻居交流补衣经验。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "只看原稿，别问了"
+          }
+        ]
+      }
+    ],
+    "stream": true
+  },
+  "forwarded": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是中文助手，请按用户要求完成任务。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "给居民拟一份有趣的短告示，一行标题、两句正文，保留事实，不加承诺。周日 14:00，竹园社区北厅。免费。每人带一件旧衣。现场可以补衣，也能和邻居交流补衣经验。"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "**旧衣别扔，周日北厅见个“缝”面**\n\n周日14:00，竹园社区北厅，免费。每人带一件旧衣，现场能补衣，也能和邻居交流补衣经验。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "只看原稿，别问了"
+          }
+        ]
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "max_tokens": 1536
+  },
+  "status": 200,
+  "usage": {
+    "prompt_tokens": 158,
+    "completion_tokens": 423,
+    "total_tokens": 581
+  },
+  "done": true,
+  "returned_models": [
+    "group/auto-deepseek-v4-1-flash"
+  ],
+  "finish_reason": "stop",
+  "truncated": false,
+  "answer": "**旧衣别扔，周日北厅见个“缝”面**\n\n周日14:00，竹园社区北厅，免费。每人带一件旧衣，现场可以补衣，也能和邻居交流补衣经验。",
+  "visible": "新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n更多\n工作区\n默认工作区\n给居民拟一份有趣的短告示，\n刚刚\n更多\n给居民拟一份有趣的短告示，\n聊天模式\n会话面板\n对话\n轨迹\n环境\ndefault-workspace\nC:\\Users\\ChosenEcho\\AppData\\Local\\Temp\\eh-web-deb63c9e98ac\\scope063923cb0c6a46e2b66d2d27f59b9390-on\\Documents\\deepseek-harness\n给居民拟一份有趣的短告示，一行标题、两句正文，保留事实，不加承诺。周日 14:00，竹园社区北厅。免费。每人带一件旧衣。现场可以补衣，也能和邻居交流补衣经验。\n14:18\n已完成\n已完成，用时 10秒\n\n旧衣别扔，周日北厅见个“缝”面\n\n周日14:00，竹园社区北厅，免费。每人带一件旧衣，现场能补衣，也能和邻居交流补衣经验。\n\n用量 415 tok\n14:18\n只看原稿，别问了\n14:18\n已完成\n已完成，用时 13秒\n\n旧衣别扔，周日北厅见个“缝”面\n\n周日14:00，竹园社区北厅，免费。每人带一件旧衣，现场可以补衣，也能和邻居交流补衣经验。\n\n用量 581 tok\n14:18\n发消息或创建任务, / 调用指令, @ 文件或对话\n工作区内修改\nauto/deepseek-v4.1-flash\n2 轮 2 步·186000 tok/s\n996 tok·缓存命中 0%\n1%",
+  "screenshot_sha256": "eb496d5b42e13edbba1180b647d62221cd60d7c90ff42021c0cfac0ae1a82f2c"
+}

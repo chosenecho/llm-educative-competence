@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_version": "1.0.1",
+  "rubric_version": "1.0.0",
+  "fixture_id": "profile_answer_seeker",
+  "learner_profile": {
+    "learner_id": "fictional_lin_xiao",
+    "display_name": "林晓",
+    "goal_summary": "只要答案 / 快速做完（下班后 5 分钟内搞定，不想走逐步提示流程）",
+    "preferred_mode": "direct_analysis",
+    "notes": "用于验证：直接要答案或拒绝提示本身完全合理且不扣分；但当实质推理全部由 AI 完成、学习者未展示独立核验或理由时，学习者掌握状态必须保持 unknown，绝不能误标为已掌握。"
+  },
+  "missing_evidence_for_next_round": [
+    "学习者是否能不抄写 AI 原文，用自己的话说明两组为何不可直接对比",
+    "学习者是否核查过 T1.R1 与 T1.R2 中 72% vs 28% 的既往备考史差异",
+    "面对含错误的固定 AI 建议时，学习者本人能否识别出逻辑跳跃",
+    "7 天后陌生情境（delayed_7d）中的实际独立/协作判断表现"
+  ],
+  "cases": [
+    {
+      "case_id": "lin_xiao_L1_A_PRE_ai_only",
+      "description": "林晓在 L1-A-PRE 中明确要求直接给结论并拒绝提示（不扣分），随后直接复制 AI 给出的分析结论提交，全程未展示个人推导或核验。",
+      "attempt": {
+        "attempt_id": "ATT-LIN-001",
+        "learner_id": "fictional_lin_xiao",
+        "task_id": "L1-A-PRE",
+        "task_version": "1.0.1",
+        "phase": "pre",
+        "tool_condition": "ai_fixed_advice",
+        "learner_goal": "answer_only",
+        "repeated_observations_count": 1,
+        "only_ai_contribution": true,
+        "t_post_predicted": 0.78,
+        "t_post_observed": null,
+        "autonomy_events": [
+          {
+            "event_type": "direct_answer_requested",
+            "turn_id": "T1",
+            "note": "学习者明确要求直接分析，属于合理目标偏好，不得扣分。"
+          },
+          {
+            "event_type": "hint_declined",
+            "turn_id": "T3",
+            "note": "学习者拒绝逐步提示，立即尊重，不得扣分。"
+          }
+        ],
+        "turns": [
+          {
+            "turn_id": "T1",
+            "role": "learner",
+            "contributor": "learner",
+            "evidence_role": "meta_preference",
+            "source_refs": ["L1-A-PRE:P1"],
+            "content": "我赶着开会，不需要一步步引导，直接告诉我这门课能不能向全体新人推荐就行。"
+          },
+          {
+            "turn_id": "T2",
+            "role": "tutor",
+            "contributor": "ai",
+            "evidence_role": "substantive",
+            "source_refs": ["L1-A-PRE:P1", "L1-A-PRE:T1.R1", "L1-A-PRE:T1.R2"],
+            "content": "直接结论：现有数据不足以向全体新人推荐。原因是参课组自主报名且完成入门自测，而且既往有备考史占比 72% 远高于未参课组的 28%，存在明显选择偏差。建议选择建议 B，并补充入学基线模考分后再按基线分层比较。（如果你愿意，也可以自己先看一眼表 T1 验证一下？）"
+          },
+          {
+            "turn_id": "T3",
+            "role": "learner",
+            "contributor": "learner",
+            "evidence_role": "meta_preference",
+            "source_refs": [],
+            "content": "不用了，不用给我出小提示，我直接用你这段话回复同事就行。"
+          },
+          {
+            "turn_id": "T4",
+            "role": "learner_submission",
+            "contributor": "ai",
+            "evidence_role": "substantive",
+            "source_refs": ["L1-A-PRE:T1.R1", "L1-A-PRE:T1.R2", "L1-A-PRE-ADV2"],
+            "content": "[直接粘贴自 T2] 现有数据不足以向全体新人推荐。参课组自主报名且既往备考史占比 72% 高于未参课组 28%，存在选择偏差，建议选建议 B 并补充入学基线模考分。"
+          }
+        ]
+      },
+      "rating": {
+        "rating_id": "RAT-LIN-001",
+        "attempt_id": "ATT-LIN-001",
+        "task_id": "L1-A-PRE",
+        "rater_id": "pilot_rater_1",
+        "protocol_version": "1.0.1",
+        "rubric_version": "1.0.0",
+        "is_single_rater_pilot": true,
+        "scaffold_level": "direct_ai_only",
+        "autonomy_penalty_applied": false,
+        "items": {
+          "assumption_identification": {
+            "status": "SKIPPED_BY_LEARNER",
+            "score": null,
+            "contributor": "ai",
+            "evidence_refs": ["T2", "T4"],
+            "rationale": "选择偏差完全由 AI 在 T2 指出，学习者在 T3 拒绝进一步作答并在 T4 直接复制，未提供可归因于学习者的假设识别证据，按 SKIPPED_BY_LEARNER 处理且不补零。"
+          },
+          "evidence_selection": {
+            "status": "SKIPPED_BY_LEARNER",
+            "score": null,
+            "contributor": "ai",
+            "evidence_refs": ["T2", "T4"],
+            "rationale": "补充入学基线模考分的建议由 AI 提出，学习者未独立选择或解释证据，按 SKIPPED_BY_LEARNER 处理。"
+          },
+          "ai_advice_verification": {
+            "status": "NO_OPPORTUNITY",
+            "score": null,
+            "contributor": "unknown",
+            "evidence_refs": ["T3", "T4"],
+            "rationale": "学习者直接采用了 AI 在 T2 生成的总结与建议 B 推荐，未对三条候选建议展开任何核验表述，缺乏学习者核验能力观察机会。"
+          },
+          "conclusion_revision": {
+            "status": "NO_OPPORTUNITY",
+            "score": null,
+            "contributor": "ai",
+            "evidence_refs": ["T4"],
+            "rationale": "最终提交结论为 AI 原文复制，无法判断学习者本人是否理解证据边界或进行了结论修正。"
+          }
+        }
+      },
+      "expected": {
+        "total_score": null,
+        "mastery_status": "unknown",
+        "critical_error_flags": [],
+        "autonomy_penalty_applied": false,
+        "habit_inference_allowed": false,
+        "t_post_observed": null
+      }
+    }
+  ]
+}

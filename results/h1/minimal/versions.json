@@ -1,0 +1,10 @@
+{
+  "dsh-llm": "0.3.0-rc.2",
+  "dsh-system-prompt": "0.3.0-rc.2",
+  "dsh-tools": "0.3.0-rc.2",
+  "dsh-tool-registry-native": "0.3.0-rc.2",
+  "dsh-app-boot": "0.3.0-rc.2",
+  "dsh-agent-loop-testkit": "0.3.0-rc.2",
+  "dsh-agent-loop": "0.3.0-rc.2",
+  "cordis": "4.2.0"
+}

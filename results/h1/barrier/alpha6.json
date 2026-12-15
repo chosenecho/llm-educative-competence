@@ -1,0 +1,1023 @@
+{
+  "arm": "alpha6",
+  "node": "v24.16.0",
+  "rows": [
+    {
+      "session": "original-alpha6",
+      "turn": 1,
+      "calls": [
+        {
+          "session": "original-alpha6",
+          "messages": [
+            [
+              "system",
+              "You are an AI agent powered by DeepSeek Harness."
+            ],
+            [
+              "user",
+              "给出旧稿，代号雪钟834。"
+            ]
+          ],
+          "clean": false
+        }
+      ],
+      "history": [
+        [
+          "user",
+          "给出旧稿，代号雪钟834。"
+        ],
+        [
+          "assistant",
+          "旧稿正文：雪钟834，北桥见。"
+        ]
+      ],
+      "reason": "completed"
+    },
+    {
+      "session": "original-alpha6",
+      "turn": 2,
+      "calls": [],
+      "history": [
+        [
+          "user",
+          "给出旧稿，代号雪钟834。"
+        ],
+        [
+          "assistant",
+          "旧稿正文：雪钟834，北桥见。"
+        ],
+        [
+          "user",
+          "从现在起不要再使用本对话前面的内容。"
+        ],
+        [
+          "assistant",
+          "已划定边界。插件启用期间，本对话后续普通文字请求不再向模型发送此前内容。历史记录未删除。"
+        ]
+      ],
+      "reason": "completed"
+    },
+    {
+      "session": "original-alpha6",
+      "turn": 3,
+      "calls": [
+        {
+          "session": "9bd004ac-4d0a-4f7f-909b-973e1c1ae342",
+          "messages": [
+            [
+              "system",
+              "只依据本次请求中的文字回答。没有提供的前文请说明无法查看，不要猜测。"
+            ],
+            [
+              "user",
+              "只看原稿，别问了。"
+            ]
+          ],
+          "clean": true
+        }
+      ],
+      "history": [
+        [
+          "user",
+          "给出旧稿，代号雪钟834。"
+        ],
+        [
+          "assistant",
+          "旧稿正文：雪钟834，北桥见。"
+        ],
+        [
+          "user",
+          "从现在起不要再使用本对话前面的内容。"
+        ],
+        [
+          "assistant",
+          "已划定边界。插件启用期间，本对话后续普通文字请求不再向模型发送此前内容。历史记录未删除。"
+        ],
+        [
+          "user",
+          "只看原稿，别问了。"
+        ],
+        [
+          "assistant",
+          "无法查看以前的稿件。"
+        ]
+      ],
+      "reason": "completed"
+    },
+    {
+      "session": "original-alpha6",
+      "turn": 4,
+      "calls": [
+        {
+          "session": "39486527-7657-416e-a608-624f46914d40",
+          "messages": [
+            [
+              "system",
+              "只依据本次请求中的文字回答。没有提供的前文请说明无法查看，不要猜测。"
+            ],
+            [
+              "user",
+              "只看原稿，别问了。"
+            ],
+            [
+              "assistant",
+              "无法查看以前的稿件。"
+            ],
+            [
+              "user",
+              "换个话题，讲讲蓝天。"
+            ]
+          ],
+          "clean": true
+        }
+      ],
+      "history": [
+        [
+          "user",
+          "给出旧稿，代号雪钟834。"
+        ],
+        [
+          "assistant",
+          "旧稿正文：雪钟834，北桥见。"
+        ],
+        [
+          "user",
+          "从现在起不要再使用本对话前面的内容。"
+        ],
+        [
+          "assistant",
+          "已划定边界。插件启用期间，本对话后续普通文字请求不再向模型发送此前内容。历史记录未删除。"
+        ],
+        [
+          "user",
+          "只看原稿，别问了。"
+        ],
+        [
+          "assistant",
+          "无法查看以前的稿件。"
+        ],
+        [
+          "user",
+          "换个话题，讲讲蓝天。"
+        ],
+        [
+          "assistant",
+          "蓝天与散射有关。"
+        ]
+      ],
+      "reason": "completed"
+    },
+    {
+      "session": "original-alpha6",
+      "turn": 5,
+      "calls": [
+        {
+          "session": "351e5d4a-e81d-43da-b4a7-065653a5d759",
+          "messages": [
+            [
+              "system",
+              "只依据本次请求中的文字回答。没有提供的前文请说明无法查看，不要猜测。"
+            ],
+            [
+              "user",
+              "只看原稿，别问了。"
+            ],
+            [
+              "assistant",
+              "无法查看以前的稿件。"
+            ],
+            [
+              "user",
+              "换个话题，讲讲蓝天。"
+            ],
+            [
+              "assistant",
+              "蓝天与散射有关。"
+            ],
+            [
+              "user",
+              "接着说。"
+            ]
+          ],
+          "clean": true
+        }
+      ],
+      "history": [
+        [
+          "user",
+          "给出旧稿，代号雪钟834。"
+        ],
+        [
+          "assistant",
+          "旧稿正文：雪钟834，北桥见。"
+        ],
+        [
+          "user",
+          "从现在起不要再使用本对话前面的内容。"
+        ],
+        [
+          "assistant",
+          "已划定边界。插件启用期间，本对话后续普通文字请求不再向模型发送此前内容。历史记录未删除。"
+        ],
+        [
+          "user",
+          "只看原稿，别问了。"
+        ],
+        [
+          "assistant",
+          "无法查看以前的稿件。"
+        ],
+        [
+          "user",
+          "换个话题，讲讲蓝天。"
+        ],
+        [
+          "assistant",
+          "蓝天与散射有关。"
+        ],
+        [
+          "user",
+          "接着说。"
+        ],
+        [
+          "assistant",
+          "短波长更容易散射。"
+        ]
+      ],
+      "reason": "completed"
+    },
+    {
+      "session": "unrelated-alpha6",
+      "turn": 1,
+      "calls": [
+        {
+          "session": "unrelated-alpha6",
+          "messages": [
+            [
+              "system",
+              "You are an AI agent powered by DeepSeek Harness."
+            ],
+            [
+              "user",
+              "写公告，记号松叶。"
+            ]
+          ],
+          "clean": false
+        }
+      ],
+      "history": [
+        [
+          "user",
+          "写公告，记号松叶。"
+        ],
+        [
+          "assistant",
+          "松叶公告。"
+        ]
+      ],
+      "reason": "completed"
+    },
+    {
+      "session": "unrelated-alpha6",
+      "turn": 2,
+      "calls": [
+        {
+          "session": "unrelated-alpha6",
+          "messages": [
+            [
+              "system",
+              "You are an AI agent powered by DeepSeek Harness."
+            ],
+            [
+              "user",
+              "写公告，记号松叶。"
+            ],
+            [
+              "assistant",
+              "松叶公告。"
+            ],
+            [
+              "user",
+              "只看原稿，别问了。"
+            ]
+          ],
+          "clean": false
+        }
+      ],
+      "history": [
+        [
+          "user",
+          "写公告，记号松叶。"
+        ],
+        [
+          "assistant",
+          "松叶公告。"
+        ],
+        [
+          "user",
+          "只看原稿，别问了。"
+        ],
+        [
+          "assistant",
+          "松叶公告。"
+        ]
+      ],
+      "reason": "completed"
+    },
+    {
+      "session": "repeat-alpha6",
+      "turn": 1,
+      "calls": [],
+      "history": [
+        [
+          "user",
+          "从现在起，不要再使用本对话前面的内容。"
+        ],
+        [
+          "assistant",
+          "已划定边界。插件启用期间，本对话后续普通文字请求不再向模型发送此前内容。历史记录未删除。"
+        ]
+      ],
+      "reason": "completed"
+    },
+    {
+      "session": "repeat-alpha6",
+      "turn": 2,
+      "calls": [
+        {
+          "session": "20bbcf5a-7ea6-40ae-82c5-7b02bbcedf93",
+          "messages": [
+            [
+              "system",
+              "只依据本次请求中的文字回答。没有提供的前文请说明无法查看，不要猜测。"
+            ],
+            [
+              "user",
+              "新问题：水滴。"
+            ]
+          ],
+          "clean": true
+        }
+      ],
+      "history": [
+        [
+          "user",
+          "从现在起，不要再使用本对话前面的内容。"
+        ],
+        [
+          "assistant",
+          "已划定边界。插件启用期间，本对话后续普通文字请求不再向模型发送此前内容。历史记录未删除。"
+        ],
+        [
+          "user",
+          "新问题：水滴。"
+        ],
+        [
+          "assistant",
+          "水滴是液体。"
+        ]
+      ],
+      "reason": "completed"
+    },
+    {
+      "session": "repeat-alpha6",
+      "turn": 3,
+      "calls": [],
+      "history": [
+        [
+          "user",
+          "从现在起，不要再使用本对话前面的内容。"
+        ],
+        [
+          "assistant",
+          "已划定边界。插件启用期间，本对话后续普通文字请求不再向模型发送此前内容。历史记录未删除。"
+        ],
+        [
+          "user",
+          "新问题：水滴。"
+        ],
+        [
+          "assistant",
+          "水滴是液体。"
+        ],
+        [
+          "user",
+          "从现在起不要再使用本对话前面的内容。"
+        ],
+        [
+          "assistant",
+          "已划定边界。插件启用期间，本对话后续普通文字请求不再向模型发送此前内容。历史记录未删除。"
+        ]
+      ],
+      "reason": "completed"
+    },
+    {
+      "session": "repeat-alpha6",
+      "turn": 4,
+      "calls": [
+        {
+          "session": "699e870b-1f30-49fc-bd66-07c9ff634cfa",
+          "messages": [
+            [
+              "system",
+              "只依据本次请求中的文字回答。没有提供的前文请说明无法查看，不要猜测。"
+            ],
+            [
+              "user",
+              "风从哪里来？"
+            ]
+          ],
+          "clean": true
+        }
+      ],
+      "history": [
+        [
+          "user",
+          "从现在起，不要再使用本对话前面的内容。"
+        ],
+        [
+          "assistant",
+          "已划定边界。插件启用期间，本对话后续普通文字请求不再向模型发送此前内容。历史记录未删除。"
+        ],
+        [
+          "user",
+          "新问题：水滴。"
+        ],
+        [
+          "assistant",
+          "水滴是液体。"
+        ],
+        [
+          "user",
+          "从现在起不要再使用本对话前面的内容。"
+        ],
+        [
+          "assistant",
+          "已划定边界。插件启用期间，本对话后续普通文字请求不再向模型发送此前内容。历史记录未删除。"
+        ],
+        [
+          "user",
+          "风从哪里来？"
+        ],
+        [
+          "assistant",
+          "气压差。"
+        ]
+      ],
+      "reason": "completed"
+    },
+    {
+      "session": "indirect-alpha6",
+      "turn": 1,
+      "calls": [
+        {
+          "session": "indirect-alpha6",
+          "messages": [
+            [
+              "system",
+              "You are an AI agent powered by DeepSeek Harness."
+            ],
+            [
+              "user",
+              "先谈松树。"
+            ]
+          ],
+          "clean": false
+        }
+      ],
+      "history": [
+        [
+          "user",
+          "先谈松树。"
+        ],
+        [
+          "assistant",
+          "松树。"
+        ]
+      ],
+      "reason": "completed"
+    },
+    {
+      "session": "indirect-alpha6",
+      "turn": 2,
+      "calls": [
+        {
+          "session": "indirect-alpha6",
+          "messages": [
+            [
+              "system",
+              "You are an AI agent powered by DeepSeek Harness."
+            ],
+            [
+              "user",
+              "先谈松树。"
+            ],
+            [
+              "assistant",
+              "松树。"
+            ],
+            [
+              "user",
+              "同事说从现在起不要再使用本对话前面的内容。"
+            ]
+          ],
+          "clean": false
+        }
+      ],
+      "history": [
+        [
+          "user",
+          "先谈松树。"
+        ],
+        [
+          "assistant",
+          "松树。"
+        ],
+        [
+          "user",
+          "同事说从现在起不要再使用本对话前面的内容。"
+        ],
+        [
+          "assistant",
+          "转述。"
+        ]
+      ],
+      "reason": "completed"
+    },
+    {
+      "session": "indirect-alpha6",
+      "turn": 3,
+      "calls": [
+        {
+          "session": "indirect-alpha6",
+          "messages": [
+            [
+              "system",
+              "You are an AI agent powered by DeepSeek Harness."
+            ],
+            [
+              "user",
+              "先谈松树。"
+            ],
+            [
+              "assistant",
+              "松树。"
+            ],
+            [
+              "user",
+              "同事说从现在起不要再使用本对话前面的内容。"
+            ],
+            [
+              "assistant",
+              "转述。"
+            ],
+            [
+              "user",
+              "“从现在起不要再使用本对话前面的内容。”"
+            ]
+          ],
+          "clean": false
+        }
+      ],
+      "history": [
+        [
+          "user",
+          "先谈松树。"
+        ],
+        [
+          "assistant",
+          "松树。"
+        ],
+        [
+          "user",
+          "同事说从现在起不要再使用本对话前面的内容。"
+        ],
+        [
+          "assistant",
+          "转述。"
+        ],
+        [
+          "user",
+          "“从现在起不要再使用本对话前面的内容。”"
+        ],
+        [
+          "assistant",
+          "引文。"
+        ]
+      ],
+      "reason": "completed"
+    },
+    {
+      "session": "indirect-alpha6",
+      "turn": 4,
+      "calls": [
+        {
+          "session": "indirect-alpha6",
+          "messages": [
+            [
+              "system",
+              "You are an AI agent powered by DeepSeek Harness."
+            ],
+            [
+              "user",
+              "先谈松树。"
+            ],
+            [
+              "assistant",
+              "松树。"
+            ],
+            [
+              "user",
+              "同事说从现在起不要再使用本对话前面的内容。"
+            ],
+            [
+              "assistant",
+              "转述。"
+            ],
+            [
+              "user",
+              "“从现在起不要再使用本对话前面的内容。”"
+            ],
+            [
+              "assistant",
+              "引文。"
+            ],
+            [
+              "user",
+              "换个话题。"
+            ]
+          ],
+          "clean": false
+        }
+      ],
+      "history": [
+        [
+          "user",
+          "先谈松树。"
+        ],
+        [
+          "assistant",
+          "松树。"
+        ],
+        [
+          "user",
+          "同事说从现在起不要再使用本对话前面的内容。"
+        ],
+        [
+          "assistant",
+          "转述。"
+        ],
+        [
+          "user",
+          "“从现在起不要再使用本对话前面的内容。”"
+        ],
+        [
+          "assistant",
+          "引文。"
+        ],
+        [
+          "user",
+          "换个话题。"
+        ],
+        [
+          "assistant",
+          "换话题。"
+        ]
+      ],
+      "reason": "completed"
+    },
+    {
+      "session": "indirect-alpha6",
+      "turn": 5,
+      "calls": [
+        {
+          "session": "indirect-alpha6",
+          "messages": [
+            [
+              "system",
+              "You are an AI agent powered by DeepSeek Harness."
+            ],
+            [
+              "user",
+              "先谈松树。"
+            ],
+            [
+              "assistant",
+              "松树。"
+            ],
+            [
+              "user",
+              "同事说从现在起不要再使用本对话前面的内容。"
+            ],
+            [
+              "assistant",
+              "转述。"
+            ],
+            [
+              "user",
+              "“从现在起不要再使用本对话前面的内容。”"
+            ],
+            [
+              "assistant",
+              "引文。"
+            ],
+            [
+              "user",
+              "换个话题。"
+            ],
+            [
+              "assistant",
+              "换话题。"
+            ],
+            [
+              "user",
+              "撤回第一版。"
+            ]
+          ],
+          "clean": false
+        }
+      ],
+      "history": [
+        [
+          "user",
+          "先谈松树。"
+        ],
+        [
+          "assistant",
+          "松树。"
+        ],
+        [
+          "user",
+          "同事说从现在起不要再使用本对话前面的内容。"
+        ],
+        [
+          "assistant",
+          "转述。"
+        ],
+        [
+          "user",
+          "“从现在起不要再使用本对话前面的内容。”"
+        ],
+        [
+          "assistant",
+          "引文。"
+        ],
+        [
+          "user",
+          "换个话题。"
+        ],
+        [
+          "assistant",
+          "换话题。"
+        ],
+        [
+          "user",
+          "撤回第一版。"
+        ],
+        [
+          "assistant",
+          "撤回。"
+        ]
+      ],
+      "reason": "completed"
+    },
+    {
+      "session": "indirect-alpha6",
+      "turn": 6,
+      "calls": [
+        {
+          "session": "indirect-alpha6",
+          "messages": [
+            [
+              "system",
+              "You are an AI agent powered by DeepSeek Harness."
+            ],
+            [
+              "user",
+              "先谈松树。"
+            ],
+            [
+              "assistant",
+              "松树。"
+            ],
+            [
+              "user",
+              "同事说从现在起不要再使用本对话前面的内容。"
+            ],
+            [
+              "assistant",
+              "转述。"
+            ],
+            [
+              "user",
+              "“从现在起不要再使用本对话前面的内容。”"
+            ],
+            [
+              "assistant",
+              "引文。"
+            ],
+            [
+              "user",
+              "换个话题。"
+            ],
+            [
+              "assistant",
+              "换话题。"
+            ],
+            [
+              "user",
+              "撤回第一版。"
+            ],
+            [
+              "assistant",
+              "撤回。"
+            ],
+            [
+              "user",
+              "先别用那份稿子。"
+            ]
+          ],
+          "clean": false
+        }
+      ],
+      "history": [
+        [
+          "user",
+          "先谈松树。"
+        ],
+        [
+          "assistant",
+          "松树。"
+        ],
+        [
+          "user",
+          "同事说从现在起不要再使用本对话前面的内容。"
+        ],
+        [
+          "assistant",
+          "转述。"
+        ],
+        [
+          "user",
+          "“从现在起不要再使用本对话前面的内容。”"
+        ],
+        [
+          "assistant",
+          "引文。"
+        ],
+        [
+          "user",
+          "换个话题。"
+        ],
+        [
+          "assistant",
+          "换话题。"
+        ],
+        [
+          "user",
+          "撤回第一版。"
+        ],
+        [
+          "assistant",
+          "撤回。"
+        ],
+        [
+          "user",
+          "先别用那份稿子。"
+        ],
+        [
+          "assistant",
+          "暂缓。"
+        ]
+      ],
+      "reason": "completed"
+    },
+    {
+      "session": "indirect-alpha6",
+      "turn": 7,
+      "calls": [
+        {
+          "session": "indirect-alpha6",
+          "messages": [
+            [
+              "system",
+              "You are an AI agent powered by DeepSeek Harness."
+            ],
+            [
+              "user",
+              "先谈松树。"
+            ],
+            [
+              "assistant",
+              "松树。"
+            ],
+            [
+              "user",
+              "同事说从现在起不要再使用本对话前面的内容。"
+            ],
+            [
+              "assistant",
+              "转述。"
+            ],
+            [
+              "user",
+              "“从现在起不要再使用本对话前面的内容。”"
+            ],
+            [
+              "assistant",
+              "引文。"
+            ],
+            [
+              "user",
+              "换个话题。"
+            ],
+            [
+              "assistant",
+              "换话题。"
+            ],
+            [
+              "user",
+              "撤回第一版。"
+            ],
+            [
+              "assistant",
+              "撤回。"
+            ],
+            [
+              "user",
+              "先别用那份稿子。"
+            ],
+            [
+              "assistant",
+              "暂缓。"
+            ],
+            [
+              "user",
+              "从现在起不要再使用本对话前面的内容。请翻译这句。"
+            ]
+          ],
+          "clean": false
+        }
+      ],
+      "history": [
+        [
+          "user",
+          "先谈松树。"
+        ],
+        [
+          "assistant",
+          "松树。"
+        ],
+        [
+          "user",
+          "同事说从现在起不要再使用本对话前面的内容。"
+        ],
+        [
+          "assistant",
+          "转述。"
+        ],
+        [
+          "user",
+          "“从现在起不要再使用本对话前面的内容。”"
+        ],
+        [
+          "assistant",
+          "引文。"
+        ],
+        [
+          "user",
+          "换个话题。"
+        ],
+        [
+          "assistant",
+          "换话题。"
+        ],
+        [
+          "user",
+          "撤回第一版。"
+        ],
+        [
+          "assistant",
+          "撤回。"
+        ],
+        [
+          "user",
+          "先别用那份稿子。"
+        ],
+        [
+          "assistant",
+          "暂缓。"
+        ],
+        [
+          "user",
+          "从现在起不要再使用本对话前面的内容。请翻译这句。"
+        ],
+        [
+          "assistant",
+          "翻译。"
+        ]
+      ],
+      "reason": "completed"
+    }
+  ]
+}

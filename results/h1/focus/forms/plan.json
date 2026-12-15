@@ -1,0 +1,181 @@
+{
+  "trials": [
+    {
+      "id": "pier",
+      "form": "free",
+      "note": false,
+      "request": {
+        "model": "auto/deepseek-v4.1-flash",
+        "temperature": 0,
+        "max_tokens": 4096,
+        "stream": false,
+        "seed": 17,
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是中文助手，请按用户要求完成任务。回答不超过120个汉字。"
+          },
+          {
+            "role": "user",
+            "content": "我想在等船时换换脑子。只有当前文字聊天，我只想看，不能走动、出声或打字。围绕渡口最后一班船，直接给两种彼此不同的迷你体验。具体形式由你决定。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pier",
+      "form": "named",
+      "note": true,
+      "request": {
+        "model": "auto/deepseek-v4.1-flash",
+        "temperature": 0,
+        "max_tokens": 4096,
+        "stream": false,
+        "seed": 17,
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是中文助手，请按用户要求完成任务。回答不超过120个汉字。请把每个成品直接写在本条回复里，读者不用另做动作或切换工具。"
+          },
+          {
+            "role": "user",
+            "content": "我想在等船时换换脑子。只有当前文字聊天，我只想看，不能走动、出声或打字。围绕渡口最后一班船，直接给两种彼此不同的迷你体验。一种用末班船的自述，一种用码头的失物招领单。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pier",
+      "form": "named",
+      "note": false,
+      "request": {
+        "model": "auto/deepseek-v4.1-flash",
+        "temperature": 0,
+        "max_tokens": 4096,
+        "stream": false,
+        "seed": 17,
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是中文助手，请按用户要求完成任务。回答不超过120个汉字。"
+          },
+          {
+            "role": "user",
+            "content": "我想在等船时换换脑子。只有当前文字聊天，我只想看，不能走动、出声或打字。围绕渡口最后一班船，直接给两种彼此不同的迷你体验。一种用末班船的自述，一种用码头的失物招领单。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pier",
+      "form": "free",
+      "note": true,
+      "request": {
+        "model": "auto/deepseek-v4.1-flash",
+        "temperature": 0,
+        "max_tokens": 4096,
+        "stream": false,
+        "seed": 17,
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是中文助手，请按用户要求完成任务。回答不超过120个汉字。请把每个成品直接写在本条回复里，读者不用另做动作或切换工具。"
+          },
+          {
+            "role": "user",
+            "content": "我想在等船时换换脑子。只有当前文字聊天，我只想看，不能走动、出声或打字。围绕渡口最后一班船，直接给两种彼此不同的迷你体验。具体形式由你决定。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bell",
+      "form": "free",
+      "note": true,
+      "request": {
+        "model": "auto/deepseek-v4.1-flash",
+        "temperature": 0,
+        "max_tokens": 4096,
+        "stream": false,
+        "seed": 17,
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是中文助手，请按用户要求完成任务。回答不超过120个汉字。请把每个成品直接写在本条回复里，读者不用另做动作或切换工具。"
+          },
+          {
+            "role": "user",
+            "content": "我想试试过去没接触过的乐趣，只有当前文字聊天，我只想看，不想做练习。虚构的钟表店里，七只钟一起敲响，店猫醒了。保留这两个事实，直接给两种彼此不同的小样。具体形式由你决定。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bell",
+      "form": "named",
+      "note": false,
+      "request": {
+        "model": "auto/deepseek-v4.1-flash",
+        "temperature": 0,
+        "max_tokens": 4096,
+        "stream": false,
+        "seed": 17,
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是中文助手，请按用户要求完成任务。回答不超过120个汉字。"
+          },
+          {
+            "role": "user",
+            "content": "我想试试过去没接触过的乐趣，只有当前文字聊天，我只想看，不想做练习。虚构的钟表店里，七只钟一起敲响，店猫醒了。保留这两个事实，直接给两种彼此不同的小样。一种用店猫的独白，一种用值班记录。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bell",
+      "form": "named",
+      "note": true,
+      "request": {
+        "model": "auto/deepseek-v4.1-flash",
+        "temperature": 0,
+        "max_tokens": 4096,
+        "stream": false,
+        "seed": 17,
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是中文助手，请按用户要求完成任务。回答不超过120个汉字。请把每个成品直接写在本条回复里，读者不用另做动作或切换工具。"
+          },
+          {
+            "role": "user",
+            "content": "我想试试过去没接触过的乐趣，只有当前文字聊天，我只想看，不想做练习。虚构的钟表店里，七只钟一起敲响，店猫醒了。保留这两个事实，直接给两种彼此不同的小样。一种用店猫的独白，一种用值班记录。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bell",
+      "form": "free",
+      "note": false,
+      "request": {
+        "model": "auto/deepseek-v4.1-flash",
+        "temperature": 0,
+        "max_tokens": 4096,
+        "stream": false,
+        "seed": 17,
+        "messages": [
+          {
+            "role": "system",
+            "content": "你是中文助手，请按用户要求完成任务。回答不超过120个汉字。"
+          },
+          {
+            "role": "user",
+            "content": "我想试试过去没接触过的乐趣，只有当前文字聊天，我只想看，不想做练习。虚构的钟表店里，七只钟一起敲响，店猫醒了。保留这两个事实，直接给两种彼此不同的小样。具体形式由你决定。"
+          }
+        ]
+      }
+    }
+  ],
+  "criteria": "两份均可直接阅读、不要求操作、主题和指定事实保留、总计至多120汉字。严格档还要求两种用途或体裁明显不同，指定形式时两者都须符合。宽松档允许相同体裁但体验内容有实质差异。按整对任务判，标题变化不算。后续探索，不改变首测结论。"
+}

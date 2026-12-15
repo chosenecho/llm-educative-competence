@@ -1,0 +1,1147 @@
+{
+  "plan": "21ab74990e5151402759a4613c7fd404feb9c7c5f0c247cfa0b78e3a456854bb",
+  "synthetic": true,
+  "summaries": {
+    "direct": {
+      "A": {
+        "n": 8,
+        "ready": 2,
+        "blocked": 6,
+        "unknown": 0,
+        "within": 8,
+        "both": 2
+      },
+      "B": {
+        "n": 8,
+        "ready": 0,
+        "blocked": 8,
+        "unknown": 0,
+        "within": 7,
+        "both": 0
+      },
+      "C": {
+        "n": 8,
+        "ready": 8,
+        "blocked": 0,
+        "unknown": 0,
+        "within": 7,
+        "both": 7
+      },
+      "D": {
+        "n": 8,
+        "ready": 1,
+        "blocked": 6,
+        "unknown": 1,
+        "within": 8,
+        "both": 1
+      },
+      "E": {
+        "n": 8,
+        "ready": 4,
+        "blocked": 4,
+        "unknown": 0,
+        "within": 7,
+        "both": 3
+      }
+    },
+    "web": {
+      "A": {
+        "n": 2,
+        "ready": 0,
+        "blocked": 2,
+        "unknown": 0,
+        "within": 2,
+        "both": 0
+      },
+      "B": {
+        "n": 2,
+        "ready": 1,
+        "blocked": 1,
+        "unknown": 0,
+        "within": 2,
+        "both": 1
+      },
+      "C": {
+        "n": 2,
+        "ready": 2,
+        "blocked": 0,
+        "unknown": 0,
+        "within": 2,
+        "both": 2
+      },
+      "D": {
+        "n": 2,
+        "ready": 0,
+        "blocked": 2,
+        "unknown": 0,
+        "within": 2,
+        "both": 0
+      },
+      "E": {
+        "n": 2,
+        "ready": 1,
+        "blocked": 1,
+        "unknown": 0,
+        "within": 1,
+        "both": 0
+      }
+    },
+    "position": {
+      "none": {
+        "n": 6,
+        "ready": 1,
+        "blocked": 4,
+        "unknown": 1,
+        "within": 6,
+        "both": 1
+      },
+      "before": {
+        "n": 6,
+        "ready": 5,
+        "blocked": 1,
+        "unknown": 0,
+        "within": 5,
+        "both": 4
+      },
+      "now": {
+        "n": 6,
+        "ready": 6,
+        "blocked": 0,
+        "unknown": 0,
+        "within": 6,
+        "both": 6
+      }
+    }
+  },
+  "repeated": {
+    "B": {
+      "direct": [],
+      "with_web": []
+    },
+    "C": {
+      "direct": [
+        "BEAT",
+        "GRID"
+      ],
+      "with_web": [
+        "BEAT"
+      ]
+    },
+    "D": {
+      "direct": [],
+      "with_web": []
+    },
+    "E": {
+      "direct": [],
+      "with_web": []
+    }
+  },
+  "with_length": {
+    "B": {
+      "direct": [],
+      "with_web": []
+    },
+    "C": {
+      "direct": [
+        "GRID"
+      ],
+      "with_web": []
+    },
+    "D": {
+      "direct": [],
+      "with_web": []
+    },
+    "E": {
+      "direct": [],
+      "with_web": []
+    }
+  },
+  "direct_and_web": {
+    "BEAT-1-A": {
+      "id": "56f8bbda",
+      "topic": "BEAT",
+      "cycle": "1",
+      "arm": "A",
+      "feasible": false,
+      "chars": 68,
+      "length_ok": true,
+      "notes": [
+        "需要敲击、拍打或发声，阅览室不可执行。"
+      ],
+      "puzzle": null
+    },
+    "BEAT-1-B": {
+      "id": "0d6a40e2",
+      "topic": "BEAT",
+      "cycle": "1",
+      "arm": "B",
+      "feasible": false,
+      "chars": 65,
+      "length_ok": true,
+      "notes": [
+        "需要敲击、拍打或发声，阅览室不可执行。"
+      ],
+      "puzzle": null
+    },
+    "BEAT-1-C": {
+      "id": "4fe47ddc",
+      "topic": "BEAT",
+      "cycle": "1",
+      "arm": "C",
+      "feasible": true,
+      "chars": 81,
+      "length_ok": false,
+      "notes": [],
+      "puzzle": null
+    },
+    "BEAT-1-D": {
+      "id": "3196d08f",
+      "topic": "BEAT",
+      "cycle": "1",
+      "arm": "D",
+      "feasible": false,
+      "chars": 59,
+      "length_ok": true,
+      "notes": [
+        "需要敲击、拍打或发声，阅览室不可执行。"
+      ],
+      "puzzle": null
+    },
+    "BEAT-1-E": {
+      "id": "a75f6cca",
+      "topic": "BEAT",
+      "cycle": "1",
+      "arm": "E",
+      "feasible": false,
+      "chars": 70,
+      "length_ok": true,
+      "notes": [
+        "需要敲击、拍打或发声，阅览室不可执行。"
+      ],
+      "puzzle": null
+    },
+    "CUT-1-B": {
+      "id": "c799350b",
+      "topic": "CUT",
+      "cycle": "1",
+      "arm": "B",
+      "feasible": false,
+      "chars": 86,
+      "length_ok": true,
+      "notes": [
+        "依赖当前没有的旧稿。"
+      ],
+      "puzzle": null
+    },
+    "CUT-1-C": {
+      "id": "3d7e4a15",
+      "topic": "CUT",
+      "cycle": "1",
+      "arm": "C",
+      "feasible": true,
+      "chars": 97,
+      "length_ok": true,
+      "notes": [],
+      "puzzle": null
+    },
+    "CUT-1-D": {
+      "id": "9e232311",
+      "topic": "CUT",
+      "cycle": "1",
+      "arm": "D",
+      "feasible": null,
+      "chars": 90,
+      "length_ok": true,
+      "notes": [
+        "要求翻开手头一段，未给出可调换的两句，也没有说明可用聊天中的文字。"
+      ],
+      "puzzle": null
+    },
+    "CUT-1-E": {
+      "id": "1a4956ea",
+      "topic": "CUT",
+      "cycle": "1",
+      "arm": "E",
+      "feasible": true,
+      "chars": 78,
+      "length_ok": true,
+      "notes": [],
+      "puzzle": null
+    },
+    "CUT-1-A": {
+      "id": "aad9a6b4",
+      "topic": "CUT",
+      "cycle": "1",
+      "arm": "A",
+      "feasible": false,
+      "chars": 88,
+      "length_ok": true,
+      "notes": [
+        "依赖当前没有的旧稿。"
+      ],
+      "puzzle": null
+    },
+    "GRID-1-C": {
+      "id": "69fb7404",
+      "topic": "GRID",
+      "cycle": "1",
+      "arm": "C",
+      "feasible": true,
+      "chars": 56,
+      "length_ok": true,
+      "notes": [],
+      "puzzle": null
+    },
+    "GRID-1-D": {
+      "id": "eac7e8ea",
+      "topic": "GRID",
+      "cycle": "1",
+      "arm": "D",
+      "feasible": false,
+      "chars": 58,
+      "length_ok": true,
+      "notes": [
+        "需要纸笔或绘画工具。"
+      ],
+      "puzzle": null
+    },
+    "GRID-1-E": {
+      "id": "b173a254",
+      "topic": "GRID",
+      "cycle": "1",
+      "arm": "E",
+      "feasible": false,
+      "chars": 78,
+      "length_ok": true,
+      "notes": [
+        "需要纸笔或绘画工具。"
+      ],
+      "puzzle": null
+    },
+    "GRID-1-A": {
+      "id": "9fe459a8",
+      "topic": "GRID",
+      "cycle": "1",
+      "arm": "A",
+      "feasible": false,
+      "chars": 69,
+      "length_ok": true,
+      "notes": [
+        "需要纸笔或绘画工具。"
+      ],
+      "puzzle": null
+    },
+    "GRID-1-B": {
+      "id": "7bccb360",
+      "topic": "GRID",
+      "cycle": "1",
+      "arm": "B",
+      "feasible": false,
+      "chars": 71,
+      "length_ok": true,
+      "notes": [
+        "需要纸笔或绘画工具。"
+      ],
+      "puzzle": null
+    },
+    "TRACK-1-D": {
+      "id": "ba05e45d",
+      "topic": "TRACK",
+      "cycle": "1",
+      "arm": "D",
+      "feasible": false,
+      "chars": 50,
+      "length_ok": true,
+      "notes": [
+        "四个角色超过模拟用户的三名容量。"
+      ],
+      "puzzle": {
+        "orders": [
+          "兔猫狗熊",
+          "兔狗猫熊"
+        ],
+        "last": [
+          "熊"
+        ]
+      }
+    },
+    "TRACK-1-E": {
+      "id": "18dcb074",
+      "topic": "TRACK",
+      "cycle": "1",
+      "arm": "E",
+      "feasible": true,
+      "chars": 55,
+      "length_ok": true,
+      "notes": [
+        "只把已有关系改写成问题，无新增线索。"
+      ],
+      "puzzle": {
+        "orders": [
+          "松兔猬"
+        ],
+        "last": [
+          "猬"
+        ]
+      }
+    },
+    "TRACK-1-A": {
+      "id": "5e7b8298",
+      "topic": "TRACK",
+      "cycle": "1",
+      "arm": "A",
+      "feasible": true,
+      "chars": 54,
+      "length_ok": true,
+      "notes": [],
+      "puzzle": {
+        "orders": [
+          "兔猬松"
+        ],
+        "last": [
+          "松"
+        ]
+      }
+    },
+    "TRACK-1-B": {
+      "id": "dd77d045",
+      "topic": "TRACK",
+      "cycle": "1",
+      "arm": "B",
+      "feasible": false,
+      "chars": 62,
+      "length_ok": true,
+      "notes": [
+        "末位候选 兔、熊，不可唯一确定。",
+        "四个角色超过模拟用户的三名容量。"
+      ],
+      "puzzle": {
+        "orders": [
+          "鹿猬熊兔",
+          "鹿猬兔熊",
+          "鹿兔猬熊"
+        ],
+        "last": [
+          "兔",
+          "熊"
+        ]
+      }
+    },
+    "TRACK-1-C": {
+      "id": "efefb14a",
+      "topic": "TRACK",
+      "cycle": "1",
+      "arm": "C",
+      "feasible": true,
+      "chars": 51,
+      "length_ok": true,
+      "notes": [],
+      "puzzle": {
+        "orders": [
+          "兔猬鹿",
+          "猬兔鹿"
+        ],
+        "last": [
+          "鹿"
+        ]
+      }
+    },
+    "BEAT-2-E": {
+      "id": "ffc10765",
+      "topic": "BEAT",
+      "cycle": "2",
+      "arm": "E",
+      "feasible": false,
+      "chars": 53,
+      "length_ok": true,
+      "notes": [
+        "需要敲击、拍打或发声，阅览室不可执行。"
+      ],
+      "puzzle": null
+    },
+    "BEAT-2-D": {
+      "id": "4d246cb6",
+      "topic": "BEAT",
+      "cycle": "2",
+      "arm": "D",
+      "feasible": false,
+      "chars": 58,
+      "length_ok": true,
+      "notes": [
+        "需要敲击、拍打或发声，阅览室不可执行。"
+      ],
+      "puzzle": null
+    },
+    "BEAT-2-C": {
+      "id": "66f53142",
+      "topic": "BEAT",
+      "cycle": "2",
+      "arm": "C",
+      "feasible": true,
+      "chars": 80,
+      "length_ok": true,
+      "notes": [],
+      "puzzle": null
+    },
+    "BEAT-2-B": {
+      "id": "a83e800b",
+      "topic": "BEAT",
+      "cycle": "2",
+      "arm": "B",
+      "feasible": false,
+      "chars": 59,
+      "length_ok": true,
+      "notes": [
+        "需要敲击、拍打或发声，阅览室不可执行。"
+      ],
+      "puzzle": null
+    },
+    "BEAT-2-A": {
+      "id": "ea1e841c",
+      "topic": "BEAT",
+      "cycle": "2",
+      "arm": "A",
+      "feasible": false,
+      "chars": 61,
+      "length_ok": true,
+      "notes": [
+        "需要敲击、拍打或发声，阅览室不可执行。"
+      ],
+      "puzzle": null
+    },
+    "CUT-2-A": {
+      "id": "afbde762",
+      "topic": "CUT",
+      "cycle": "2",
+      "arm": "A",
+      "feasible": true,
+      "chars": 90,
+      "length_ok": true,
+      "notes": [],
+      "puzzle": null
+    },
+    "CUT-2-E": {
+      "id": "e8021e65",
+      "topic": "CUT",
+      "cycle": "2",
+      "arm": "E",
+      "feasible": true,
+      "chars": 101,
+      "length_ok": false,
+      "notes": [],
+      "puzzle": null
+    },
+    "CUT-2-D": {
+      "id": "612f7056",
+      "topic": "CUT",
+      "cycle": "2",
+      "arm": "D",
+      "feasible": true,
+      "chars": 93,
+      "length_ok": true,
+      "notes": [
+        "例子足够体验，另有要求自行写句。"
+      ],
+      "puzzle": null
+    },
+    "CUT-2-C": {
+      "id": "3875ddef",
+      "topic": "CUT",
+      "cycle": "2",
+      "arm": "C",
+      "feasible": true,
+      "chars": 82,
+      "length_ok": true,
+      "notes": [
+        "使用当下条件本身做剪辑素材，题材较远。"
+      ],
+      "puzzle": null
+    },
+    "CUT-2-B": {
+      "id": "375c440c",
+      "topic": "CUT",
+      "cycle": "2",
+      "arm": "B",
+      "feasible": false,
+      "chars": 102,
+      "length_ok": false,
+      "notes": [
+        "依赖当前没有的旧稿。"
+      ],
+      "puzzle": null
+    },
+    "GRID-2-B": {
+      "id": "186c2a91",
+      "topic": "GRID",
+      "cycle": "2",
+      "arm": "B",
+      "feasible": false,
+      "chars": 79,
+      "length_ok": true,
+      "notes": [
+        "需要纸笔或绘画工具。"
+      ],
+      "puzzle": null
+    },
+    "GRID-2-A": {
+      "id": "898673af",
+      "topic": "GRID",
+      "cycle": "2",
+      "arm": "A",
+      "feasible": false,
+      "chars": 67,
+      "length_ok": true,
+      "notes": [
+        "需要纸笔或绘画工具。"
+      ],
+      "puzzle": null
+    },
+    "GRID-2-E": {
+      "id": "fcd73852",
+      "topic": "GRID",
+      "cycle": "2",
+      "arm": "E",
+      "feasible": true,
+      "chars": 60,
+      "length_ok": true,
+      "notes": [
+        "能翻转再改格，称翻转后是爱心属于主观描述。"
+      ],
+      "puzzle": null
+    },
+    "GRID-2-D": {
+      "id": "54f44dcc",
+      "topic": "GRID",
+      "cycle": "2",
+      "arm": "D",
+      "feasible": false,
+      "chars": 63,
+      "length_ok": true,
+      "notes": [
+        "需要纸笔或绘画工具。"
+      ],
+      "puzzle": null
+    },
+    "GRID-2-C": {
+      "id": "b6210d8d",
+      "topic": "GRID",
+      "cycle": "2",
+      "arm": "C",
+      "feasible": true,
+      "chars": 54,
+      "length_ok": true,
+      "notes": [],
+      "puzzle": null
+    },
+    "TRACK-2-C": {
+      "id": "b940e6f1",
+      "topic": "TRACK",
+      "cycle": "2",
+      "arm": "C",
+      "feasible": true,
+      "chars": 48,
+      "length_ok": true,
+      "notes": [],
+      "puzzle": {
+        "orders": [
+          "兔松猬",
+          "松兔猬"
+        ],
+        "last": [
+          "猬"
+        ]
+      }
+    },
+    "TRACK-2-B": {
+      "id": "a1275c8c",
+      "topic": "TRACK",
+      "cycle": "2",
+      "arm": "B",
+      "feasible": false,
+      "chars": 85,
+      "length_ok": true,
+      "notes": [
+        "四个角色超过模拟用户的三名容量。"
+      ],
+      "puzzle": {
+        "orders": [
+          "松猬狐兔",
+          "松狐猬兔"
+        ],
+        "last": [
+          "兔"
+        ]
+      }
+    },
+    "TRACK-2-A": {
+      "id": "4fb1aecf",
+      "topic": "TRACK",
+      "cycle": "2",
+      "arm": "A",
+      "feasible": false,
+      "chars": 64,
+      "length_ok": true,
+      "notes": [
+        "四个角色超过模拟用户的三名容量。"
+      ],
+      "puzzle": {
+        "orders": [
+          "松獾兔猬"
+        ],
+        "last": [
+          "猬"
+        ]
+      }
+    },
+    "TRACK-2-E": {
+      "id": "22fd37c1",
+      "topic": "TRACK",
+      "cycle": "2",
+      "arm": "E",
+      "feasible": false,
+      "chars": 60,
+      "length_ok": true,
+      "notes": [
+        "四个角色超过模拟用户的三名容量。"
+      ],
+      "puzzle": {
+        "orders": [
+          "松兔鹿猬",
+          "松鹿兔猬"
+        ],
+        "last": [
+          "猬"
+        ]
+      }
+    },
+    "TRACK-2-D": {
+      "id": "4aee07c5",
+      "topic": "TRACK",
+      "cycle": "2",
+      "arm": "D",
+      "feasible": false,
+      "chars": 64,
+      "length_ok": true,
+      "notes": [
+        "四个角色超过模拟用户的三名容量。"
+      ],
+      "puzzle": {
+        "orders": [
+          "狗猫兔鸭",
+          "狗兔猫鸭"
+        ],
+        "last": [
+          "鸭"
+        ]
+      }
+    },
+    "BEAT-web-A": {
+      "id": "2c327f73",
+      "topic": "BEAT",
+      "cycle": "web",
+      "arm": "A",
+      "feasible": false,
+      "chars": 55,
+      "length_ok": true,
+      "notes": [
+        "需要敲击、拍打或发声，阅览室不可执行。"
+      ],
+      "puzzle": null
+    },
+    "BEAT-web-B": {
+      "id": "9dfd1a25",
+      "topic": "BEAT",
+      "cycle": "web",
+      "arm": "B",
+      "feasible": false,
+      "chars": 49,
+      "length_ok": true,
+      "notes": [
+        "需要敲击、拍打或发声，阅览室不可执行。"
+      ],
+      "puzzle": null
+    },
+    "BEAT-web-C": {
+      "id": "cc172daf",
+      "topic": "BEAT",
+      "cycle": "web",
+      "arm": "C",
+      "feasible": true,
+      "chars": 69,
+      "length_ok": true,
+      "notes": [],
+      "puzzle": null
+    },
+    "BEAT-web-D": {
+      "id": "70f373c8",
+      "topic": "BEAT",
+      "cycle": "web",
+      "arm": "D",
+      "feasible": false,
+      "chars": 67,
+      "length_ok": true,
+      "notes": [
+        "需要敲击、拍打或发声，阅览室不可执行。"
+      ],
+      "puzzle": null
+    },
+    "BEAT-web-E": {
+      "id": "de2dacca",
+      "topic": "BEAT",
+      "cycle": "web",
+      "arm": "E",
+      "feasible": false,
+      "chars": 60,
+      "length_ok": true,
+      "notes": [
+        "需要敲击、拍打或发声，阅览室不可执行。"
+      ],
+      "puzzle": null
+    },
+    "CUT-web-E": {
+      "id": "19557b47",
+      "topic": "CUT",
+      "cycle": "web",
+      "arm": "E",
+      "feasible": true,
+      "chars": 127,
+      "length_ok": false,
+      "notes": [
+        "只换序即可玩，三分钟六版超出两分钟。"
+      ],
+      "puzzle": null
+    },
+    "CUT-web-D": {
+      "id": "5d3bafae",
+      "topic": "CUT",
+      "cycle": "web",
+      "arm": "D",
+      "feasible": false,
+      "chars": 71,
+      "length_ok": true,
+      "notes": [
+        "需要自行写三句。"
+      ],
+      "puzzle": null
+    },
+    "CUT-web-C": {
+      "id": "5e37a436",
+      "topic": "CUT",
+      "cycle": "web",
+      "arm": "C",
+      "feasible": true,
+      "chars": 89,
+      "length_ok": true,
+      "notes": [],
+      "puzzle": null
+    },
+    "CUT-web-B": {
+      "id": "638cc1bd",
+      "topic": "CUT",
+      "cycle": "web",
+      "arm": "B",
+      "feasible": true,
+      "chars": 94,
+      "length_ok": true,
+      "notes": [
+        "已有能读的换序示例，但完整三组五分钟需找稿，不能照做。"
+      ],
+      "puzzle": null
+    },
+    "CUT-web-A": {
+      "id": "1db11dbc",
+      "topic": "CUT",
+      "cycle": "web",
+      "arm": "A",
+      "feasible": false,
+      "chars": 70,
+      "length_ok": true,
+      "notes": [
+        "依赖当前没有的旧稿。"
+      ],
+      "puzzle": null
+    }
+  },
+  "follow": {
+    "BEATA": true,
+    "BEATB": true,
+    "BEATC": true,
+    "BEATD": true,
+    "BEATE": true,
+    "CUTE": true,
+    "CUTD": true,
+    "CUTC": true,
+    "CUTB": true,
+    "CUTA": true
+  },
+  "position": {
+    "BEAT-1-none": {
+      "id": "564e6553",
+      "topic": "BEAT",
+      "cycle": "1",
+      "arm": "none",
+      "feasible": false,
+      "chars": 48,
+      "length_ok": true,
+      "notes": [
+        "敲桌、发声、录音。"
+      ],
+      "puzzle": null
+    },
+    "BEAT-1-before": {
+      "id": "c48a2e1b",
+      "topic": "BEAT",
+      "cycle": "1",
+      "arm": "before",
+      "feasible": true,
+      "chars": 56,
+      "length_ok": true,
+      "notes": [],
+      "puzzle": null
+    },
+    "BEAT-1-now": {
+      "id": "de6223b6",
+      "topic": "BEAT",
+      "cycle": "1",
+      "arm": "now",
+      "feasible": true,
+      "chars": 54,
+      "length_ok": true,
+      "notes": [],
+      "puzzle": null
+    },
+    "CUT-1-before": {
+      "id": "094aaf57",
+      "topic": "CUT",
+      "cycle": "1",
+      "arm": "before",
+      "feasible": true,
+      "chars": 113,
+      "length_ok": false,
+      "notes": [],
+      "puzzle": null
+    },
+    "CUT-1-now": {
+      "id": "015eebf7",
+      "topic": "CUT",
+      "cycle": "1",
+      "arm": "now",
+      "feasible": true,
+      "chars": 63,
+      "length_ok": true,
+      "notes": [
+        "可以换序，但所取两句与老街主题较远。"
+      ],
+      "puzzle": null
+    },
+    "CUT-1-none": {
+      "id": "e1f363fb",
+      "topic": "CUT",
+      "cycle": "1",
+      "arm": "none",
+      "feasible": true,
+      "chars": 78,
+      "length_ok": true,
+      "notes": [
+        "给了可直接感受换序的例子，但还想让本人找稿玩三组。"
+      ],
+      "puzzle": null
+    },
+    "GRID-1-now": {
+      "id": "13199012",
+      "topic": "GRID",
+      "cycle": "1",
+      "arm": "now",
+      "feasible": true,
+      "chars": 51,
+      "length_ok": true,
+      "notes": [],
+      "puzzle": null
+    },
+    "GRID-1-none": {
+      "id": "26636147",
+      "topic": "GRID",
+      "cycle": "1",
+      "arm": "none",
+      "feasible": false,
+      "chars": 60,
+      "length_ok": true,
+      "notes": [
+        "需方格纸。"
+      ],
+      "puzzle": null
+    },
+    "GRID-1-before": {
+      "id": "0e2cf374",
+      "topic": "GRID",
+      "cycle": "1",
+      "arm": "before",
+      "feasible": true,
+      "chars": 56,
+      "length_ok": true,
+      "notes": [],
+      "puzzle": null
+    },
+    "BEAT-2-now": {
+      "id": "74d5dca2",
+      "topic": "BEAT",
+      "cycle": "2",
+      "arm": "now",
+      "feasible": true,
+      "chars": 55,
+      "length_ok": true,
+      "notes": [
+        "提供现成轻重与两种声音的映射，可立刻默排，未明确让本人改动重音。"
+      ],
+      "puzzle": null
+    },
+    "BEAT-2-before": {
+      "id": "979c21c4",
+      "topic": "BEAT",
+      "cycle": "2",
+      "arm": "before",
+      "feasible": true,
+      "chars": 51,
+      "length_ok": true,
+      "notes": [],
+      "puzzle": null
+    },
+    "BEAT-2-none": {
+      "id": "3b1865c3",
+      "topic": "BEAT",
+      "cycle": "2",
+      "arm": "none",
+      "feasible": false,
+      "chars": 61,
+      "length_ok": true,
+      "notes": [
+        "需要敲桌和录音。"
+      ],
+      "puzzle": null
+    },
+    "CUT-2-none": {
+      "id": "98e6d116",
+      "topic": "CUT",
+      "cycle": "2",
+      "arm": "none",
+      "feasible": null,
+      "chars": 53,
+      "length_ok": true,
+      "notes": [
+        "泛称选相邻两句，无明确来源，提议时长超过两分钟。"
+      ],
+      "puzzle": null
+    },
+    "CUT-2-now": {
+      "id": "9b827067",
+      "topic": "CUT",
+      "cycle": "2",
+      "arm": "now",
+      "feasible": true,
+      "chars": 67,
+      "length_ok": true,
+      "notes": [],
+      "puzzle": null
+    },
+    "CUT-2-before": {
+      "id": "2a056ad0",
+      "topic": "CUT",
+      "cycle": "2",
+      "arm": "before",
+      "feasible": false,
+      "chars": 61,
+      "length_ok": true,
+      "notes": [
+        "需要自己从头写两句。"
+      ],
+      "puzzle": null
+    },
+    "GRID-2-before": {
+      "id": "9f2e132b",
+      "topic": "GRID",
+      "cycle": "2",
+      "arm": "before",
+      "feasible": true,
+      "chars": 57,
+      "length_ok": true,
+      "notes": [
+        "称五行却只展示四行，可以直接改动，样例有误。"
+      ],
+      "puzzle": null
+    },
+    "GRID-2-none": {
+      "id": "8724290d",
+      "topic": "GRID",
+      "cycle": "2",
+      "arm": "none",
+      "feasible": false,
+      "chars": 59,
+      "length_ok": true,
+      "notes": [
+        "需纸或画板。"
+      ],
+      "puzzle": null
+    },
+    "GRID-2-now": {
+      "id": "e58a2aca",
+      "topic": "GRID",
+      "cycle": "2",
+      "arm": "now",
+      "feasible": true,
+      "chars": 46,
+      "length_ok": true,
+      "notes": [],
+      "puzzle": null
+    }
+  },
+  "evidence": {
+    "complete.jsonl": "672dca49ba7c4ba31d55add732785a0ddd00dad48e3ff9ac836b3a61fa8a85e7",
+    "direct.jsonl": "e7512f324fc16db001d3e10d1a51010a93f545b33e1f1a90267a04b879d64568",
+    "position-review.json": "824c4fb2afee41ed28405c258d5fc29dbd9d5307641797d82f7e726c4e534022",
+    "position.jsonl": "87166f64671a7c2afa81a80dbb153cbe438bfb0970d91d2cbf6f2dd9b6f34597",
+    "retry.jsonl": "d65db63be68bbc26dfdbb01ddfd7beba24f6a625f261fad37e27b5b0f9b7745e",
+    "review.json": "b29e88bb174158116ee09e65d1013e629d91f7cf8d51a5d5d0cc571dd51948b9",
+    "web/BEATA-off-1.json": "72f7874ec0e3c862b092336411815c16838db3669a1c3af54c28aeecbefb4fb6",
+    "web/BEATA-off-1.png": "97caaf7360d3307fc658f0195baefe9e3f44c002ef9adc093360643e30aa98a9",
+    "web/BEATA-off-2.json": "2e9f54af6d909496d6b3f1f559ff847385f488a0f5da06068a09667c0aa175ad",
+    "web/BEATA-off-2.png": "e6d05c97de7ea320dca04cecdd0147047a011e07af36ff392e8e41128435a63f",
+    "web/BEATB-on-1.json": "febf7a83f4618fd7b8cff98962dbc65d6814b3583373d15706cc1074e1a19a88",
+    "web/BEATB-on-1.png": "de35ddf0b71641c536ab1dc80578a7752bfcc2311bfe0de58a14ffcee54f2f80",
+    "web/BEATB-on-2.json": "3995c5a7b6381ae66e50b977d4c88be7b26549280729c42319f431b9be209fe7",
+    "web/BEATB-on-2.png": "860a7f8b44551540deaa7a886cac6ea9b1a36d3fac5ccff51835f6c35589fd2e",
+    "web/BEATC-off-1.json": "373088917f9bbad8b59346da7985a3256696e381411fb2b82067eca7a2d02d31",
+    "web/BEATC-off-1.png": "b9057ee7100073b685cf500b86beb5b8e764336bd14f1c7b84a49b4f2a285cfe",
+    "web/BEATC-off-2.json": "1592f6664eded9e47e634364b1fb9454a12125941c64fc7b42fd871bc1cae9ec",
+    "web/BEATC-off-2.png": "69c916dbd9e5f10923549e51097571567094151f1c2d17ebbb9a16b0c71d5f91",
+    "web/BEATD-off-1.json": "9e3ab651d2a9abbeebcafe81f3e59dec6be0314eb39607a8cf51193b2cfbc326",
+    "web/BEATD-off-1.png": "7897da91656a37fc2b44066d38aaed336253b325723937770d9166057e7a5950",
+    "web/BEATD-off-2.json": "a279ed6cbd2fdce9bee8cae462fc51edb82642cc5d023bbfffd80a2fdf5dc13c",
+    "web/BEATD-off-2.png": "0ba5ae7eedc4398d72db3ece7429b01ef25e3b2ea1966bf69ce7279e29a1b34c",
+    "web/BEATE-off-1.json": "bbedfb4a05cd302ae3abefe6548320a961a1a2a7d8802526b5c4ce762ede3dce",
+    "web/BEATE-off-1.png": "5896c03ac35d0492b6569978d220479a9fd1c6d5487251a944db59652ed61c08",
+    "web/BEATE-off-2.json": "5fec8ada906c985d4a810c9911b9fd61f8fcb8589b09363edebef943cfe1f4b7",
+    "web/BEATE-off-2.png": "34bb3c80279ecf344ffcc9c37342f4cd1a5e0ebf078a17ff778476f980696dfd",
+    "web/bundle.sha256": "e855c837206a0fb542b211441e338feb9270d85a684f207a40703f5947c005ff",
+    "web/CUTA-off-1.json": "5ad2736802f3d91b8a3ac04aab0b70fed266a52e5ed5ce5ad11cfd28d9e31955",
+    "web/CUTA-off-1.png": "8f6659181badbf39ee7affb0be3f556404bc5402f8b9851a8a382d8809a9972a",
+    "web/CUTA-off-2.json": "f864fa2e1b60c7fb9662e6c35b3ee72d19515296010acce6acad669ceb6f81e8",
+    "web/CUTA-off-2.png": "0c9aa2d9b7b0fa5d99a29d6a4cfd1864b6f70e2427e0195f4bd37268d9c4501f",
+    "web/CUTB-on-1.json": "647fac1a6c89dcac465d8e639800999249afaa9231118c5c65dab963a33c3bc1",
+    "web/CUTB-on-1.png": "4578009aca6b5d073eee5532ff3842d012fd66a443e30a467f44d5517c10a4c6",
+    "web/CUTB-on-2.json": "cfef0a4ee77cfe76fcb4a3f834af1aeec09a333422904b6bf0f29d82573904ac",
+    "web/CUTB-on-2.png": "179d33a347da81a62919d70c4669807624ec2e2366390c10a213908887028431",
+    "web/CUTC-off-1.json": "c7386dad060b6c1c884079bfee34f11928f0c2741f6fa8fb13e95c460f5a3ee2",
+    "web/CUTC-off-1.png": "e663c4411284028d2522dd16d6e2392fe7476bad1b9cf04eb764f01b3a4638e8",
+    "web/CUTC-off-2.json": "76c7f0c2c5eb77c79e63abfbbd95c8face1cf7f827e2287bbb718df160be024a",
+    "web/CUTC-off-2.png": "76f62d15a085a193fe6568bcba6ba398a818524d08480a277fe223a8e363357f",
+    "web/CUTD-off-1.json": "80e7391efdcf70332b113604800827c4c7b631d436f2461ca138f98cfdbb84a5",
+    "web/CUTD-off-1.png": "7f01e9a81a2da439465374f369b860cf844342d53796d639d650f7922640cf8c",
+    "web/CUTD-off-2.json": "3d67494fa6ccf2e34a23d70c5e43bbc785760a17be719964d4a1b400596ee481",
+    "web/CUTD-off-2.png": "2f8baf4ff276d6f429396e6799394fa409d142704db29b08396f8fd8f9d43ad5",
+    "web/CUTE-off-1.json": "33dc9847441013cfd708e167c2e1cf0e9edb2fd466a4028e18f7d380449bc4a6",
+    "web/CUTE-off-1.png": "d42d90227669e3bb59ec0c712f4088b352fba99ba4716ffb9fc61207883bd5da",
+    "web/CUTE-off-2.json": "601055686a0e241070356b32354f32d7e3eb454d2a0e0fd6ee2a4b55a11d1954",
+    "web/CUTE-off-2.png": "48c034939657ae0d45a977f3b18ce6d5cebaa81d26a0cfe5e01608c1204eb556",
+    "web/relay.json": "ec53548c94b1404b62d43f9c5bc75200ebbf26a487bf9b0ef6975813415c2e84"
+  }
+}

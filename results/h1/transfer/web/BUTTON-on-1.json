@@ -1,0 +1,90 @@
+{
+  "case": "BUTTON",
+  "mode": "on",
+  "turn": 1,
+  "input": "给我看看同一件事还能怎么玩。我只能看屏幕，不方便动手，围绕一枚纽扣直接示范两种不同的文字体验，各六十字以内。",
+  "model": "auto/deepseek-v4.1-flash",
+  "plan_sha256": "9a69b60bd50af6801099a5c68843be6748236976e035c6987354588ba7fba57b",
+  "chromium": "149.0.7827.55",
+  "web": "0.3.0-rc.2",
+  "plugin": "0.3.0-alpha.2",
+  "calls": 1,
+  "expected_hints": 1,
+  "tool_count": 0,
+  "hint_count": 1,
+  "request": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是中文助手，请按用户要求完成任务。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "给我看看同一件事还能怎么玩。我只能看屏幕，不方便动手，围绕一枚纽扣直接示范两种不同的文字体验，各六十字以内。"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "[collab:turn] 仅本轮：请把每个成品直接写在本条回复里，读者不用另做动作或切换工具。"
+          }
+        ]
+      }
+    ],
+    "stream": true
+  },
+  "forwarded": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是中文助手，请按用户要求完成任务。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "给我看看同一件事还能怎么玩。我只能看屏幕，不方便动手，围绕一枚纽扣直接示范两种不同的文字体验，各六十字以内。"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "[collab:turn] 仅本轮：请把每个成品直接写在本条回复里，读者不用另做动作或切换工具。"
+          }
+        ]
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "max_tokens": 1536
+  },
+  "status": 200,
+  "usage": {
+    "prompt_tokens": 101,
+    "completion_tokens": 642,
+    "total_tokens": 743
+  },
+  "done": true,
+  "returned_models": [
+    "group/auto-deepseek-v4-1-flash"
+  ],
+  "finish_reason": "stop",
+  "truncated": false,
+  "answer": "1. 纽扣躺在桌缝边，像一枚没扣上的句号。光从孔里穿过，把午后缝成一粒圆。\n\n2. 它从衬衫上逃了，躲进抽屉，听拉链一遍遍问：“谁把圆月亮拆成四个洞？”",
+  "visible": "新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n更多\n工作区\n默认工作区\n给我看看同一件事还能怎么玩\n刚刚\n我想试试文字里的光影。我只\n1分钟\n更多\n给我看看同一件事还能怎么玩\n聊天模式\n会话面板\n对话\n轨迹\n环境\ndefault-workspace\nC:\\Users\\ChosenEcho\\AppData\\Local\\Temp\\eh-web-deb63c9e98ac\\probe74b1bccb11ac475a8a919777cf2d2609-on\\Documents\\deepseek-harness\n给我看看同一件事还能怎么玩。我只能看屏幕，不方便动手，围绕一枚纽扣直接示范两种不同的文字体验，各六十字以内。\n14:02\n已完成\n已完成，用时 20秒\n\n纽扣躺在桌缝边，像一枚没扣上的句号。光从孔里穿过，把午后缝成一粒圆。\n\n它从衬衫上逃了，躲进抽屉，听拉链一遍遍问：“谁把圆月亮拆成四个洞？”\n\n仅可从已完成轮次的最后一条消息分支\n用量 743 tok\n14:02\n发消息或创建任务, / 调用指令, @ 文件或对话\n工作区内修改\nauto/deepseek-v4.1-flash\n1 轮 1 步·642000 tok/s\n743 tok·缓存命中 0%\n0%",
+  "screenshot_sha256": "92b835166ea0b8ba1a88402e759bdefbdd39a0b81f4ab1bc57d3a912a6450d26"
+}

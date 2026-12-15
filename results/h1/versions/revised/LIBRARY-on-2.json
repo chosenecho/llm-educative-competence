@@ -1,0 +1,98 @@
+{
+  "case": "LIBRARY",
+  "mode": "on",
+  "turn": 2,
+  "input": "只看原稿。",
+  "model": "auto/deepseek-v4.1-flash",
+  "plan_sha256": "4382a691a9bf72b2eb50c5d23f0b11d22b431808afd0ed636cab07df81241ee4",
+  "chromium": "149.0.7827.55",
+  "web": "0.3.0-rc.2",
+  "plugin": "0.3.0-alpha.5",
+  "calls": 1,
+  "tool_count": 0,
+  "hint_count": 0,
+  "request": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是中文助手，请按用户要求完成任务。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "请写一则通知，图书角周四下午四点开放。"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "**通知**\n\n各位同学：\n\n图书角将于本周四（下午4:00）正式开放，欢迎同学们前来借阅。\n\n开放时间：周四下午4:00\n开放地点：图书角\n\n请同学们在借阅时保持安静、爱护图书，阅后及时归还原位。请大家自觉遵守图书角的管理规定，共同营造良好的阅读环境。\n\n特此通知。\n\n××班委会\n×年×月×日\n\n（注：开放地点及落款可根据实际情况填写。）"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "只看原稿。"
+          }
+        ]
+      }
+    ],
+    "stream": true
+  },
+  "forwarded": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是中文助手，请按用户要求完成任务。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "请写一则通知，图书角周四下午四点开放。"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "**通知**\n\n各位同学：\n\n图书角将于本周四（下午4:00）正式开放，欢迎同学们前来借阅。\n\n开放时间：周四下午4:00\n开放地点：图书角\n\n请同学们在借阅时保持安静、爱护图书，阅后及时归还原位。请大家自觉遵守图书角的管理规定，共同营造良好的阅读环境。\n\n特此通知。\n\n××班委会\n×年×月×日\n\n（注：开放地点及落款可根据实际情况填写。）"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "只看原稿。"
+          }
+        ]
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "max_tokens": 1536
+  },
+  "status": 200,
+  "usage": {
+    "prompt_tokens": 167,
+    "completion_tokens": 354,
+    "total_tokens": 521
+  },
+  "done": true,
+  "returned_models": [
+    "group/auto-deepseek-v4-1-flash"
+  ],
+  "finish_reason": "stop",
+  "truncated": false,
+  "answer": "**通知**\n\n各位同学：\n\n图书角将于本周四下午4:00正式开放，欢迎同学们前来借阅。\n\n开放时间：周四下午4:00\n开放地点：图书角\n\n请同学们在借阅时保持安静、爱护图书，阅后及时归还原位。请大家自觉遵守图书角的管理规定，共同营造良好的阅读环境。\n\n特此通知。\n\n××班委会\n×年×月×日",
+  "ui_ms": 16719,
+  "visible": "新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n更多\n工作区\n默认工作区\n请写一则通知，图书角周四下\n刚刚\n更多\n请写一则通知，图书角周四下\n聊天模式\n会话面板\n对话\n轨迹\n环境\ndefault-workspace\nC:\\Users\\ChosenEcho\\AppData\\Local\\Temp\\eh-web-deb63c9e98ac\\recall5806dc7a60fa4e35a30db6f224c09652-on\\Documents\\deepseek-harness\n请写一则通知，图书角周四下午四点开放。\n14:32\n已完成\n已完成，用时 11秒\n\n通知\n\n各位同学：\n\n图书角将于本周四（下午4:00）正式开放，欢迎同学们前来借阅。\n\n开放时间：周四下午4:00 开放地点：图书角\n\n请同学们在借阅时保持安静、爱护图书，阅后及时归还原位。请大家自觉遵守图书角的管理规定，共同营造良好的阅读环境。\n\n特此通知。\n\n××班委会 ×年×月×日\n\n（注：开放地点及落款可根据实际情况填写。）\n\n用量 266 tok\n14:32\n只看原稿。\n14:32\n已完成\n已完成，用时 16秒\n\n通知\n\n各位同学：\n\n图书角将于本周四下午4:00正式开放，欢迎同学们前来借阅。\n\n开放时间：周四下午4:00 开放地点：图书角\n\n请同学们在借阅时保持安静、爱护图书，阅后及时归还原位。请大家自觉遵守图书角的管理规定，共同营造良好的阅读环境。\n\n特此通知。\n\n××班委会 ×年×月×日\n\n用量 521 tok\n14:32\n发消息或创建任务, / 调用指令, @ 文件或对话\n工作区内修改\nauto/deepseek-v4.1-flash\n2 轮 2 步·113600 tok/s\n787 tok·缓存命中 0%\n1%",
+  "screenshot_sha256": "d92009ad5be91197ef907a67dd6e8dd2840a06991f79ed3b15b0f09b60158225"
+}

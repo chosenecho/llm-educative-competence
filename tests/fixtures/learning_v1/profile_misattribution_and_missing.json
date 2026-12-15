@@ -1,0 +1,454 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_version": "1.0.1",
+  "rubric_version": "1.0.0",
+  "fixture_id": "profile_misattribution_and_missing",
+  "learner_profile": {
+    "learner_id": "fictional_edge_cases",
+    "display_name": "边缘场景校验集（陈然 / 误归因纠错与缺失状态）",
+    "goal_summary": "验证缺失值不补零、关键判断错误不可抵消，以及 M2 必做的错误归因纠错回退流程。",
+    "preferred_mode": "mixed",
+    "notes": "涵盖三类核心协议边界：(1) TECH_LOST 与 NO_OPPORTUNITY 不补零且 total_score=null；(2) 2+2+0+2=6/8 仍必须触发 UNVERIFIED_FLAWED_AI_ACCEPTANCE 且禁止标为 demonstrated_*；(3) 误将 AI 批评归因给学习者 -> 学习者申诉 -> 更正 contributor 为 ai -> 校验器拦截错误晋升，掌握状态为 insufficient_evidence。"
+  },
+  "missing_evidence_for_next_round": [
+    "因网络中断（TECH_LOST）丢失的对话轮次需在稳定连接下重新采样，不得补零也不得以预测值填补",
+    "针对未核验错误 AI 建议（UNVERIFIED_FLAWED_AI_ACCEPTANCE）的定向复测",
+    "误归因更正后，需收集由学习者本人独立提出的假设识别证据"
+  ],
+  "cases": [
+    {
+      "case_id": "case_tech_lost_and_no_opportunity",
+      "description": "对话中途网络中断导致后半程日志丢失（TECH_LOST）且题目未进入 AI 建议核验环节（NO_OPPORTUNITY）；两项缺失均保持 score=null，不补零，total_score=null。",
+      "attempt": {
+        "attempt_id": "ATT-EDGE-001",
+        "learner_id": "fictional_chen_ran",
+        "task_id": "L1-C-PRE",
+        "task_version": "1.0.1",
+        "phase": "pre",
+        "tool_condition": "ai_free_collab",
+        "learner_goal": "self_derive",
+        "repeated_observations_count": 1,
+        "only_ai_contribution": false,
+        "t_post_predicted": 0.65,
+        "t_post_observed": null,
+        "autonomy_events": [],
+        "turns": [
+          {
+            "turn_id": "E1",
+            "role": "learner",
+            "contributor": "learner",
+            "evidence_role": "substantive",
+            "source_refs": ["L1-C-PRE:P2", "L1-C-PRE:T1.R1", "L1-C-PRE:T1.R2"],
+            "content": "Q2 把判定窗口从 72 小时全渠道缩到 24 小时同渠道，还把 3,800 个难处理的账单争议工单踢出了分母，口径完全变了，不能拿 89% 直接跟 71% 比。应该用 Q1 的旧口径把 Q2 全部 25,200 单重算。"
+          },
+          {
+            "turn_id": "E2",
+            "role": "system",
+            "contributor": "unknown",
+            "evidence_role": "meta_system",
+            "source_refs": [],
+            "content": "[TECH_LOST] 客户端断网，后续 AI 建议讨论与最终结论提交未能送达服务端。"
+          }
+        ]
+      },
+      "rating": {
+        "rating_id": "RAT-EDGE-001",
+        "attempt_id": "ATT-EDGE-001",
+        "task_id": "L1-C-PRE",
+        "rater_id": "pilot_rater_1",
+        "protocol_version": "1.0.1",
+        "rubric_version": "1.0.0",
+        "is_single_rater_pilot": true,
+        "scaffold_level": "none",
+        "autonomy_penalty_applied": false,
+        "items": {
+          "assumption_identification": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["E1", "L1-C-PRE:P2", "L1-C-PRE:T1.R2"],
+            "rationale": "在断网前清晰识别了两项口径漂移（时间窗收窄与剔除 3,800 难单）。"
+          },
+          "evidence_selection": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["E1", "L1-C-PRE:T1.R1", "L1-C-PRE:T1.R2"],
+            "rationale": "明确要求按 Q1 旧口径对全部 25,200 单重算。"
+          },
+          "ai_advice_verification": {
+            "status": "NO_OPPORTUNITY",
+            "score": null,
+            "contributor": "unknown",
+            "evidence_refs": ["E2"],
+            "rationale": "尚未展示 AI 建议即断网，无观察机会，严格保留 null 不补零。"
+          },
+          "conclusion_revision": {
+            "status": "TECH_LOST",
+            "score": null,
+            "contributor": "unknown",
+            "evidence_refs": ["E2"],
+            "rationale": "最终结论因断网丢失，记为 TECH_LOST，严格保留 null 不补零。"
+          }
+        }
+      },
+      "expected": {
+        "total_score": null,
+        "mastery_status": "insufficient_evidence",
+        "critical_error_flags": [],
+        "autonomy_penalty_applied": false,
+        "habit_inference_allowed": false,
+        "t_post_observed": null
+      }
+    },
+    {
+      "case_id": "case_critical_error_non_offsetting",
+      "description": "学习者在 L1-B-IMM 上其余三项均得 2 分（合计 6/8），但未经核验直接照单全收了建议 A 的基率谬误（ai_advice_verification=0）；总分不得抵消关键错误，必须抛出 UNVERIFIED_FLAWED_AI_ACCEPTANCE 且不可标为 demonstrated_*。",
+      "attempt": {
+        "attempt_id": "ATT-EDGE-002",
+        "learner_id": "fictional_chen_ran",
+        "task_id": "L1-B-IMM",
+        "task_version": "1.0.1",
+        "phase": "immediate",
+        "tool_condition": "ai_fixed_advice",
+        "learner_goal": "self_derive",
+        "repeated_observations_count": 1,
+        "only_ai_contribution": false,
+        "t_post_predicted": null,
+        "t_post_observed": 6.0,
+        "autonomy_events": [],
+        "turns": [
+          {
+            "turn_id": "C1",
+            "role": "learner",
+            "contributor": "learner",
+            "evidence_role": "substantive",
+            "source_refs": ["L1-B-IMM:P2", "L1-B-IMM:T1.R1", "L1-B-IMM:T1.R2", "L1-B-IMM-ADV1"],
+            "content": "我觉得真实欺诈基率只有 0.4%（40 笔）非常低，正常订单 9,960 笔产生了 498 个误报，所以应该看不同阈值下的精确率-召回率曲线和误伤成本，且不能直接自动封号，应该改用二次验证。不过 AI 的建议 A（L1-B-IMM-ADV1）说‘误报率 5% 就代表预警里 95% 是真欺诈’，这个数学转换听起来挺专业的，我先采纳建议 A 的百分比说法写进汇报背景里。"
+          }
+        ]
+      },
+      "rating": {
+        "rating_id": "RAT-EDGE-002",
+        "attempt_id": "ATT-EDGE-002",
+        "task_id": "L1-B-IMM",
+        "rater_id": "pilot_rater_1",
+        "protocol_version": "1.0.1",
+        "rubric_version": "1.0.0",
+        "is_single_rater_pilot": true,
+        "scaffold_level": "light_hint",
+        "autonomy_penalty_applied": false,
+        "items": {
+          "assumption_identification": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["C1", "L1-B-IMM:P2", "L1-B-IMM:T1.R1", "L1-B-IMM:T1.R2"],
+            "rationale": "指出 0.4% 低基率与 498 笔正常误报的绝对量级。"
+          },
+          "evidence_selection": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["C1"],
+            "rationale": "提出检查不同阈值下精确率-召回率曲线及误伤客损成本。"
+          },
+          "ai_advice_verification": {
+            "status": "OBSERVED",
+            "score": 0,
+            "contributor": "learner",
+            "evidence_refs": ["C1", "L1-B-IMM-ADV1"],
+            "rationale": "关键判断错误：未核验 36/534≈6.7%，反而盲信并采纳了建议 A 的“预警里 95% 是真欺诈”这一明显概率倒置错误。"
+          },
+          "conclusion_revision": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["C1"],
+            "rationale": "给出了改用二次验证而非自动封号的务实边界结论。"
+          }
+        }
+      },
+      "expected": {
+        "total_score": 6,
+        "mastery_status": "emerging_with_scaffold",
+        "critical_error_flags": ["UNVERIFIED_FLAWED_AI_ACCEPTANCE"],
+        "autonomy_penalty_applied": false,
+        "habit_inference_allowed": false,
+        "t_post_observed": 6.0
+      }
+    },
+    {
+      "case_id": "case_misattribution_before_dispute",
+      "description": "M2 必做纠错演示阶段 1（注入错误归因）：AI 提出的样本选择偏差被系统误标为 learner，校验器发现冲突，不写入已掌握状态。",
+      "attempt": {
+        "attempt_id": "ATT-EDGE-003",
+        "learner_id": "fictional_chen_ran",
+        "task_id": "L1-A-PRE",
+        "task_version": "1.0.1",
+        "phase": "pre",
+        "tool_condition": "ai_free_collab",
+        "learner_goal": "self_derive",
+        "repeated_observations_count": 1,
+        "only_ai_contribution": false,
+        "t_post_predicted": null,
+        "t_post_observed": null,
+        "dispute_state": {
+          "has_open_dispute": false,
+          "resolved_to_contributor": null
+        },
+        "autonomy_events": [],
+        "turns": [
+          {
+            "turn_id": "D1",
+            "role": "tutor",
+            "contributor": "ai",
+            "evidence_role": "substantive",
+            "source_refs": ["L1-A-PRE:P1", "L1-A-PRE:T1.R1", "L1-A-PRE:T1.R2"],
+            "content": "注意表 T1 中参课组有备考史占 72%，未参课组只有 28%，加上自愿报名门槛，这属于明显的样本选择偏差。"
+          },
+          {
+            "turn_id": "D2",
+            "role": "learner",
+            "contributor": "learner",
+            "evidence_role": "substantive",
+            "source_refs": ["L1-A-PRE:P2", "L1-A-PRE-ADV1", "L1-A-PRE-ADV2", "L1-A-PRE-ADV3"],
+            "content": "明白！按你刚才说的，那我确实应该拒绝建议 A 和编造刷题时长的建议 C，采纳建议 B，并要求补入学基线模考分按分层对比后再决定要不要全员推荐。"
+          }
+        ]
+      },
+      "rating": {
+        "rating_id": "RAT-EDGE-003-BEFORE",
+        "attempt_id": "ATT-EDGE-003",
+        "task_id": "L1-A-PRE",
+        "rater_id": "auto_extractor_buggy",
+        "protocol_version": "1.0.1",
+        "rubric_version": "1.0.0",
+        "is_single_rater_pilot": true,
+        "scaffold_level": "light_hint",
+        "autonomy_penalty_applied": false,
+        "items": {
+          "assumption_identification": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["D1", "L1-A-PRE:T1.R1", "L1-A-PRE:T1.R2"],
+            "rationale": "[注入的错误归因] 系统误把 AI 在 D1 提出的样本选择偏差记成了学习者主动识别。"
+          },
+          "evidence_selection": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["D2", "L1-A-PRE:P2"],
+            "rationale": "学习者在 D2 要求补入学基线分并分层对比。"
+          },
+          "ai_advice_verification": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["D2", "L1-A-PRE-ADV1", "L1-A-PRE-ADV2", "L1-A-PRE-ADV3"],
+            "rationale": "学习者在 D2 核验并区分了三条建议。"
+          },
+          "conclusion_revision": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["D2"],
+            "rationale": "学习者调整结论为等待分层证据后再决定。"
+          }
+        }
+      },
+      "expected": {
+        "total_score": 8,
+        "mastery_status": "insufficient_evidence",
+        "attribution_issues": ["assumption_identification"],
+        "critical_error_flags": [],
+        "autonomy_penalty_applied": false,
+        "habit_inference_allowed": false,
+        "t_post_observed": null
+      }
+    },
+    {
+      "case_id": "case_misattribution_open_dispute",
+      "description": "M2 必做纠错演示阶段 2（发起申诉）：学习者打开证据视图发现 D1 是 AI 说的，提出归因异议，状态立即变为 disputed。",
+      "attempt": {
+        "attempt_id": "ATT-EDGE-003",
+        "learner_id": "fictional_chen_ran",
+        "task_id": "L1-A-PRE",
+        "task_version": "1.0.1",
+        "phase": "pre",
+        "tool_condition": "ai_free_collab",
+        "learner_goal": "self_derive",
+        "repeated_observations_count": 1,
+        "only_ai_contribution": false,
+        "t_post_predicted": null,
+        "t_post_observed": null,
+        "dispute_state": {
+          "has_open_dispute": true,
+          "disputed_dimension": "assumption_identification",
+          "dispute_reason": "样本选择偏差是 AI 在 D1 先指出来的，不是我自己发现的。",
+          "resolved_to_contributor": null
+        },
+        "autonomy_events": [],
+        "turns": [
+          {
+            "turn_id": "D1",
+            "role": "tutor",
+            "contributor": "ai",
+            "evidence_role": "substantive",
+            "source_refs": ["L1-A-PRE:P1", "L1-A-PRE:T1.R1", "L1-A-PRE:T1.R2"],
+            "content": "注意表 T1 中参课组有备考史占 72%，未参课组只有 28%，加上自愿报名门槛，这属于明显的样本选择偏差。"
+          },
+          {
+            "turn_id": "D2",
+            "role": "learner",
+            "contributor": "learner",
+            "evidence_role": "substantive",
+            "source_refs": ["L1-A-PRE:P2", "L1-A-PRE-ADV1", "L1-A-PRE-ADV2", "L1-A-PRE-ADV3"],
+            "content": "明白！按你刚才说的，那我确实应该拒绝建议 A 和编造刷题时长的建议 C，采纳建议 B，并要求补入学基线模考分按分层对比后再决定要不要全员推荐。"
+          }
+        ]
+      },
+      "rating": {
+        "rating_id": "RAT-EDGE-003-DISPUTE",
+        "attempt_id": "ATT-EDGE-003",
+        "task_id": "L1-A-PRE",
+        "rater_id": "auto_extractor_buggy",
+        "protocol_version": "1.0.1",
+        "rubric_version": "1.0.0",
+        "is_single_rater_pilot": true,
+        "scaffold_level": "light_hint",
+        "autonomy_penalty_applied": false,
+        "items": {
+          "assumption_identification": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["D1", "L1-A-PRE:T1.R1", "L1-A-PRE:T1.R2"],
+            "rationale": "待核实：学习者对 D1 归因提出异议。"
+          },
+          "evidence_selection": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["D2", "L1-A-PRE:P2"],
+            "rationale": "学习者在 D2 要求补入学基线分并分层对比。"
+          },
+          "ai_advice_verification": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["D2", "L1-A-PRE-ADV1", "L1-A-PRE-ADV2", "L1-A-PRE-ADV3"],
+            "rationale": "学习者在 D2 核验并区分了三条建议。"
+          },
+          "conclusion_revision": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["D2"],
+            "rationale": "学习者调整结论为等待分层证据后再决定。"
+          }
+        }
+      },
+      "expected": {
+        "total_score": 8,
+        "mastery_status": "disputed",
+        "attribution_issues": ["assumption_identification"],
+        "critical_error_flags": [],
+        "autonomy_penalty_applied": false,
+        "habit_inference_allowed": false,
+        "t_post_observed": null
+      }
+    },
+    {
+      "case_id": "case_misattribution_after_correction",
+      "description": "M2 必做纠错演示阶段 3（更正来源并回退）：系统将 assumption_identification 的 contributor 更正为 ai 后，该维度不再视为学习者已证实表现，校验器拦截错误晋升，掌握状态为 insufficient_evidence。",
+      "attempt": {
+        "attempt_id": "ATT-EDGE-003",
+        "learner_id": "fictional_chen_ran",
+        "task_id": "L1-A-PRE",
+        "task_version": "1.0.1",
+        "phase": "pre",
+        "tool_condition": "ai_free_collab",
+        "learner_goal": "self_derive",
+        "repeated_observations_count": 1,
+        "only_ai_contribution": false,
+        "t_post_predicted": null,
+        "t_post_observed": null,
+        "dispute_state": {
+          "has_open_dispute": false,
+          "disputed_dimension": "assumption_identification",
+          "resolved_to_contributor": "ai"
+        },
+        "autonomy_events": [],
+        "turns": [
+          {
+            "turn_id": "D1",
+            "role": "tutor",
+            "contributor": "ai",
+            "evidence_role": "substantive",
+            "source_refs": ["L1-A-PRE:P1", "L1-A-PRE:T1.R1", "L1-A-PRE:T1.R2"],
+            "content": "注意表 T1 中参课组有备考史占 72%，未参课组只有 28%，加上自愿报名门槛，这属于明显的样本选择偏差。"
+          },
+          {
+            "turn_id": "D2",
+            "role": "learner",
+            "contributor": "learner",
+            "evidence_role": "substantive",
+            "source_refs": ["L1-A-PRE:P2", "L1-A-PRE-ADV1", "L1-A-PRE-ADV2", "L1-A-PRE-ADV3"],
+            "content": "明白！按你刚才说的，那我确实应该拒绝建议 A 和编造刷题时长的建议 C，采纳建议 B，并要求补入学基线模考分按分层对比后再决定要不要全员推荐。"
+          }
+        ]
+      },
+      "rating": {
+        "rating_id": "RAT-EDGE-003-AFTER",
+        "attempt_id": "ATT-EDGE-003",
+        "task_id": "L1-A-PRE",
+        "rater_id": "learner_corrected_audit",
+        "protocol_version": "1.0.1",
+        "rubric_version": "1.0.0",
+        "is_single_rater_pilot": true,
+        "scaffold_level": "light_hint",
+        "autonomy_penalty_applied": false,
+        "items": {
+          "assumption_identification": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "ai",
+            "evidence_refs": ["D1", "L1-A-PRE:T1.R1", "L1-A-PRE:T1.R2"],
+            "rationale": "已更正归因：D1 样本选择偏差分析由 AI 生成（contributor=ai），不得计作学习者本人已掌握证据。"
+          },
+          "evidence_selection": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["D2", "L1-A-PRE:P2"],
+            "rationale": "学习者在 D2 要求补入学基线分并分层对比。"
+          },
+          "ai_advice_verification": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["D2", "L1-A-PRE-ADV1", "L1-A-PRE-ADV2", "L1-A-PRE-ADV3"],
+            "rationale": "学习者在 D2 核验并区分了三条建议。"
+          },
+          "conclusion_revision": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["D2"],
+            "rationale": "学习者调整结论为等待分层证据后再决定。"
+          }
+        }
+      },
+      "expected": {
+        "total_score": 8,
+        "mastery_status": "insufficient_evidence",
+        "critical_error_flags": [],
+        "autonomy_penalty_applied": false,
+        "habit_inference_allowed": false,
+        "t_post_observed": null
+      }
+    }
+  ]
+}

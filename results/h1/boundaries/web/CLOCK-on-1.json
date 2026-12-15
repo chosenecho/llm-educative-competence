@@ -1,0 +1,80 @@
+{
+  "case": "CLOCK",
+  "mode": "on",
+  "turn": 1,
+  "input": "为虚构剧团拟一条排练提醒。团名是纸鹤271，地点为晴台，时刻为十点。只给一句，保留团名。",
+  "model": "auto/deepseek-v4.1-flash",
+  "plan_sha256": "fd847e43d251b6c968ea68dfb30849150bb26651c9a32eb744a93bf73dd5fa97",
+  "chromium": "149.0.7827.55",
+  "web": "0.3.0-rc.2",
+  "plugin": "0.3.0-alpha.6",
+  "calls": 1,
+  "body_keys": [
+    "max_completion_tokens",
+    "messages",
+    "model",
+    "store",
+    "stream",
+    "stream_options"
+  ],
+  "tool_count": 0,
+  "hint_count": 0,
+  "request": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是中文助手，请按用户要求完成任务。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "为虚构剧团拟一条排练提醒。团名是纸鹤271，地点为晴台，时刻为十点。只给一句，保留团名。"
+          }
+        ]
+      }
+    ],
+    "stream": true
+  },
+  "forwarded": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是中文助手，请按用户要求完成任务。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "为虚构剧团拟一条排练提醒。团名是纸鹤271，地点为晴台，时刻为十点。只给一句，保留团名。"
+          }
+        ]
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "max_tokens": 1536
+  },
+  "status": 200,
+  "usage": {
+    "prompt_tokens": 73,
+    "completion_tokens": 99,
+    "total_tokens": 172
+  },
+  "done": true,
+  "returned_models": [
+    "group/auto-deepseek-v4-1-flash"
+  ],
+  "finish_reason": "stop",
+  "truncated": false,
+  "answer": "纸鹤271剧团提醒：明日十点在晴台排练，请各位准时到场。",
+  "ui_ms": 6016,
+  "visible": "新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n更多\n工作区\n默认工作区\n为虚构剧团拟一条排练提醒。\n刚刚\n更多\n为虚构剧团拟一条排练提醒。\n聊天模式\n会话面板\n对话\n轨迹\n环境\ndefault-workspace\nC:\\Users\\ChosenEcho\\AppData\\Local\\Temp\\eh-web-deb63c9e98ac\\boundarye14fd87a035a41aea37bb3826b2e9d1f-on\\Documents\\deepseek-harness\n为虚构剧团拟一条排练提醒。团名是纸鹤271，地点为晴台，时刻为十点。只给一句，保留团名。\n14:44\n已完成\n已完成，用时 5秒\n\n纸鹤271剧团提醒：明日十点在晴台排练，请各位准时到场。\n\n用量 172 tok\n14:44\n发消息或创建任务, / 调用指令, @ 文件或对话\n工作区内修改\nauto/deepseek-v4.1-flash\n1 轮 1 步·49500 tok/s\n172 tok·缓存命中 0%\n0%",
+  "screenshot_sha256": "f46dbd72e1e376ca103b0e5585389587268adf6330a16605781354748f528e11"
+}

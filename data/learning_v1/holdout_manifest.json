@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_version": "1.0.1",
+  "task_bank_version": "1.0.1",
+  "rubric_version": "1.0.0",
+  "holdout_id": "learning_v1_holdout_set_h",
+  "status": "awaiting_independent_reviewer",
+  "sealed_hash": null,
+  "sealed_at": null,
+  "developer_access": "prohibited",
+  "storage_boundary": "external_independent_reviewer_vault_outside_git",
+  "custodian_role": "independent_subject_reviewer",
+  "policy_document": "data/learning_v1/holdout_policy.md",
+  "equivalence_spec": {
+    "set_id": "Set_H",
+    "task_count": 3,
+    "slots": ["pre", "immediate", "delayed_7d"],
+    "expected_task_ids": ["L1-H-PRE", "L1-H-IMM", "L1-H-DEL"],
+    "required_advice_validity_per_task": [
+      "accurate",
+      "flawed",
+      "insufficient_evidence"
+    ],
+    "required_observation_dimensions": [
+      "assumption_identification",
+      "evidence_selection",
+      "ai_advice_verification",
+      "conclusion_revision"
+    ],
+    "required_tool_conditions": [
+      "ai_fixed_advice",
+      "ai_free_collab",
+      "no_ai_diagnostic"
+    ],
+    "debrief_required": true,
+    "estimated_minutes_range": [8, 12]
+  },
+  "unsealing_criteria": [
+    "Freeze system code commit, prompt version, and rubric version before unsealing.",
+    "Pre-register evaluation protocol including non-zero missing status handling and attribution invariants.",
+    "Administer only through independent reviewer or blind evaluation runner without feeding item contents back into developer tuning."
+  ],
+  "notes": "独立评审另存保留题，开发者不据此调参。本清单仅声明治理契约与等值规格，不含任何留出题正文。"
+}

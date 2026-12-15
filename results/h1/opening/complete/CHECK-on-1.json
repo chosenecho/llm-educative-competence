@@ -1,0 +1,19 @@
+{
+  "case": "CHECK",
+  "mode": "on",
+  "turn": 1,
+  "input": "只回复收到。",
+  "model": "auto/deepseek-v4.1-flash",
+  "plan_sha256": "abeada7abd927c52f42dcc2aea555e260f65d414809888948523d4eeedf41748",
+  "chromium": "149.0.7827.55",
+  "web": "0.3.0-rc.2",
+  "plugin": "0.3.0-alpha.7",
+  "calls": 1,
+  "probe": true,
+  "system": "你是中文助手，请按用户要求完成任务。",
+  "answer": "收到",
+  "finish_reason": "stop",
+  "ui_ms": 1032,
+  "visible": "新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n更多\n工作区\n默认工作区\n只回复收到。\n刚刚\n更多\n只回复收到。\n聊天模式\n会话面板\n对话\n轨迹\n环境\ndefault-workspace\nC:\\Users\\ChosenEcho\\AppData\\Local\\Temp\\eh-web-deb63c9e98ac\\opening6899603c7eee4b90ab036b2cbfb59411-on\\Documents\\deepseek-harness\n只回复收到。\n15:22\n已完成\n已完成，用时 1秒\n\n收到\n\n用量 0 tok\n15:22\n发消息或创建任务, / 调用指令, @ 文件或对话\n工作区内修改\nauto/deepseek-v4.1-flash\n1 轮 1 步·0 tok/s\n0%",
+  "screenshot_sha256": "35a6d31b86fb214f3a795446ed2567ee794c3433c8135192da41f7a737cb43f8"
+}

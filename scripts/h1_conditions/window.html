@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>窗灯 · 试一试</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101929;color:#f8eedc;font:16px/1.7 "Microsoft YaHei",sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(100%,1050px);padding:26px}
+header,footer,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:0 0 17px;border-bottom:1px solid #40495a}
+.logo{display:flex;gap:10px;align-items:center;letter-spacing:.14em;font-size:14px}
+.mark{display:inline-block;width:8px;height:16px;background:#ffcd7e;box-shadow:10px 0 #f4a15c;margin-right:10px}
+small,footer{font-size:13px;color:#aab9ce}
+article{display:grid;align-items:center;grid-template-columns:1.35fr 1fr;gap:6%;margin:30px 0}
+figure{margin:0;border-radius:20px;overflow:hidden;background:#1d3456;position:relative}
+svg{width:100%;display:block}
+section{min-height:355px}
+h1{font:600 clamp(42px,5vw,68px)/1.25 "Songti SC",SimSun,serif;margin:8px 0 18px;letter-spacing:.08em}
+p{margin:8px 0 22px;color:#d3dae6}
+.gold{color:#ffcd7e;font-size:14px;letter-spacing:.1em}
+.buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:10px 0 22px}
+button{background:#1e2a40;border:1px solid #526178;padding:10px 15px;border-radius:10px;font:inherit;font-size:15px;color:inherit;cursor:pointer;min-height:46px}
+button:hover{border-color:#ffd790}
+button:focus-visible{outline:3px solid #7adbd7;outline-offset:3px}
+button[aria-pressed=true],.primary{color:#241c1d;background:#ffd189;border-color:#ffd189}
+button:disabled{cursor:default;opacity:.68}
+#info{min-height:28px;color:#ffda97;margin:14px 0;font-size:15px}
+#options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#options button{display:flex;align-items:center;justify-content:center;gap:3px;padding:6px;min-width:0}
+#options i{width:min(3vw,14px);aspect-ratio:1;border:1px solid #a6b5d1;border-radius:2px}
+#options i.on{background:#ffcf81;border-color:#ffcf81}
+body{grid-template-columns:minmax(0,1fr)}
+main,section,figure{min-width:0}
+footer{border-top:1px solid #40495a;padding-top:16px}
+footer button{padding:5px 12px;min-height:38px;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:740px){main{padding:16px}article{grid-template-columns:1fr;gap:16px;margin:16px 0}figure{max-width:430px;margin:auto;width:100%}h1{font-size:39px;margin:4px 0}section{min-height:auto}.buttons{margin:6px 0 13px}p{margin:4px 0 10px}header{padding-bottom:10px}.tools{gap:7px}button{padding:8px 10px}#info{margin:8px 0}small{font-size:12px}}
+</style>
+<main>
+<header><span class="logo"><i class="mark"></i>窗灯</span><small>离线体验　·　不记录选择</small></header>
+<article>
+<figure>
+<svg viewBox="0 0 540 490" role="img" aria-labelledby="desc">
+<title id="desc">六层楼的窗灯图案</title>
+<defs>
+<linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#182b4c"/><stop offset=".58" stop-color="#5b6685"/><stop offset="1" stop-color="#e5a58a"/></linearGradient>
+<linearGradient id="lit" x2="0" y2="1"><stop stop-color="#fff6bc"/><stop offset="1" stop-color="#ffac5d"/></linearGradient>
+<filter id="haze" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<rect width="540" height="490" fill="url(#dusk)"/>
+<g id="stars" fill="#ffecd2"></g>
+<circle cx="423" cy="67" r="30" fill="#ffe4be" opacity=".23" filter="url(#haze)"/>
+<circle cx="423" cy="67" r="24" fill="#ffe8c3"/>
+<path d="M0 283H40V223H87V302H430V204H500V256H540V490H0Z" fill="#435275"/>
+<path d="M0 356H24V313H71V409H468V342H514V287H540V490H0Z" fill="#263858"/>
+<g id="far"></g>
+<path d="M56 490V135H112V109H189V135H482V490Z" fill="#19253b"/>
+<path d="M50 136H488M110 109H191" fill="none" stroke="#101c31" stroke-width="8"/>
+<path d="M146 108V51M129 62H164M136 73H156" fill="none" stroke="#19253b" stroke-width="3"/>
+<circle cx="146" cy="50" r="3.5" fill="#fd947b"/>
+<g id="windows"></g>
+<path d="M0 479Q80 448 168 465T360 462T540 469V490H0Z" fill="#131d2f"/>
+</svg>
+</figure>
+<section>
+<div class="gold" id="caption"></div>
+<h1 id="title"></h1>
+<p id="idea"></p>
+<div id="steps" class="buttons" role="group" aria-label="每层向右移动的格数"></div>
+<div id="options" hidden></div>
+<p id="info" role="status" aria-live="polite"></p>
+<div class="tools"><button id="switch"></button><button id="done" class="primary"></button></div>
+</section>
+</article>
+<footer><span>随时可以结束，不用解释你喜欢哪一幅。</span><button id="stop">到这里</button></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const rect=(x,y,w,h,fill,extra='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+fill+'" '+extra+'/>';
+for(let n=0;n<50;n++)el('stars').innerHTML+='<circle cx="'+((73*n+32)%533)+'" cy="'+((39*n+8)%177)+'" r="'+(n%4===0?1.5:.7)+'" opacity=".65"/>';
+for(const x of [9,32,492,515])for(let j=0;j<6;j++)el('far').innerHTML+=rect(x,360+j*20,9,10,(x+j)%3?'#3c4e6f':'#d59468');
+const line=(row,s)=>Array.from({length:8},(_,i)=>(i-row*s+24)%8<2?'#':'.').join('');
+const values=[0,1,2,3];
+let step=1, mode='make', puzzle=0, revealed=false;
+function draw(){
+ const guessing=mode==='guess', stride=guessing?puzzle:step;
+ let parts=[],labels=[];
+ for(let j=0;j<6;j++){
+  const hidden=guessing&&j>=3&&!revealed, mask=line(j,stride);
+  labels.push(hidden?'隐藏':mask.replaceAll('#','亮').replaceAll('.','暗'));
+  for(let i=0;i<8;i++){
+   const x=85+i*48,y=157+j*51,lit=!hidden&&mask[i]==='#';
+   if(lit)parts.push(rect(x-3,y-3,39,39,'#ffb84c','opacity=".35" filter="url(#haze)"'));
+   parts.push(rect(x,y,33,33,lit?'url(#lit)':hidden?'#23314b':'#354866'));
+   if(hidden&&j===3)parts.push('<text fill="#f4d3a1" text-anchor="middle" x="'+(x+16)+'" y="'+(y+23)+'" font-size="20">?</text>');
+   else if(!hidden)parts.push(rect(x+15,y,2,33,'#19253b','opacity=".5"'));
+  }
+ }
+ el('windows').innerHTML=parts.join('');
+ el('desc').textContent='从上往下，'+labels.join('，');
+ el('steps').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===step)));
+}
+function render(){
+ const guess=mode==='guess', closed=mode==='closed', finish=mode==='finish';
+ el('steps').hidden=mode!=='make';
+ el('options').hidden=!guess;
+ el('switch').hidden=closed;el('done').hidden=closed||finish;el('stop').hidden=closed;
+ el('caption').textContent=guess?'换一栋楼　/　猜一行':closed?'已结束':'六层　/　八扇窗';
+ el('title').textContent=guess?'下一层呢？':closed?'晚安':finish?'你的窗灯':'挪一格光';
+ el('idea').textContent=guess?'从上往下，每层固定右移 0 到 3 格中的同一个数。第四行亮在哪里？也可以直接看答案。':closed?'这次体验到这里。':finish?'每层向右移 '+step+' 格。':'每层有两扇亮窗。从上往下试着改一改每层右移几格，看看光会走出什么形状。越过右边的灯会从左边回来。';
+ el('switch').textContent=guess||finish?'回到我的图':'猜第四行';
+ el('done').textContent=guess?'直接看答案':'只看成品';
+ el('info').textContent=guess?'■ 亮　□ 暗':mode==='make'?'当前每层右移 '+step+' 格。':'';
+ el('done').disabled=false;
+ el('options').querySelectorAll('button').forEach(b=>b.disabled=false);
+ draw();
+}
+for(const n of values){
+ const b=document.createElement('button');b.textContent=n+' 格';b.onclick=()=>{step=n;render()};el('steps').append(b);
+ const a=document.createElement('button'), pat=line(3,n);
+ a.innerHTML=[...pat].map(x=>x==='#'?'<i class="on"></i>':'<i></i>').join('');
+ a.setAttribute('aria-label',pat.replaceAll('#','亮').replaceAll('.','暗'));
+ a.onclick=()=>{if(n===puzzle)reveal(true);else el('info').textContent='这行和前三层的走法不同。可以再挑，也可以直接看。'};
+ el('options').append(a);
+}
+function reveal(correct){
+ revealed=true;draw();
+ el('info').textContent=(correct?'对上了。':'')+'这栋楼每层右移 '+puzzle+' 格，第四行已点亮。';
+ el('done').disabled=true;el('options').querySelectorAll('button').forEach(b=>b.disabled=true);
+}
+el('switch').onclick=()=>{if(mode==='make'){puzzle=(step+2)%4;revealed=false;mode='guess'}else mode='make';render()};
+el('done').onclick=()=>{if(mode==='guess')reveal(false);else{mode='finish';render()}};
+el('stop').onclick=()=>{mode='closed';step=1;puzzle=0;revealed=false;render();document.querySelector('figure').hidden=true};
+render();
+</script>
+</html>

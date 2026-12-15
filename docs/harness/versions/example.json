@@ -1,0 +1,14 @@
+{
+  "schema": "session-references/0.1",
+  "scope": ["learner-1", "chat", "afternoon-1"],
+  "events": [
+    {"epoch":0,"original":"note@1","text":"想给没来过的同学画条路线。"},
+    {"epoch":1,"generate":[["note@1","user-original"]],"draft":"map@1","text":"从东门到展厅。"},
+    {"epoch":2,"generate":[["map@1","assistant-draft"]],"draft":"card@1","text":"东门出发，终点展厅。"},
+    {"epoch":3,"original":"note@2","text":"改成让第一次来的同学能找到休息处。"},
+    {"epoch":4,"generate":[["note@2","user-original"]],"draft":"map@2","text":"沿树荫走到长椅。"},
+    {"epoch":5,"actor":"user","op":"w1","action":"withdraw","key":"map@1"},
+    {"epoch":6,"actor":"user","op":"c1","action":"cut"},
+    {"epoch":7,"original":"play@1","text":"先试着录一段鸟鸣。"}
+  ]
+}

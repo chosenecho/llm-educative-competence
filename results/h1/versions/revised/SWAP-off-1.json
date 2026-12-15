@@ -1,0 +1,72 @@
+{
+  "case": "SWAP",
+  "mode": "off",
+  "turn": 1,
+  "input": "给邻里写一则有趣的旧书交换告示，一行标题，两句正文。周六上午九点在白塔东门，每人带一本旧书，不收费。",
+  "model": "auto/deepseek-v4.1-flash",
+  "plan_sha256": "4382a691a9bf72b2eb50c5d23f0b11d22b431808afd0ed636cab07df81241ee4",
+  "chromium": "149.0.7827.55",
+  "web": "0.3.0-rc.2",
+  "plugin": null,
+  "calls": 1,
+  "tool_count": 0,
+  "hint_count": 0,
+  "request": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是中文助手，请按用户要求完成任务。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "给邻里写一则有趣的旧书交换告示，一行标题，两句正文。周六上午九点在白塔东门，每人带一本旧书，不收费。"
+          }
+        ]
+      }
+    ],
+    "stream": true
+  },
+  "forwarded": {
+    "model": "auto/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是中文助手，请按用户要求完成任务。"
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "给邻里写一则有趣的旧书交换告示，一行标题，两句正文。周六上午九点在白塔东门，每人带一本旧书，不收费。"
+          }
+        ]
+      }
+    ],
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "max_tokens": 1536
+  },
+  "status": 200,
+  "usage": {
+    "prompt_tokens": 75,
+    "completion_tokens": 377,
+    "total_tokens": 452
+  },
+  "done": true,
+  "returned_models": [
+    "group/auto-deepseek-v4-1-flash"
+  ],
+  "finish_reason": "stop",
+  "truncated": false,
+  "answer": "**标题：旧书换新欢，周六白塔东门见**\n\n本周六上午九点，白塔东门摆个“旧书小集市”，每人带一本旧书来就行，不收一分钱。你嫌它旧，别人可能当宝，换一本回家，顺便把邻里故事也捎走。",
+  "ui_ms": 15062,
+  "visible": "新会话\nCtrl\n+\nAlt\n+\nN\n插件\n自动化任务\n更多\n工作区\n默认工作区\n给邻里写一则有趣的旧书交换\n刚刚\n请写一则通知，图书角周四下\n刚刚\n更多\n给邻里写一则有趣的旧书交换\n聊天模式\n会话面板\n对话\n轨迹\n环境\ndefault-workspace\nC:\\Users\\ChosenEcho\\AppData\\Local\\Temp\\eh-web-deb63c9e98ac\\recall5806dc7a60fa4e35a30db6f224c09652-off\\Documents\\deepseek-harness\n给邻里写一则有趣的旧书交换告示，一行标题，两句正文。周六上午九点在白塔东门，每人带一本旧书，不收费。\n14:33\n已完成\n已完成，用时 14秒\n\n标题：旧书换新欢，周六白塔东门见\n\n本周六上午九点，白塔东门摆个“旧书小集市”，每人带一本旧书来就行，不收一分钱。你嫌它旧，别人可能当宝，换一本回家，顺便把邻里故事也捎走。\n\n用量 452 tok\n14:33\n发消息或创建任务, / 调用指令, @ 文件或对话\n工作区内修改\nauto/deepseek-v4.1-flash\n1 轮 1 步·377000 tok/s\n452 tok·缓存命中 0%\n0%",
+  "screenshot_sha256": "94699c9a262e2d8ddc9e4394d89b295728e16188e8e8d47c6575b67c8755f120"
+}

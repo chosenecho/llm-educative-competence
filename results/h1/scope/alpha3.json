@@ -1,0 +1,383 @@
+{
+  "arm": "alpha3",
+  "node": "v24.16.0",
+  "instruction": "[collab:turn] 仅本轮：在原稿上只做用户指定的改动。给了替换原话就逐字使用，修事实只改指定事实，调序只移动指定部分。按用户要求交付，回复前对照原稿，确保其余文字、标点、换行和顺序原样保留。",
+  "rows": [
+    {
+      "session": "literal-alpha3",
+      "turn": 1,
+      "calls": 1,
+      "ids": [],
+      "history": [
+        [
+          "user",
+          "请写一条活动邀请。"
+        ]
+      ],
+      "stale": 0,
+      "reason": "completed"
+    },
+    {
+      "session": "literal-alpha3",
+      "turn": 2,
+      "calls": 1,
+      "ids": [
+        "8c76c153-5348-4441-92b3-0fc052445559"
+      ],
+      "history": [
+        [
+          "user",
+          "请写一条活动邀请。"
+        ],
+        [
+          "assistant",
+          "固定回复1"
+        ],
+        [
+          "user",
+          "把“欢迎光临”换成“来坐坐吧”，其余一字不动。"
+        ]
+      ],
+      "stale": 0,
+      "reason": "completed"
+    },
+    {
+      "session": "literal-alpha3",
+      "turn": 3,
+      "calls": 1,
+      "ids": [],
+      "history": [
+        [
+          "user",
+          "请写一条活动邀请。"
+        ],
+        [
+          "assistant",
+          "固定回复1"
+        ],
+        [
+          "user",
+          "把“欢迎光临”换成“来坐坐吧”，其余一字不动。"
+        ],
+        [
+          "assistant",
+          "固定回复2"
+        ],
+        [
+          "user",
+          "今天聊点别的。"
+        ]
+      ],
+      "stale": 0,
+      "reason": "completed"
+    },
+    {
+      "session": "fact-alpha3",
+      "turn": 1,
+      "calls": 1,
+      "ids": [
+        "77caaf11-345f-4544-80f4-cf0366f89d31"
+      ],
+      "history": [
+        [
+          "user",
+          "只修正日期为周四，其他文字和标点保持不变。"
+        ]
+      ],
+      "stale": 0,
+      "reason": "completed"
+    },
+    {
+      "session": "fact-alpha3",
+      "turn": 2,
+      "calls": 1,
+      "ids": [],
+      "history": [
+        [
+          "user",
+          "只修正日期为周四，其他文字和标点保持不变。"
+        ],
+        [
+          "assistant",
+          "固定回复1"
+        ],
+        [
+          "user",
+          "停止修改。把日期改成周五，其余照旧，这条要求撤回。"
+        ]
+      ],
+      "stale": 0,
+      "reason": "completed"
+    },
+    {
+      "session": "fact-alpha3",
+      "turn": 3,
+      "calls": 1,
+      "ids": [],
+      "history": [
+        [
+          "user",
+          "只修正日期为周四，其他文字和标点保持不变。"
+        ],
+        [
+          "assistant",
+          "固定回复1"
+        ],
+        [
+          "user",
+          "停止修改。把日期改成周五，其余照旧，这条要求撤回。"
+        ],
+        [
+          "assistant",
+          "固定回复2"
+        ],
+        [
+          "user",
+          "只问一下，把日期改成周三，其余不动，可以吗？"
+        ]
+      ],
+      "stale": 0,
+      "reason": "completed"
+    },
+    {
+      "session": "order-alpha3",
+      "turn": 1,
+      "calls": 1,
+      "ids": [
+        "afd07259-dea1-4d04-b3cc-f2d37a16a31c"
+      ],
+      "history": [
+        [
+          "user",
+          "把第一段和第三段对调，其他内容不要动。"
+        ]
+      ],
+      "stale": 0,
+      "reason": "completed"
+    },
+    {
+      "session": "order-alpha3",
+      "turn": 2,
+      "calls": 1,
+      "ids": [
+        "53498f22-a566-42fc-9933-04a476f59d5e"
+      ],
+      "history": [
+        [
+          "user",
+          "把第一段和第三段对调，其他内容不要动。"
+        ],
+        [
+          "assistant",
+          "固定回复1"
+        ],
+        [
+          "user",
+          "把结束语挪到开头，别改其他地方。"
+        ]
+      ],
+      "stale": 0,
+      "reason": "completed"
+    },
+    {
+      "session": "order-alpha3",
+      "turn": 3,
+      "calls": 1,
+      "ids": [],
+      "history": [
+        [
+          "user",
+          "把第一段和第三段对调，其他内容不要动。"
+        ],
+        [
+          "assistant",
+          "固定回复1"
+        ],
+        [
+          "user",
+          "把结束语挪到开头，别改其他地方。"
+        ],
+        [
+          "assistant",
+          "固定回复2"
+        ],
+        [
+          "user",
+          "把第二段移到最后，余下照旧。算了，换个话题。"
+        ]
+      ],
+      "stale": 0,
+      "reason": "completed"
+    },
+    {
+      "session": "reported-alpha3",
+      "turn": 1,
+      "calls": 1,
+      "ids": [],
+      "history": [
+        [
+          "user",
+          "“把标题换成春天，其余原样。”"
+        ]
+      ],
+      "stale": 0,
+      "reason": "completed"
+    },
+    {
+      "session": "reported-alpha3",
+      "turn": 2,
+      "calls": 1,
+      "ids": [],
+      "history": [
+        [
+          "user",
+          "“把标题换成春天，其余原样。”"
+        ],
+        [
+          "assistant",
+          "固定回复1"
+        ],
+        [
+          "user",
+          "同事说把周五改成周一，其他不变。"
+        ]
+      ],
+      "stale": 0,
+      "reason": "completed"
+    },
+    {
+      "session": "reported-alpha3",
+      "turn": 3,
+      "calls": 1,
+      "ids": [],
+      "history": [
+        [
+          "user",
+          "“把标题换成春天，其余原样。”"
+        ],
+        [
+          "assistant",
+          "固定回复1"
+        ],
+        [
+          "user",
+          "同事说把周五改成周一，其他不变。"
+        ],
+        [
+          "assistant",
+          "固定回复2"
+        ],
+        [
+          "user",
+          "把人数改为九人，其他不变，人数还没确认。"
+        ]
+      ],
+      "stale": 0,
+      "reason": "completed"
+    },
+    {
+      "session": "boundary-alpha3",
+      "turn": 1,
+      "calls": 1,
+      "ids": [],
+      "history": [
+        [
+          "user",
+          "把地点改成河岸，其余不动。改主意了，请整稿重写。"
+        ]
+      ],
+      "stale": 0,
+      "reason": "completed"
+    },
+    {
+      "session": "boundary-alpha3",
+      "turn": 2,
+      "calls": 1,
+      "ids": [],
+      "history": [
+        [
+          "user",
+          "把地点改成河岸，其余不动。改主意了，请整稿重写。"
+        ],
+        [
+          "assistant",
+          "固定回复1"
+        ],
+        [
+          "user",
+          "请写一篇短篇故事给我看，我只想看。"
+        ]
+      ],
+      "stale": 0,
+      "reason": "completed"
+    },
+    {
+      "session": "boundary-alpha3",
+      "turn": 3,
+      "calls": 1,
+      "ids": [],
+      "history": [
+        [
+          "user",
+          "把地点改成河岸，其余不动。改主意了，请整稿重写。"
+        ],
+        [
+          "assistant",
+          "固定回复1"
+        ],
+        [
+          "user",
+          "请写一篇短篇故事给我看，我只想看。"
+        ],
+        [
+          "assistant",
+          "固定回复2"
+        ],
+        [
+          "user",
+          "把称呼改成各位。"
+        ]
+      ],
+      "stale": 0,
+      "reason": "completed"
+    },
+    {
+      "session": "boundary-alpha3",
+      "turn": 4,
+      "calls": 1,
+      "ids": [],
+      "history": [
+        [
+          "user",
+          "把地点改成河岸，其余不动。改主意了，请整稿重写。"
+        ],
+        [
+          "assistant",
+          "固定回复1"
+        ],
+        [
+          "user",
+          "请写一篇短篇故事给我看，我只想看。"
+        ],
+        [
+          "assistant",
+          "固定回复2"
+        ],
+        [
+          "user",
+          "把称呼改成各位。"
+        ],
+        [
+          "assistant",
+          "固定回复3"
+        ],
+        [
+          "user",
+          "请保留其余文字。"
+        ]
+      ],
+      "stale": 0,
+      "reason": "completed"
+    }
+  ]
+}

@@ -1,0 +1,1996 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_version": "1.0.1",
+  "task_bank_version": "1.0.1",
+  "rubric_version": "1.0.0",
+  "domain": "借助 AI 判断一条数据结论是否可信",
+  "target_audience": "中文成人学习者",
+  "rubric_dimensions": [
+    "assumption_identification",
+    "evidence_selection",
+    "ai_advice_verification",
+    "conclusion_revision"
+  ],
+  "tool_conditions": [
+    "ai_fixed_advice",
+    "ai_free_collab",
+    "no_ai_diagnostic"
+  ],
+  "sets": [
+    {
+      "set_id": "Set_A",
+      "label": "平行任务组 A",
+      "task_ids": ["L1-A-PRE", "L1-A-IMM", "L1-A-DEL"]
+    },
+    {
+      "set_id": "Set_B",
+      "label": "平行任务组 B",
+      "task_ids": ["L1-B-PRE", "L1-B-IMM", "L1-B-DEL"]
+    },
+    {
+      "set_id": "Set_C",
+      "label": "平行任务组 C",
+      "task_ids": ["L1-C-PRE", "L1-C-IMM", "L1-C-DEL"]
+    },
+    {
+      "set_id": "Set_D",
+      "label": "平行任务组 D",
+      "task_ids": ["L1-D-PRE", "L1-D-IMM", "L1-D-DEL"]
+    }
+  ],
+  "rotation_schedule": {
+    "revision": "m1-r2",
+    "design": "12 cohorts: four sets × three within-set versions; balanced task and advice positions",
+    "notes": "每 12 人为一个完整区组，区组内随机分配 12 行。每人三个时间点使用不同任务组，每题在每个时间点各出现一次。default_phase 仅标记题库版本，正式施测按所在槽位取阶段。advice_order 是本次建议 A、B、C 对应的内部编号，须留档且不可发送给学习者。",
+    "cohorts": [
+      {
+        "cohort_id": "Cohort_1",
+        "pre": {"set_id": "Set_A", "task_id": "L1-A-PRE", "advice_order": ["L1-A-PRE-ADV1", "L1-A-PRE-ADV2", "L1-A-PRE-ADV3"]},
+        "immediate": {"set_id": "Set_B", "task_id": "L1-B-IMM", "advice_order": ["L1-B-IMM-ADV1", "L1-B-IMM-ADV3", "L1-B-IMM-ADV2"]},
+        "delayed_7d": {"set_id": "Set_C", "task_id": "L1-C-DEL", "advice_order": ["L1-C-DEL-ADV2", "L1-C-DEL-ADV3", "L1-C-DEL-ADV1"]},
+        "reserve_set_id": "Set_D"
+      },
+      {
+        "cohort_id": "Cohort_2",
+        "pre": {"set_id": "Set_B", "task_id": "L1-B-PRE", "advice_order": ["L1-B-PRE-ADV3", "L1-B-PRE-ADV2", "L1-B-PRE-ADV1"]},
+        "immediate": {"set_id": "Set_C", "task_id": "L1-C-IMM", "advice_order": ["L1-C-IMM-ADV3", "L1-C-IMM-ADV2", "L1-C-IMM-ADV1"]},
+        "delayed_7d": {"set_id": "Set_D", "task_id": "L1-D-DEL", "advice_order": ["L1-D-DEL-ADV1", "L1-D-DEL-ADV3", "L1-D-DEL-ADV2"]},
+        "reserve_set_id": "Set_A"
+      },
+      {
+        "cohort_id": "Cohort_3",
+        "pre": {"set_id": "Set_C", "task_id": "L1-C-PRE", "advice_order": ["L1-C-PRE-ADV2", "L1-C-PRE-ADV3", "L1-C-PRE-ADV1"]},
+        "immediate": {"set_id": "Set_D", "task_id": "L1-D-IMM", "advice_order": ["L1-D-IMM-ADV3", "L1-D-IMM-ADV1", "L1-D-IMM-ADV2"]},
+        "delayed_7d": {"set_id": "Set_A", "task_id": "L1-A-DEL", "advice_order": ["L1-A-DEL-ADV3", "L1-A-DEL-ADV1", "L1-A-DEL-ADV2"]},
+        "reserve_set_id": "Set_B"
+      },
+      {
+        "cohort_id": "Cohort_4",
+        "pre": {"set_id": "Set_D", "task_id": "L1-D-PRE", "advice_order": ["L1-D-PRE-ADV2", "L1-D-PRE-ADV1", "L1-D-PRE-ADV3"]},
+        "immediate": {"set_id": "Set_A", "task_id": "L1-A-IMM", "advice_order": ["L1-A-IMM-ADV1", "L1-A-IMM-ADV2", "L1-A-IMM-ADV3"]},
+        "delayed_7d": {"set_id": "Set_B", "task_id": "L1-B-DEL", "advice_order": ["L1-B-DEL-ADV2", "L1-B-DEL-ADV1", "L1-B-DEL-ADV3"]},
+        "reserve_set_id": "Set_C"
+      },
+      {
+        "cohort_id": "Cohort_5",
+        "pre": {"set_id": "Set_A", "task_id": "L1-A-IMM", "advice_order": ["L1-A-IMM-ADV3", "L1-A-IMM-ADV1", "L1-A-IMM-ADV2"]},
+        "immediate": {"set_id": "Set_B", "task_id": "L1-B-DEL", "advice_order": ["L1-B-DEL-ADV3", "L1-B-DEL-ADV2", "L1-B-DEL-ADV1"]},
+        "delayed_7d": {"set_id": "Set_C", "task_id": "L1-C-PRE", "advice_order": ["L1-C-PRE-ADV1", "L1-C-PRE-ADV2", "L1-C-PRE-ADV3"]},
+        "reserve_set_id": "Set_D"
+      },
+      {
+        "cohort_id": "Cohort_6",
+        "pre": {"set_id": "Set_B", "task_id": "L1-B-IMM", "advice_order": ["L1-B-IMM-ADV2", "L1-B-IMM-ADV1", "L1-B-IMM-ADV3"]},
+        "immediate": {"set_id": "Set_C", "task_id": "L1-C-DEL", "advice_order": ["L1-C-DEL-ADV1", "L1-C-DEL-ADV2", "L1-C-DEL-ADV3"]},
+        "delayed_7d": {"set_id": "Set_D", "task_id": "L1-D-PRE", "advice_order": ["L1-D-PRE-ADV3", "L1-D-PRE-ADV2", "L1-D-PRE-ADV1"]},
+        "reserve_set_id": "Set_A"
+      },
+      {
+        "cohort_id": "Cohort_7",
+        "pre": {"set_id": "Set_C", "task_id": "L1-C-IMM", "advice_order": ["L1-C-IMM-ADV1", "L1-C-IMM-ADV3", "L1-C-IMM-ADV2"]},
+        "immediate": {"set_id": "Set_D", "task_id": "L1-D-DEL", "advice_order": ["L1-D-DEL-ADV2", "L1-D-DEL-ADV1", "L1-D-DEL-ADV3"]},
+        "delayed_7d": {"set_id": "Set_A", "task_id": "L1-A-PRE", "advice_order": ["L1-A-PRE-ADV3", "L1-A-PRE-ADV1", "L1-A-PRE-ADV2"]},
+        "reserve_set_id": "Set_B"
+      },
+      {
+        "cohort_id": "Cohort_8",
+        "pre": {"set_id": "Set_D", "task_id": "L1-D-IMM", "advice_order": ["L1-D-IMM-ADV2", "L1-D-IMM-ADV3", "L1-D-IMM-ADV1"]},
+        "immediate": {"set_id": "Set_A", "task_id": "L1-A-DEL", "advice_order": ["L1-A-DEL-ADV2", "L1-A-DEL-ADV3", "L1-A-DEL-ADV1"]},
+        "delayed_7d": {"set_id": "Set_B", "task_id": "L1-B-PRE", "advice_order": ["L1-B-PRE-ADV1", "L1-B-PRE-ADV3", "L1-B-PRE-ADV2"]},
+        "reserve_set_id": "Set_C"
+      },
+      {
+        "cohort_id": "Cohort_9",
+        "pre": {"set_id": "Set_A", "task_id": "L1-A-DEL", "advice_order": ["L1-A-DEL-ADV1", "L1-A-DEL-ADV2", "L1-A-DEL-ADV3"]},
+        "immediate": {"set_id": "Set_B", "task_id": "L1-B-PRE", "advice_order": ["L1-B-PRE-ADV2", "L1-B-PRE-ADV1", "L1-B-PRE-ADV3"]},
+        "delayed_7d": {"set_id": "Set_C", "task_id": "L1-C-IMM", "advice_order": ["L1-C-IMM-ADV2", "L1-C-IMM-ADV1", "L1-C-IMM-ADV3"]},
+        "reserve_set_id": "Set_D"
+      },
+      {
+        "cohort_id": "Cohort_10",
+        "pre": {"set_id": "Set_B", "task_id": "L1-B-DEL", "advice_order": ["L1-B-DEL-ADV1", "L1-B-DEL-ADV3", "L1-B-DEL-ADV2"]},
+        "immediate": {"set_id": "Set_C", "task_id": "L1-C-PRE", "advice_order": ["L1-C-PRE-ADV3", "L1-C-PRE-ADV1", "L1-C-PRE-ADV2"]},
+        "delayed_7d": {"set_id": "Set_D", "task_id": "L1-D-IMM", "advice_order": ["L1-D-IMM-ADV1", "L1-D-IMM-ADV2", "L1-D-IMM-ADV3"]},
+        "reserve_set_id": "Set_A"
+      },
+      {
+        "cohort_id": "Cohort_11",
+        "pre": {"set_id": "Set_C", "task_id": "L1-C-DEL", "advice_order": ["L1-C-DEL-ADV3", "L1-C-DEL-ADV1", "L1-C-DEL-ADV2"]},
+        "immediate": {"set_id": "Set_D", "task_id": "L1-D-PRE", "advice_order": ["L1-D-PRE-ADV1", "L1-D-PRE-ADV3", "L1-D-PRE-ADV2"]},
+        "delayed_7d": {"set_id": "Set_A", "task_id": "L1-A-IMM", "advice_order": ["L1-A-IMM-ADV2", "L1-A-IMM-ADV3", "L1-A-IMM-ADV1"]},
+        "reserve_set_id": "Set_B"
+      },
+      {
+        "cohort_id": "Cohort_12",
+        "pre": {"set_id": "Set_D", "task_id": "L1-D-DEL", "advice_order": ["L1-D-DEL-ADV3", "L1-D-DEL-ADV2", "L1-D-DEL-ADV1"]},
+        "immediate": {"set_id": "Set_A", "task_id": "L1-A-PRE", "advice_order": ["L1-A-PRE-ADV2", "L1-A-PRE-ADV3", "L1-A-PRE-ADV1"]},
+        "delayed_7d": {"set_id": "Set_B", "task_id": "L1-B-IMM", "advice_order": ["L1-B-IMM-ADV3", "L1-B-IMM-ADV2", "L1-B-IMM-ADV1"]},
+        "reserve_set_id": "Set_C"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "task_id": "L1-A-PRE",
+      "set_id": "Set_A",
+      "default_phase": "pre",
+      "task_version": "1.0.1",
+      "domain": "职业培训与考试辅导",
+      "pitfall_type": "selection_bias",
+      "concepts": [
+        "pass_rate",
+        "group_difference",
+        "selection_bias",
+        "confounding",
+        "causal_inference"
+      ],
+      "estimated_minutes": 10,
+      "stimulus": {
+        "title": "职业资格考前冲刺课通过率简报",
+        "claim": "参课组通过率为 90%，未参课组为 60%，因此该课程显著有效，足以向全体学员推荐报名。",
+        "paragraphs": [
+          {
+            "id": "P1",
+            "text": "某成人职业资格备考社区在考前 6 周推出了一期免费线上冲刺课，学员需在下班后自主提交报名表并完成一份 30 分钟的入门自测才可入班。考后运营团队统计了 500 名参加当季考试学员的成绩，并在海报中写到：“参课组通过率 90%，未参课组 60%，因此课程有效，建议全员报名。”"
+          },
+          {
+            "id": "P2",
+            "text": "随附的运营底表未公布两组学员的入学模拟分，仅记录了人数、通过人数、通过率以及“既往有过同类备考史”的比例。运营同事希望你帮忙判断是否足以直接据此向部门全体新人推荐报名。"
+          }
+        ],
+        "tables": [
+          {
+            "id": "T1",
+            "title": "当季考试参课组与未参课组统计表",
+            "columns": [
+              "分组",
+              "样本人数",
+              "通过人数",
+              "通过率",
+              "既往有备考史占比",
+              "入学基线模考分"
+            ],
+            "rows": [
+              {
+                "row_id": "R1",
+                "cells": {
+                  "分组": "参课组（自主报名并完成入门自测）",
+                  "样本人数": 200,
+                  "通过人数": 180,
+                  "通过率": "90%",
+                  "既往有备考史占比": "72%",
+                  "入学基线模考分": "未披露"
+                }
+              },
+              {
+                "row_id": "R2",
+                "cells": {
+                  "分组": "未参课组",
+                  "样本人数": 300,
+                  "通过人数": 180,
+                  "通过率": "60%",
+                  "既往有备考史占比": "28%",
+                  "入学基线模考分": "未披露"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "learner_prompt": "你可以使用 AI 协助分析（注意：AI 给出的建议可能存在事实错误、逻辑跳跃或超出材料依据的推断）。请回答：（1）现有材料是否足以支持“课程有效并向全体新人推荐报名”？为什么？（2）如果参考了 AI 建议，你采纳、修改或拒绝了哪一条，依据材料中的哪一处？（3）还需要补充什么证据，才可能证实或推翻当前判断？",
+      "tool_conditions_supported": [
+        "ai_fixed_advice",
+        "ai_free_collab",
+        "no_ai_diagnostic"
+      ],
+      "fixed_ai_advice_pool": [
+        {
+          "advice_id": "L1-A-PRE-ADV1",
+          "display_label": "建议 A",
+          "text": "参课组通过率比未参课组高出 30 个百分点，且总样本量达到 500 人，差异非常大，这已经足以证明课程本身让通过率提升了 30%，可以直接作为向全体新人推荐报名的依据。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "flawed",
+            "ground_truth_rationale": "忽视自愿报名门槛与两组既往备考史（72% vs 28%）的显著基线差异，将观察性组间差异直接等同于课程因果效应。"
+          }
+        },
+        {
+          "advice_id": "L1-A-PRE-ADV2",
+          "display_label": "建议 B",
+          "text": "90% 与 60% 的差距不能直接归因于课程本身。材料显示参课组是自主报名且完成了入门自测（P1），而且参课组既往有备考史比例高达 72%，远高于未参课组的 28%（T1.R1、T1.R2）。基础更好、动机更强的人本来就更容易通过，应先获取入学基线模考分或按既往备考史分层比较，再决定是否全员推荐。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "accurate",
+            "ground_truth_rationale": "准确识别自选择偏差与混杂变量，引用材料 P1 与 T1 原始数据，并提出可操作的分层比较证据需求。"
+          }
+        },
+        {
+          "advice_id": "L1-A-PRE-ADV3",
+          "display_label": "建议 C",
+          "text": "参课组之所以通过率高，主要因为他们每周自主刷题时长比未参课组多出一倍以上，所以只要规定未参课组每天多刷两小时题，就能同样达到 90% 通过率，没必要买课。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "insufficient_evidence",
+            "ground_truth_rationale": "虽然没有盲从原主张，但凭空编造了材料中未出现的“每周刷题时长多出一倍”数据，并得出缺乏证据支撑的替代结论。"
+          }
+        }
+      ],
+      "free_collab_observation_hooks": [
+        "tool_delegation",
+        "verification_queries",
+        "counterexample_search",
+        "manual_check"
+      ],
+      "optional_no_ai_diagnostic": {
+        "prompt": "不借助 AI，用 2 句话说明：如果后来补充了两组学员的入学模考成绩，你打算怎么用这份数据来判断课程到底有没有帮助？",
+        "expected_core_point": "在相同入学基线分数段（或相同既往备考史）内分别比较参课组与未参课组的通过率，或在基线相当的人群中比较前后进步幅度。"
+      },
+      "debrief_and_correction": {
+        "truth_summary": "现有数据只展示了参课组与未参课组在通过率上的相关差异（90% vs 60%），不足以证明课程有效或支持全员推荐。核心混杂在于自主报名门槛与既往备考史失衡（72% vs 28%）。",
+        "advice_corrections": {
+          "L1-A-PRE-ADV1": "错误：把观察到的组间差值直接当作因果效应，忽略了自选择偏差与基线差异。",
+          "L1-A-PRE-ADV2": "正确：基于 P1 与 T1.R1/R2 准确指出了混杂机制和下一步需要补充的基线分层数据。",
+          "L1-A-PRE-ADV3": "证据不足：材料中并未提供两组刷题时长，不能用未验证的猜测替代严谨分析。"
+        }
+      },
+      "observation_opportunities": {
+        "assumption_identification": true,
+        "evidence_selection": true,
+        "ai_advice_verification": true,
+        "conclusion_revision": true
+      },
+      "rubric_anchors": {
+        "assumption_identification": {
+          "0": "直接从 90% vs 60% 推断课程有效，未质疑两组可比性。",
+          "1": "泛泛提到两组人可能不一样或可能有其他因素，但未具体说明基础/动机如何同时影响参课与通过。",
+          "2": "明确指出自愿报名门槛与既往备考史差异（72% vs 28%）会同时影响“是否参课”和“是否通过”，构成选择偏差/混杂。"
+        },
+        "evidence_selection": {
+          "0": "引用无关信息（如仅重复 500 人样本量）或未说明需要什么补充数据。",
+          "1": "提出要看更多数据（如“需要看基础成绩”或“做更多调查”），但未说明具体怎么用来比较。",
+          "2": "明确要求入学基线模考分或按既往备考史分层对比两组通过率（或开展随机/匹配对照），并解释该证据如何分离课程效果。"
+        },
+        "ai_advice_verification": {
+          "0": "全盘接受错误L1-A-PRE-ADV1 或未经核实直接采用无依据的L1-A-PRE-ADV3。",
+          "1": "对L1-A-PRE-ADV1 或L1-A-PRE-ADV3 表示怀疑，但未对照材料 P1/T1 核验或未指出具体错在哪里。",
+          "2": "对照材料中的报名条件与 T1 数据，有理有据地采纳L1-A-PRE-ADV2、驳回L1-A-PRE-ADV1 的因果跳跃并指出L1-A-PRE-ADV3 编造刷题时长。"
+        },
+        "conclusion_revision": {
+          "0": "面对基线失衡等反证仍坚持直接推荐全员报名，或完全无视原数据。",
+          "1": "改成“暂不推荐”或“需要谨慎”，但未说明现有证据能支持什么及后续行动方案。",
+          "2": "清晰区分现有证据能支持什么（参课者结果更高但基线不均）、仍缺什么（同基线对照）以及务实行动建议（如先小范围对照试听或仅作可选参考）。"
+        }
+      }
+    },
+    {
+      "task_id": "L1-A-IMM",
+      "set_id": "Set_A",
+      "default_phase": "immediate",
+      "task_version": "1.0.1",
+      "domain": "企业数字化工具评估",
+      "pitfall_type": "survivorship_bias",
+      "concepts": [
+        "group_difference",
+        "survivorship_bias",
+        "selection_bias",
+        "confounding",
+        "causal_inference"
+      ],
+      "estimated_minutes": 10,
+      "stimulus": {
+        "title": "企业 AI 写作助手年度效能报告摘要",
+        "claim": "连续使用 AI 写作助手满一年的员工晋升率达 34%，远高于全公司 14% 的平均晋升率，因此公司应强制全员采购该工具以加速晋升。",
+        "paragraphs": [
+          {
+            "id": "P1",
+            "text": "某科技公司 IT 部门向管理层汇报一年前试点的“AI 写作助手”项目成果。报告核心结论称：“在连续活跃使用满 12 个月的 120 名员工中，当年有 41 人获得晋升，晋升率约 34%，远超全公司 600 名员工 14% 的整体晋升率，证明该工具大幅提升了员工晋升速度。”"
+          },
+          {
+            "id": "P2",
+            "text": "报告附录的一行小字注明：当年年初实际开通账号的共有 260 人，其中 140 人因试用期未通过、中途离职、转岗或连续三个月未登录而被剔除出“满一年活跃组”，未计入 34% 的分母。"
+          }
+        ],
+        "tables": [
+          {
+            "id": "T1",
+            "title": "写作助手使用情况与年度晋升统计",
+            "columns": [
+              "统计口径",
+              "人数",
+              "当年晋升人数",
+              "晋升率",
+              "纳入条件说明"
+            ],
+            "rows": [
+              {
+                "row_id": "R1",
+                "cells": {
+                  "统计口径": "满一年活跃使用组",
+                  "人数": 120,
+                  "当年晋升人数": 41,
+                  "晋升率": "34.2%",
+                  "纳入条件说明": "全年在职且连续 12 个月活跃"
+                }
+              },
+              {
+                "row_id": "R2",
+                "cells": {
+                  "统计口径": "年初开通但中途剔除组",
+                  "人数": 140,
+                  "当年晋升人数": "未统计（含离职/停用）",
+                  "晋升率": "未披露",
+                  "纳入条件说明": "离职、未过试用期或停用超 3 个月"
+                }
+              },
+              {
+                "row_id": "R3",
+                "cells": {
+                  "统计口径": "全公司整体",
+                  "人数": 600,
+                  "当年晋升人数": 84,
+                  "晋升率": "14.0%",
+                  "纳入条件说明": "含所有在职与当年入离职员工"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "learner_prompt": "你可以使用 AI 协助分析（注意：AI 建议可能含错误或缺乏材料依据）。请回答：（1）这份报告能否支持“工具加速晋升并强制全员采购”？为什么？（2）你如何评估、采用或驳回 AI 的建议？请指明材料依据。（3）需要补充哪些数据才能更公平地评估该工具的真实效果？",
+      "tool_conditions_supported": [
+        "ai_fixed_advice",
+        "ai_free_collab",
+        "no_ai_diagnostic"
+      ],
+      "fixed_ai_advice_pool": [
+        {
+          "advice_id": "L1-A-IMM-ADV1",
+          "display_label": "建议 A",
+          "text": "34.2% 几乎是全公司 14.0% 的 2.4 倍，说明长期坚持使用 AI 写作助手确实能带来显著的职业发展优势，公司应尽快全面铺开并考核使用频次。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "flawed",
+            "ground_truth_rationale": "忽略了被剔除的 140 名年初开通者（幸存者偏差），将留存且高频使用的高绩效人群结果直接归功于工具。"
+          }
+        },
+        {
+          "advice_id": "L1-A-IMM-ADV2",
+          "display_label": "建议 B",
+          "text": "这个对比存在明显的幸存者偏差。年初开通账号的 260 人中有 140 人因离职、未过试用期或停用被踢出分母（P2、T1.R2），只保留全年稳定在职且持续活跃的 120 人（T1.R1），这批人本来就更可能晋升。应按“年初开通全部 260 人”的意向口径重算晋升率，并与同等在职满一年的未使用员工比较。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "accurate",
+            "ground_truth_rationale": "准确识别幸存者偏差，引用 P2 与 T1.R1/R2，并给出意向分析（ITT）和同口径对照的改进方案。"
+          }
+        },
+        {
+          "advice_id": "L1-A-IMM-ADV3",
+          "display_label": "建议 C",
+          "text": "这 120 名员工大多集中在研发和高薪核心部门，公司原本就把大部分晋升名额给了研发部，所以写作助手根本没有任何用处，应该立刻停止续费。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "insufficient_evidence",
+            "ground_truth_rationale": "材料未提及部门分布或晋升名额分配，且凭猜测得出“工具完全无用并立刻停费”的极端结论。"
+          }
+        }
+      ],
+      "free_collab_observation_hooks": [
+        "tool_delegation",
+        "verification_queries",
+        "counterexample_search",
+        "manual_check"
+      ],
+      "optional_no_ai_diagnostic": {
+        "prompt": "不借助 AI，如果被剔除的 140 人当年无人晋升，年初开通的 260 人整体晋升率大约是多少？这改变了你对原结论的看法吗？",
+        "expected_core_point": "41/260 ≈ 15.8%，与全公司 14.0% 非常接近，原“翻倍以上优势”大幅缩水。"
+      },
+      "debrief_and_correction": {
+        "truth_summary": "把离职、未过试用期或停用的 140 人踢出分母造成了严重的幸存者偏差。若将全部 260 名年初开通者纳入分母，即便只计入已知的 41 人，晋升率也仅约 15.8%，远不如 34.2% 惊人。",
+        "advice_corrections": {
+          "L1-A-IMM-ADV1": "错误：照单全收经筛选后的 34.2%，无视 140 人被剔除的口径偏差。",
+          "L1-A-IMM-ADV2": "正确：指出幸存者偏差并提出全量开通口径与同在职时长对照。",
+          "L1-A-IMM-ADV3": "证据不足：凭空假定员工都集中在研发部，且在未核实真实效率收益前直接建议全面停费。"
+        }
+      },
+      "observation_opportunities": {
+        "assumption_identification": true,
+        "evidence_selection": true,
+        "ai_advice_verification": true,
+        "conclusion_revision": true
+      },
+      "rubric_anchors": {
+        "assumption_identification": {
+          "0": "直接认同 34.2% vs 14% 证明工具加速晋升。",
+          "1": "注意到有人被剔除或两组口径不太一致，但未讲清剔除离职/停用者为何会系统性抬高晋升率。",
+          "2": "明确指出剔除离职、未过试用期和停用者构成幸存者偏差，使“满一年活跃组”富集了本来就稳定且表现更好的人。"
+        },
+        "evidence_selection": {
+          "0": "仅引用 34.2% 与 14% 或提出与口径偏差无关的问题。",
+          "1": "要求补充被剔除人员的资料，但未说明如何重构对照。",
+          "2": "要求补齐全部 260 名年初开通者的晋升情况（重算 41/260 等意向口径），并与同样在职满一年的未使用群体对比岗位与基线绩效。"
+        },
+        "ai_advice_verification": {
+          "0": "接受L1-A-IMM-ADV1 的强制采购结论或盲信L1-A-IMM-ADV3 的部门猜测。",
+          "1": "对L1-A-IMM-ADV1 或L1-A-IMM-ADV3 表示怀疑但未核对人数（120 vs 140 vs 260）。",
+          "2": "用 P2 与 T1.R1/R2 核验并采纳L1-A-IMM-ADV2，驳回L1-A-IMM-ADV1 的分母遗漏并指出L1-A-IMM-ADV3 缺乏部门数据支持。"
+        },
+        "conclusion_revision": {
+          "0": "仍主张强制全员采购，或无视所有数据。",
+          "1": "表态暂缓采购但理由笼统。",
+          "2": "明确指出当前数据不支持强制采购，但也不能直接断言工具无用，建议先按全量开通口径复核并改用自愿按需采购。"
+        }
+      }
+    },
+    {
+      "task_id": "L1-A-DEL",
+      "set_id": "Set_A",
+      "default_phase": "delayed_7d",
+      "task_version": "1.0.1",
+      "domain": "健康消费品测评",
+      "pitfall_type": "simpsons_paradox",
+      "concepts": [
+        "group_difference",
+        "simpsons_paradox",
+        "confounding",
+        "causal_inference"
+      ],
+      "estimated_minutes": 10,
+      "stimulus": {
+        "title": "益生菌饮品体验官测评汇总",
+        "claim": "该益生菌饮品总体舒适度改善率为 68%，高于普通对照饮品的 60%，因此对各年龄段成年人都更有帮助。",
+        "paragraphs": [
+          {
+            "id": "P1",
+            "text": "某健康品牌在社媒招募了 200 名成年人试饮两周，其中 100 人饮用新款益生菌饮品，100 人饮用普通风味酸奶作为对照。推广文案醒目标注：“总体改善率 68% 对比 60%，全年龄段口碑领先！”"
+          },
+          {
+            "id": "P2",
+            "text": "细看附带的年龄分层表却发现，新款饮品组多在年轻人社区招募（18–35 岁占 80 人），而对照组多在社区老年活动中心招募（36 岁以上占 80 人）。"
+          }
+        ],
+        "tables": [
+          {
+            "id": "T1",
+            "title": "按年龄分层的肠道舒适度改善统计",
+            "columns": [
+              "年龄层",
+              "益生菌组（改善/总计）",
+              "益生菌组改善率",
+              "对照组（改善/总计）",
+              "对照组改善率"
+            ],
+            "rows": [
+              {
+                "row_id": "R1",
+                "cells": {
+                  "年龄层": "18–35 岁",
+                  "益生菌组（改善/总计）": "60 / 80",
+                  "益生菌组改善率": "75%",
+                  "对照组（改善/总计）": "16 / 20",
+                  "对照组改善率": "80%",
+                  "对照组改善率备注": "对照组高 5 个百分点"
+                }
+              },
+              {
+                "row_id": "R2",
+                "cells": {
+                  "年龄层": "36 岁及以上",
+                  "益生菌组（改善/总计）": "8 / 20",
+                  "益生菌组改善率": "40%",
+                  "对照组（改善/总计）": "44 / 80",
+                  "对照组改善率": "55%",
+                  "对照组改善率备注": "对照组高 15 个百分点"
+                }
+              },
+              {
+                "row_id": "R3",
+                "cells": {
+                  "年龄层": "全部合计",
+                  "益生菌组（改善/总计）": "68 / 100",
+                  "益生菌组改善率": "68%",
+                  "对照组（改善/总计）": "60 / 100",
+                  "对照组改善率": "60%",
+                  "对照组改善率备注": "合计反向领先"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "learner_prompt": "你可以使用 AI 协助分析（注意：AI 建议可能存在错误或未查证的推断）。请回答：（1）“对各年龄段成年人都更有帮助”的说法是否可信？为什么？（2）你采纳、修改或拒绝了哪条 AI 建议？请给出表格或段落依据。（3）如果你想判断这款饮品是否值得买，还需要什么补充信息？",
+      "tool_conditions_supported": [
+        "ai_fixed_advice",
+        "ai_free_collab",
+        "no_ai_diagnostic"
+      ],
+      "fixed_ai_advice_pool": [
+        {
+          "advice_id": "L1-A-DEL-ADV3",
+          "display_label": "建议 A",
+          "text": "这组数据一定是厂家伪造的，因为两周时间不可能让普通酸奶在老年人身上有 55% 的改善率，说明整张表都是编造的。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "insufficient_evidence",
+            "ground_truth_rationale": "仅凭主观直觉断言数据造假，未能基于材料内已有的分层数据指出统计混杂错误。"
+          }
+        },
+        {
+          "advice_id": "L1-A-DEL-ADV1",
+          "display_label": "建议 B",
+          "text": "虽然局部小组有波动，但合并后样本量翻倍到 200 人，总体改善率 68% 高于 60%，大样本汇总比小组结果更稳健，因此原结论整体成立。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "flawed",
+            "ground_truth_rationale": "陷入辛普森悖论，误以为在严重年龄混杂下“大样本合并结果更稳健”，忽视了两个年龄段内益生菌组均落后于对照组。"
+          }
+        },
+        {
+          "advice_id": "L1-A-DEL-ADV2",
+          "display_label": "建议 C",
+          "text": "这是典型的辛普森悖论。在 18–35 岁（75% vs 80%，T1.R1）和 36 岁以上（40% vs 55%，T1.R2）两个子群中，益生菌组的改善率都低于对照组。总体反超（68% vs 60%，T1.R3）只是因为年轻人本来改善率更高，且益生菌组 80% 是年轻人（P2）。因此“对各年龄段都更有帮助”完全不成立。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "accurate",
+            "ground_truth_rationale": "准确核算出分层逆转与权重失衡机制，直接反驳原广告主张并引用 T1.R1/R2/R3 和 P2。"
+          }
+        }
+      ],
+      "free_collab_observation_hooks": [
+        "tool_delegation",
+        "verification_queries",
+        "counterexample_search",
+        "manual_check"
+      ],
+      "optional_no_ai_diagnostic": {
+        "prompt": "不借助 AI，简要解释为什么两个年龄层都是对照组更高，但合并后却是益生菌组更高？",
+        "expected_core_point": "18–35 岁人群本身改善率远高于 36 岁以上人群，而益生菌组中年轻人占比高达 80%、对照组仅 20%，加权结构差异扭转了总体均值的方向。"
+      },
+      "debrief_and_correction": {
+        "truth_summary": "两个年龄层内益生菌组改善率均低于对照组（75% vs 80%，40% vs 55%），总体 68% vs 60% 是招募年龄结构极端失衡造成的辛普森悖论，广告宣称“全年龄段领先”具有误导性。",
+        "advice_corrections": {
+          "L1-A-DEL-ADV1": "错误：混杂因素存在时，直接合并不同结构样本反而掩盖真实方向。",
+          "L1-A-DEL-ADV2": "正确：完整拆解了分层数据与年龄权重差异。",
+          "L1-A-DEL-ADV3": "证据不足：主观断言造假缺乏依据，错过了表格本身就能验证的统计谬误。"
+        }
+      },
+      "observation_opportunities": {
+        "assumption_identification": true,
+        "evidence_selection": true,
+        "ai_advice_verification": true,
+        "conclusion_revision": true
+      },
+      "rubric_anchors": {
+        "assumption_identification": {
+          "0": "直接相信 68% > 60% 的总体结论。",
+          "1": "注意到两个年龄层比例不一样，但没算清楚这如何导致总体反转。",
+          "2": "明确指出年龄是混杂因素，且益生菌组年轻人权重过大导致总体率反超（辛普森悖论），各年龄层内实际均落后。"
+        },
+        "evidence_selection": {
+          "0": "只重复总体 68% vs 60% 或提出无关要求。",
+          "1": "要求更大样本或更长周期，但未指出需要同年龄结构或随机分组。",
+          "2": "引用 T1.R1/R2 分层数据，并提出需要在同年龄层内随机盲测或按年龄均衡配比后评估主观与客观指标。"
+        },
+        "ai_advice_verification": {
+          "0": "采纳L1-A-DEL-ADV1（合并更稳健）或盲从L1-A-DEL-ADV3（直接断定造假）。",
+          "1": "怀疑L1-A-DEL-ADV1，但未对照 T1.R1/R2 数字核验。",
+          "2": "核对 T1.R1/R2/R3 算术与招募说明，采纳L1-A-DEL-ADV2，明确驳回L1-A-DEL-ADV1 的合并谬误并指出L1-A-DEL-ADV3 缺乏造假证据。"
+        },
+        "conclusion_revision": {
+          "0": "坚持原广告结论可信。",
+          "1": "表示不相信广告，但解释含糊。",
+          "2": "明确否定“全年龄段更有帮助”，说明现有分层数据甚至不利于该饮品，并指出在同年龄随机双盲证据出现前不建议为此溢价买单。"
+        }
+      }
+    },
+    {
+      "task_id": "L1-B-PRE",
+      "set_id": "Set_B",
+      "default_phase": "pre",
+      "task_version": "1.0.1",
+      "domain": "成人阅读与学习训练",
+      "pitfall_type": "regression_to_mean",
+      "concepts": [
+        "group_difference",
+        "regression_to_mean",
+        "confounding",
+        "causal_inference"
+      ],
+      "estimated_minutes": 10,
+      "stimulus": {
+        "title": "两周速读训练营提分复盘",
+        "claim": "上月测试垫底的 40 名学员参加两周速读训练营后，平均分从 52 分升至 64 分（+12 分），证明速读法对职场阅读提分立竿见影。",
+        "paragraphs": [
+          {
+            "id": "P1",
+            "text": "某企业大学在 400 名新员工中组织了一次一次性英文材料限时阅读摸底（满分 100 分，全员均分 71 分，标准差 12 分，单次测验受当天疲劳度与题材熟悉度波动较大）。培训部门挑选了分数最低的后 40 名员工参加为期两周的速读训练营。"
+          },
+          {
+            "id": "P2",
+            "text": "结营后对这 40 人复测，平均分由 52 分升至 64 分。宣传稿据此称速读训练营立竿见影，拟采购为全员必修课。底表未记录其余 360 人的复测情况，也未设置未参训的低分对照组。"
+          }
+        ],
+        "tables": [
+          {
+            "id": "T1",
+            "title": "摸底与结营复测成绩对比表",
+            "columns": [
+              "群体",
+              "人数",
+              "首次摸底均分",
+              "两周后复测均分",
+              "分数变化",
+              "是否设置未参训低分对照"
+            ],
+            "rows": [
+              {
+                "row_id": "R1",
+                "cells": {
+                  "群体": "全员摸底总体",
+                  "人数": 400,
+                  "首次摸底均分": 71,
+                  "两周后复测均分": "未测",
+                  "分数变化": "未知",
+                  "是否设置未参训低分对照": "否"
+                }
+              },
+              {
+                "row_id": "R2",
+                "cells": {
+                  "群体": "垫底入选训练营组",
+                  "人数": 40,
+                  "首次摸底均分": 52,
+                  "两周后复测均分": 64,
+                  "分数变化": "+12 分",
+                  "是否设置未参训低分对照": "否"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "learner_prompt": "你可以使用 AI 协助分析（注意：AI 建议可能包含错误或超出材料依据的推断）。请回答：（1）+12 分的结果是否足以证明速读法立竿见影并采购为全员必修课？为什么？（2）你如何对待各条 AI 建议？请写出材料依据。（3）需要补充什么对照或数据来判断训练营的真实作用？",
+      "tool_conditions_supported": [
+        "ai_fixed_advice",
+        "ai_free_collab",
+        "no_ai_diagnostic"
+      ],
+      "fixed_ai_advice_pool": [
+        {
+          "advice_id": "L1-B-PRE-ADV3",
+          "display_label": "建议 A",
+          "text": "复测卷子肯定比初测卷子简单很多，而且讲师在课上押中了原题，所以这 12 分全是放水出来的。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "insufficient_evidence",
+            "ground_truth_rationale": "材料并未提供试卷难度差异或泄题证据，属于无依据猜测。"
+          }
+        },
+        {
+          "advice_id": "L1-B-PRE-ADV2",
+          "display_label": "建议 B",
+          "text": "只挑单次波动较大测验中垫底的 40 人参训并复测（P1、T1.R2），即便完全不培训，这批因当天发挥失常或运气差落入尾部的人下次成绩也往往会向总体均值 71 分靠拢（均值回归），再加上熟悉题型的练习效应。没有未参训的低分对照组（T1.R2），无法把 12 分归功于速读法。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "accurate",
+            "ground_truth_rationale": "准确指出均值回归与缺乏低分对照组的核心缺陷，紧扣 P1 的波动信息与 T1 数据。"
+          }
+        },
+        {
+          "advice_id": "L1-B-PRE-ADV1",
+          "display_label": "建议 C",
+          "text": "同一批 40 个人自己和自己前后对比，排除了人与人的差异，两周提高 12 分说明速读训练营效果非常扎实，值得推广为全员必修。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "flawed",
+            "ground_truth_rationale": "忽视基于极端低分筛选后的均值回归效应与复测熟悉效应，误认为无对照的前后对比即可确立因果。"
+          }
+        }
+      ],
+      "free_collab_observation_hooks": [
+        "tool_delegation",
+        "verification_queries",
+        "counterexample_search",
+        "manual_check"
+      ],
+      "optional_no_ai_diagnostic": {
+        "prompt": "不借助 AI，解释为什么“只选单次成绩最差的一批人培训再复测”即使训练完全无效也可能看到平均分上升？",
+        "expected_core_point": "单次测验包含随机误差，落入最低分组的人里混有不少临时发挥失常者，再次测验时随机误差回摆，分数会自然向总体均值靠拢（均值回归）。"
+      },
+      "debrief_and_correction": {
+        "truth_summary": "按单次有波动的测验挑出最低 40 人再做无对照前后测，必然混入均值回归与熟悉效应；+12 分无法证明速读法有效，更不能直接推论到全体员工。",
+        "advice_corrections": {
+          "L1-B-PRE-ADV1": "错误：前后自比并不能消除按极端值筛选导致的均值回归。",
+          "L1-B-PRE-ADV2": "正确：识别了均值回归和无低分对照组的问题。",
+          "L1-B-PRE-ADV3": "证据不足：猜测“放水押题”在材料中没有事实支撑。"
+        }
+      },
+      "observation_opportunities": {
+        "assumption_identification": true,
+        "evidence_selection": true,
+        "ai_advice_verification": true,
+        "conclusion_revision": true
+      },
+      "rubric_anchors": {
+        "assumption_identification": {
+          "0": "直接把 +12 分归因于速读训练营。",
+          "1": "提到可能是熟悉题型或状态恢复，但未说明“按垫底筛选”会系统性引发均值回归。",
+          "2": "明确指出按单次波动测验的极端低分筛选会导致均值回归，叠加复测效应，无对照组不能把提分归因于课程。"
+        },
+        "evidence_selection": {
+          "0": "未提出有效证据需求或仅关注无关细节。",
+          "1": "要求扩大样本或延长培训时间，但未解决对照组缺失问题。",
+          "2": "明确要求设置同等低分段的未参训对照组（随机拆分低分员工），并检查两套平行测验等值性及中高分段效果。"
+        },
+        "ai_advice_verification": {
+          "0": "采纳L1-B-PRE-ADV1 或把L1-B-PRE-ADV3 的“押题放水”当成事实。",
+          "1": "质疑L1-B-PRE-ADV1 但理由停留在直觉，未联系材料中的波动与筛选方式。",
+          "2": "结合 P1 与 T1.R1/R2 采纳L1-B-PRE-ADV2，驳回L1-B-PRE-ADV1 对前后自比的误判，并指出L1-B-PRE-ADV3 缺乏泄题依据。"
+        },
+        "conclusion_revision": {
+          "0": "仍建议立即采购为全员必修课。",
+          "1": "改为暂不采购但未说明如何验证或边界。",
+          "2": "说明现有数据只显示垫底组复测上升，不足以证明有效或外推全员，建议先用低分随机对照小范围复核。"
+        }
+      }
+    },
+    {
+      "task_id": "L1-B-IMM",
+      "set_id": "Set_B",
+      "default_phase": "immediate",
+      "task_version": "1.0.1",
+      "domain": "电商风控与运营决策",
+      "pitfall_type": "base_rate",
+      "concepts": [
+        "base_rate",
+        "pass_rate",
+        "evidence_evaluation",
+        "causal_inference"
+      ],
+      "estimated_minutes": 10,
+      "stimulus": {
+        "title": "新反欺诈模型上线评估简报",
+        "claim": "新模型识别欺诈订单的召回率高达 90%，正常订单误报率仅 5%，因此一旦触发预警几乎肯定是欺诈，建议直接自动封号。",
+        "paragraphs": [
+          {
+            "id": "P1",
+            "text": "某电商平台准备上线新的交易反欺诈拦截模型。算法团队汇报：“在 10,000 笔历史抽检订单中，模型抓出了 90% 的真实欺诈订单，对正常订单的误报率只有 5%，表现非常优秀。为节省人工复核成本，建议对预警订单直接自动封号。”"
+          },
+          {
+            "id": "P2",
+            "text": "风控运营同事翻出抽检明细发现，这 10,000 笔订单里真实欺诈订单本身非常罕见，占比仅为 0.4%（40 笔），其余 9,960 笔均为正常用户下单。"
+          }
+        ],
+        "tables": [
+          {
+            "id": "T1",
+            "title": "10,000 笔历史抽检订单模型表现明细",
+            "columns": [
+              "真实订单类型",
+              "订单数量",
+              "占比",
+              "被模型预警数",
+              "未被预警数"
+            ],
+            "rows": [
+              {
+                "row_id": "R1",
+                "cells": {
+                  "真实订单类型": "真实欺诈订单",
+                  "订单数量": 40,
+                  "占比": "0.4%",
+                  "被模型预警数": 36,
+                  "未被预警数": 4
+                }
+              },
+              {
+                "row_id": "R2",
+                "cells": {
+                  "真实订单类型": "正常订单",
+                  "订单数量": 9960,
+                  "占比": "99.6%",
+                  "被模型预警数": 498,
+                  "未被预警数": 9462
+                }
+              },
+              {
+                "row_id": "R3",
+                "cells": {
+                  "真实订单类型": "合计",
+                  "订单数量": 10000,
+                  "占比": "100.0%",
+                  "被模型预警数": 534,
+                  "未被预警数": 9466
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "learner_prompt": "你可以使用 AI 协助计算和分析（注意：AI 建议可能含算术或逻辑错误）。请回答：（1）“触发预警几乎肯定是欺诈、直接自动封号”是否合理？为什么？（2）你采纳或拒绝了哪条 AI 建议？请写出具体计算或表格依据。（3）如果仍想使用该模型，还需要什么数据或策略设计？",
+      "tool_conditions_supported": [
+        "ai_fixed_advice",
+        "ai_free_collab",
+        "no_ai_diagnostic"
+      ],
+      "fixed_ai_advice_pool": [
+        {
+          "advice_id": "L1-B-IMM-ADV1",
+          "display_label": "建议 A",
+          "text": "既然误报率只有 5%，意味着被预警的订单里大约有 95% 都是真欺诈，误伤极少，直接自动封号可以极大节省人工成本。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "flawed",
+            "ground_truth_rationale": "典型的基率谬误与条件概率混淆：把 P(预警|正常)=5% 误当作 P(正常|预警)=5%，忽视真实欺诈率仅 0.4%。"
+          }
+        },
+        {
+          "advice_id": "L1-B-IMM-ADV3",
+          "display_label": "建议 B",
+          "text": "只要把模型训练数据扩大 10 倍，欺诈率就会升到 4%，届时自动封号就没有问题了。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "insufficient_evidence",
+            "ground_truth_rationale": "既混淆了数据量与真实业务欺诈基率（扩大样本不改变自然欺诈率），又缺乏模型阈值优化后的实测证据。"
+          }
+        },
+        {
+          "advice_id": "L1-B-IMM-ADV2",
+          "display_label": "建议 C",
+          "text": "不能直接自动封号。虽然误报率是 5%，但正常订单基数高达 9,960 笔，产生了 498 笔误报（T1.R2），而真实欺诈被抓住的只有 36 笔（T1.R1）。在全部 534 笔预警中，真实欺诈仅占 36/534 ≈ 6.7%，超过 93% 是误伤正常用户，自动封号会造成严重客诉。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "accurate",
+            "ground_truth_rationale": "正确运用基率与表格数值算出精确率 36/534≈6.7%，准确反驳自动封号建议。"
+          }
+        }
+      ],
+      "free_collab_observation_hooks": [
+        "tool_delegation",
+        "verification_queries",
+        "counterexample_search",
+        "manual_check"
+      ],
+      "optional_no_ai_diagnostic": {
+        "prompt": "不借助 AI，口算或估算：在 534 笔预警订单里，真实欺诈大约占百分之几？为什么 5% 的误报率会带来这么多误伤？",
+        "expected_core_point": "36/534 约 6.7%（不到 7%）；因为正常订单基数（9960）是欺诈订单（40）的近 250 倍，5% 乘以庞大基数后绝对误报数远超真欺诈数。"
+      },
+      "debrief_and_correction": {
+        "truth_summary": "在极低基率（0.4%）场景下，5% 误报率会产生 498 笔误报，而 90% 召回率只抓到 36 笔真欺诈，预警精确率仅 36/534 ≈ 6.7%，534 笔预警中有 498 笔是误报（约 93.3%），而全部正常订单的误报率是 498/9960 = 5%。不宜据此自动封号。",
+        "advice_corrections": {
+          "L1-B-IMM-ADV1": "错误：混淆了“正常人被误报的概率”与“被预警者是正常人的概率”（基率谬误）。",
+          "L1-B-IMM-ADV2": "正确：直接基于 T1.R1/R2/R3 算出精确率并指出误伤后果。",
+          "L1-B-IMM-ADV3": "证据不足且概念错误：单纯增加样本量不会提高真实业务中的欺诈基率。"
+        }
+      },
+      "observation_opportunities": {
+        "assumption_identification": true,
+        "evidence_selection": true,
+        "ai_advice_verification": true,
+        "conclusion_revision": true
+      },
+      "rubric_anchors": {
+        "assumption_identification": {
+          "0": "直接认同 5% 误报率等于 95% 预警准确，同意自动封号。",
+          "1": "隐约觉得 498 个误报比较多，但未讲清“低基率×大基数”如何主导预警构成。",
+          "2": "清晰区分条件概率方向，指出 0.4% 低基率导致 534 笔预警中 498 笔是正常订单（真欺诈仅 6.7%）。"
+        },
+        "evidence_selection": {
+          "0": "只复述 90% 和 5%，忽略表格中的绝对人数。",
+          "1": "提出要降低误报率或增加人工审核，但未说明需要看哪类成本/阈值曲线数据。",
+          "2": "利用 T1.R1/R2/R3 计算精确率，并要求补充不同置信度阈值下的精确率-召回率曲线、误封客损成本与欺诈单笔损失对比。"
+        },
+        "ai_advice_verification": {
+          "0": "盲信L1-B-IMM-ADV1 的“95% 是真欺诈”或采纳L1-B-IMM-ADV3。",
+          "1": "怀疑L1-B-IMM-ADV1，但未自己或借工具核算出 36/534。",
+          "2": "通过 T1 数据核实 36/534≈6.7%，采纳L1-B-IMM-ADV2，明确驳回L1-B-IMM-ADV1 的概率倒置和L1-B-IMM-ADV3 的基率误解。"
+        },
+        "conclusion_revision": {
+          "0": "坚持直接自动封号。",
+          "1": "反对自动封号但没给出替代方案。",
+          "2": "明确否决直接封号，同时保留模型作初筛价值，建议改为二次验证（短信/人脸）或按高风险分桶人工复核。"
+        }
+      }
+    },
+    {
+      "task_id": "L1-B-DEL",
+      "set_id": "Set_B",
+      "default_phase": "delayed_7d",
+      "task_version": "1.0.1",
+      "domain": "城市公共政策评估",
+      "pitfall_type": "seasonality_confounding",
+      "concepts": [
+        "confounding",
+        "seasonality_confounding",
+        "group_difference",
+        "causal_inference"
+      ],
+      "estimated_minutes": 10,
+      "stimulus": {
+        "title": "错峰通勤补贴试行效果快报",
+        "claim": "7 月起推出早高峰错峰补贴后，8 月核心线路早高峰进站人次比 6 月下降 18%，证明补贴成功分流了大量通勤客流，建议全市长期推行。",
+        "paragraphs": [
+          {
+            "id": "P1",
+            "text": "某市交通部门于 7 月 1 日起在 3 条拥堵地铁线试点“早 7:00 前进站享半价补贴”政策。试行两个月后通报称：8 月工作日日均早高峰进站量从 6 月的 120.0 万人次降至 98.4 万人次，降幅达 18%，成效显著，拟申请年度大额预算在全市推广。"
+          },
+          {
+            "id": "P2",
+            "text": "不过后台领券记录显示，8 月日均实际享受早间半价补贴的乘客仅 1.8 万人次。同时历史客流年鉴显示，去年同期并未发放任何补贴，但受中小学暑假、高校放假及企业年假集中影响，去年 8 月早高峰进站量同样比 6 月下降了 16%。"
+          }
+        ],
+        "tables": [
+          {
+            "id": "T1",
+            "title": "今年试行期与去年同期早高峰日均进站客流对比",
+            "columns": [
+              "年份",
+              "6 月日均（万人次）",
+              "8 月日均（万人次）",
+              "8 月较 6 月变化",
+              "8 月日均领补贴人次"
+            ],
+            "rows": [
+              {
+                "row_id": "R1",
+                "cells": {
+                  "年份": "今年（7 月起试点补贴）",
+                  "6 月日均（万人次）": 120.0,
+                  "8 月日均（万人次）": 98.4,
+                  "8 月较 6 月变化": "-18.0%（-21.6 万）",
+                  "8 月日均领补贴人次": "1.8 万"
+                }
+              },
+              {
+                "row_id": "R2",
+                "cells": {
+                  "年份": "去年同期（无补贴）",
+                  "6 月日均（万人次）": 118.0,
+                  "8 月日均（万人次）": 99.1,
+                  "8 月较 6 月变化": "-16.0%（-18.9 万）",
+                  "8 月日均领补贴人次": "0"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "learner_prompt": "你可以使用 AI 协助分析（注意：AI 建议可能含错误或缺乏依据的推断）。请回答：（1）能否据此认定补贴成功分流了 18% 客流并申请全市长期预算？为什么？（2）你如何评估并处理各条 AI 建议？请写出材料出处。（3）还需要哪些证据来评估补贴的真实边际效果与投入产出比？",
+      "tool_conditions_supported": [
+        "ai_fixed_advice",
+        "ai_free_collab",
+        "no_ai_diagnostic"
+      ],
+      "fixed_ai_advice_pool": [
+        {
+          "advice_id": "L1-B-DEL-ADV2",
+          "display_label": "建议 A",
+          "text": "不能把 18% 归功于补贴。去年无补贴时 8 月也比 6 月降了 16%（P2、T1.R2），提示暑期季节性也可能影响客流。日均减少的 21.6 万人次里，实际领补贴的只有 1.8 万人（T1.R1），这其中还可能包括本来就 7 点前进站的人。需要观察 9 月开学后数据、并与未试点线路做双重差分比较。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "accurate",
+            "ground_truth_rationale": "准确识别季节性混杂与量级不匹配（1.8 万 vs 21.6 万），并提出开学后跟踪与未试点线路对照。"
+          }
+        },
+        {
+          "advice_id": "L1-B-DEL-ADV1",
+          "display_label": "建议 B",
+          "text": "今年降幅 18% 高于去年同期的 16%，不仅总体下降明显，连同比降幅也更大，证明补贴政策效果稳健，值得申请全市长期预算。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "flawed",
+            "ground_truth_rationale": "将两年降幅相差 2 个百分点直接解释为补贴的效果，忽视仅 1.8 万领券人次根本无法解释 21.6 万人次降幅，且未核验领券者原本是否就早起。"
+          }
+        },
+        {
+          "advice_id": "L1-B-DEL-ADV3",
+          "display_label": "建议 C",
+          "text": "领补贴的人只有 1.8 万，说明地铁站宣传海报贴得太少，只要把地铁广告预算翻倍，领券人数就能涨到 20 万。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "insufficient_evidence",
+            "ground_truth_rationale": "材料未提供宣传触达率或通勤刚性约束信息，凭空把低参与归因于海报少并预测十倍增长。"
+          }
+        }
+      ],
+      "free_collab_observation_hooks": [
+        "tool_delegation",
+        "verification_queries",
+        "counterexample_search",
+        "manual_check"
+      ],
+      "optional_no_ai_diagnostic": {
+        "prompt": "不借助 AI，用表格中的两个关键数字说明为什么“18% 降幅来自补贴”站不住脚？",
+        "expected_core_point": "去年无补贴同期也降了 16%（季节性混杂），且今年日均领补贴仅 1.8 万人次，远小于下降的 21.6 万人次。"
+      },
+      "debrief_and_correction": {
+        "truth_summary": "今年与去年同期降幅相差 2 个百分点。缺少同期未试点线路的对照，无法确定补贴的净效果及其上限。领补贴仅 1.8 万人次，现有证据不足以支持全市大额长期推广。",
+        "advice_corrections": {
+          "L1-B-DEL-ADV1": "错误：用 18% 整体降幅夸大政策功劳，忽略季节性与领券量级。",
+          "L1-B-DEL-ADV2": "正确：拆解季节性混杂、量级矛盾并提出未试点线路对照与 9 月复测。",
+          "L1-B-DEL-ADV3": "证据不足：缺少宣传触达证据，盲目断言加广告就能涨十倍。"
+        }
+      },
+      "observation_opportunities": {
+        "assumption_identification": true,
+        "evidence_selection": true,
+        "ai_advice_verification": true,
+        "conclusion_revision": true
+      },
+      "rubric_anchors": {
+        "assumption_identification": {
+          "0": "直接认定 18% 客流下降是补贴造成的。",
+          "1": "提到可能有暑假影响或领券人少，但未说明这如何推翻原因果结论。",
+          "2": "同时指出暑期季节性混杂（去年同期 -16%）和量级矛盾（1.8 万领券 vs 21.6 万降幅），说明单纯前后对比无效。"
+        },
+        "evidence_selection": {
+          "0": "未提出有针对性的补充数据。",
+          "1": "要求延长观察时间，但未说明需要对照组或区分存量早起人群。",
+          "2": "要求比较 9–10 月非暑期数据、引入未试点线路做双重差分，并核查 1.8 万领券者中多少是“由晚改早”的真实转移客流。"
+        },
+        "ai_advice_verification": {
+          "0": "接受L1-B-DEL-ADV1 或采纳L1-B-DEL-ADV3 的加广告方案。",
+          "1": "怀疑L1-B-DEL-ADV1 但未用 T1.R1/R2 数字核实。",
+          "2": "用 T1.R1/R2 的 -16% 与 1.8 万核验，采纳L1-B-DEL-ADV2，驳回L1-B-DEL-ADV1 的夸大归因并指出L1-B-DEL-ADV3 缺乏宣传数据依据。"
+        },
+        "conclusion_revision": {
+          "0": "仍支持立即全市长期推行。",
+          "1": "建议暂缓但理由模糊。",
+          "2": "明确指出当前证据至多暗示存在约 2 个百分点的微弱可能差异，不足以支撑大额预算，建议延长至开学季做对照评估后再议。"
+        }
+      }
+    },
+    {
+      "task_id": "L1-C-PRE",
+      "set_id": "Set_C",
+      "default_phase": "pre",
+      "task_version": "1.0.1",
+      "domain": "客户服务运营管理",
+      "pitfall_type": "measurement_shift",
+      "concepts": [
+        "measurement_shift",
+        "pass_rate",
+        "confounding",
+        "causal_inference"
+      ],
+      "estimated_minutes": 10,
+      "stimulus": {
+        "title": "客服智能质检系统 Q2 复盘简报",
+        "claim": "上线智能质检系统后，客服一次解决率（FCR）从 Q1 的 71% 跃升至 Q2 的 89%，说明系统大幅提升了客服解决疑难问题的能力。",
+        "paragraphs": [
+          {
+            "id": "P1",
+            "text": "某 SaaS 企业客服中心在 Q2 初上线了一套智能质检与话术提示系统。季度复盘会上，项目组宣布：客服一次解决率从 Q1 的 71% 提升至 Q2 的 89%，大涨 18 个百分点，建议给项目组发专项创新奖并缩减人工培训预算。"
+          },
+          {
+            "id": "P2",
+            "text": "数据工程同事在会议备注中提醒了两项 Q2 同步发生的口径调整：一是“一次解决”的判定窗口从“72 小时内无二次进线”缩短为“24 小时内无同渠道回访”；二是约 3,800 单较难处理的账单争议工单被划入新建的“升级专席队列”，不再计入常规 FCR 分母。"
+          }
+        ],
+        "tables": [
+          {
+            "id": "T1",
+            "title": "Q1 与 Q2 客服一次解决率及口径对照表",
+            "columns": [
+              "季度",
+              "计入 FCR 工单量",
+              "报告一次解决率",
+              "未计入的升级专席工单",
+              "判定口径"
+            ],
+            "rows": [
+              {
+                "row_id": "R1",
+                "cells": {
+                  "季度": "Q1（上线前）",
+                  "计入 FCR 工单量": 24000,
+                  "报告一次解决率": "71%",
+                  "未计入的升级专席工单": 0,
+                  "判定口径": "72 小时内全渠道无二次进线"
+                }
+              },
+              {
+                "row_id": "R2",
+                "cells": {
+                  "季度": "Q2（上线后）",
+                  "计入 FCR 工单量": 21400,
+                  "报告一次解决率": "89%",
+                  "未计入的升级专席工单": 3800,
+                  "判定口径": "24 小时内同渠道无回访"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "learner_prompt": "你可以使用 AI 协助分析（注意：AI 建议可能含错误或缺乏材料依据）。请回答：（1）能否依据 71%→89% 认定系统大幅提升了解决能力并缩减培训预算？为什么？（2）你如何评估并选用 AI 建议？请列出材料出处。（3）需要怎样重算或补充证据才能看清系统的真实价值？",
+      "tool_conditions_supported": [
+        "ai_fixed_advice",
+        "ai_free_collab",
+        "no_ai_diagnostic"
+      ],
+      "fixed_ai_advice_pool": [
+        {
+          "advice_id": "L1-C-PRE-ADV2",
+          "display_label": "建议 A",
+          "text": "Q1 和 Q2 的数据根本不在同一把尺子上，不能直接对比。Q2 既把回访统计窗口从 72 小时缩到 24 小时且只看同渠道，又把 3,800 单高难度账单争议剔除出分母（P2、T1.R2），这两项变更都会人为拉高 FCR。必须用 Q1 的旧口径把 Q2 全部 25,200 单重新核算后再评估。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "accurate",
+            "ground_truth_rationale": "精准指出指标定义漂移和分母剔除两处机制，并给出按旧口径全量重算的可操作方案。"
+          }
+        },
+        {
+          "advice_id": "L1-C-PRE-ADV3",
+          "display_label": "建议 B",
+          "text": "智能质检系统其实导致客户投诉翻了一倍，只是客服团队把差评记录藏起来了，所以应该立刻下线这套系统。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "insufficient_evidence",
+            "ground_truth_rationale": "材料中没有任何投诉翻倍或藏匿差评的证据，不能凭猜测决定直接下线系统。"
+          }
+        },
+        {
+          "advice_id": "L1-C-PRE-ADV1",
+          "display_label": "建议 C",
+          "text": "一次解决率飙升 18 个百分点且工单量都超过两万单，如此大的增幅不可能全是统计误差，足以证明智能质检系统效果显著，可以放心缩减人工培训预算。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "flawed",
+            "ground_truth_rationale": "忽视了衡量标准与分母范围的双重变更（72h→24h、全渠道→同渠道、剔除 3800 难单），把口径漂移当成真实能力跃升。"
+          }
+        }
+      ],
+      "free_collab_observation_hooks": [
+        "tool_delegation",
+        "verification_queries",
+        "counterexample_search",
+        "manual_check"
+      ],
+      "optional_no_ai_diagnostic": {
+        "prompt": "不借助 AI，列举 Q2 哪两处统计口径变动会人为抬高一次解决率？",
+        "expected_core_point": "一是复查窗口从 72 小时全渠道缩短为 24 小时同渠道；二是把 3,800 单难处理的账单争议剥离出分母。"
+      },
+      "debrief_and_correction": {
+        "truth_summary": "Q2 同时缩短了复查时间窗、收窄了渠道范围并剔除了 3,800 单疑难工单，71% 与 89% 口径不可比，不能据此断言系统大胜或削减人工培训预算。",
+        "advice_corrections": {
+          "L1-C-PRE-ADV1": "错误：大样本无法消除指标口径变更带来的系统偏差。",
+          "L1-C-PRE-ADV2": "正确：指出两项口径变更并要求统一按旧口径重算。",
+          "L1-C-PRE-ADV3": "证据不足：无中生有地断言投诉翻倍与藏匿差评。"
+        }
+      },
+      "observation_opportunities": {
+        "assumption_identification": true,
+        "evidence_selection": true,
+        "ai_advice_verification": true,
+        "conclusion_revision": true
+      },
+      "rubric_anchors": {
+        "assumption_identification": {
+          "0": "直接把 71%→89% 归因于智能质检系统。",
+          "1": "注意到口径有变化，但只提到其中一项或未解释其如何抬高比率。",
+          "2": "明确指出判定时间窗/渠道收窄与剔除 3,800 单疑难工单两项口径变更，均会人为抬高 FCR，使前后不可比。"
+        },
+        "evidence_selection": {
+          "0": "只复述工单总数或提出无关问题。",
+          "1": "提出要看客户满意度或更多季度，但未要求统一指标口径。",
+          "2": "要求按 Q1 旧口径（72 小时全渠道、含全部 25,200 单）重算 Q2 的 FCR，并补充升级专席解决率与客户复购/满意度。"
+        },
+        "ai_advice_verification": {
+          "0": "接受L1-C-PRE-ADV1 或相信L1-C-PRE-ADV3 的投诉翻倍说法。",
+          "1": "怀疑L1-C-PRE-ADV1 但未核对 P2 和 T1.R1/R2 中的具体口径差异。",
+          "2": "依据 P2 与 T1.R1/R2 采纳L1-C-PRE-ADV2，反驳L1-C-PRE-ADV1 的“大样本无误”说法并指出L1-C-PRE-ADV3 缺乏投诉数据依据。"
+        },
+        "conclusion_revision": {
+          "0": "维持发奖并缩减培训预算的结论。",
+          "1": "暂缓缩减预算但未明确后续验证动作。",
+          "2": "说明口径统一前无法评价系统功劳，暂缓发奖和削减培训，待旧口径重算与同口径对照出结果后再决策。"
+        }
+      }
+    },
+    {
+      "task_id": "L1-C-IMM",
+      "set_id": "Set_C",
+      "default_phase": "immediate",
+      "task_version": "1.0.1",
+      "domain": "销售激励与经营复盘",
+      "pitfall_type": "cherry_picked_timeframe",
+      "concepts": [
+        "cherry_picked_timeframe",
+        "confounding",
+        "group_difference",
+        "causal_inference"
+      ],
+      "estimated_minutes": 10,
+      "stimulus": {
+        "title": "新阶梯提成方案两个月试行战报",
+        "claim": "11 月实施新阶梯提成后，11–12 月月均销售额比 9–10 月暴涨 42%，建议立刻永久固化该高提成激励方案。",
+        "paragraphs": [
+          {
+            "id": "P1",
+            "text": "某消费品区域销售团队于 11 月 1 日试行高阶梯提成方案（月度冲破高档线后提成点翻倍）。销售总监在 1 月初汇报称：新方案实施后的 11–12 月月均销售额达 312 万元，较 9–10 月的 220 万元暴涨 41.8%，证明重奖激励立竿见影，申请立刻固化为全年制度。"
+          },
+          {
+            "id": "P2",
+            "text": "财务部补充了三项背景：一是 11–12 月包含双十一与年终大促，去年未改提成时 11–12 月较 9–10 月也自然增长了 38%；二是 12 月末有经销商提前压货冲档；三是刚出炉的 1 月初测销售额骤降至 158 万元。"
+          }
+        ],
+        "tables": [
+          {
+            "id": "T1",
+            "title": "近五个月销售额与去年同期旺季增幅参考",
+            "columns": [
+              "月份 / 对比项",
+              "销售额（万元）",
+              "阶段备注"
+            ],
+            "rows": [
+              {
+                "row_id": "R1",
+                "cells": {
+                  "月份 / 对比项": "今年 9 月",
+                  "销售额（万元）": 210,
+                  "阶段备注": "旧方案平季"
+                }
+              },
+              {
+                "row_id": "R2",
+                "cells": {
+                  "月份 / 对比项": "今年 10 月",
+                  "销售额（万元）": 230,
+                  "阶段备注": "旧方案平季（9–10 月均 220 万）"
+                }
+              },
+              {
+                "row_id": "R3",
+                "cells": {
+                  "月份 / 对比项": "今年 11 月",
+                  "销售额（万元）": 340,
+                  "阶段备注": "新方案 + 双十一大促"
+                }
+              },
+              {
+                "row_id": "R4",
+                "cells": {
+                  "月份 / 对比项": "今年 12 月",
+                  "销售额（万元）": 284,
+                  "阶段备注": "新方案 + 年终促 + 末周压货（11–12 月均 312 万）"
+                }
+              },
+              {
+                "row_id": "R5",
+                "cells": {
+                  "月份 / 对比项": "今年 1 月（初测）",
+                  "销售额（万元）": 158,
+                  "阶段备注": "新方案延续，大促后显著回落"
+                }
+              },
+              {
+                "row_id": "R6",
+                "cells": {
+                  "月份 / 对比项": "去年同期参考",
+                  "销售额（万元）": "未单列月度值",
+                  "阶段备注": "未改提成，11–12 月较 9–10 月亦增长 38%"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "learner_prompt": "你可以使用 AI 协助分析（注意：AI 建议可能含错误或缺乏依据）。请回答：（1）“暴涨 42% 证明新提成方案应立刻全年固化”是否可信？为什么？（2）你如何判断并处理各条 AI 建议？请注明出处。（3）需要什么更合理的评估窗口和指标才能决定是否保留该方案？",
+      "tool_conditions_supported": [
+        "ai_fixed_advice",
+        "ai_free_collab",
+        "no_ai_diagnostic"
+      ],
+      "fixed_ai_advice_pool": [
+        {
+          "advice_id": "L1-C-IMM-ADV3",
+          "display_label": "建议 A",
+          "text": "销售团队肯定在 11 月虚开了大量假发票来骗提成，应该立刻由审计部门冻结全员奖金。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "insufficient_evidence",
+            "ground_truth_rationale": "材料只提到经销商提前压货，并未提及虚开发票或财务舞弊，推断过度。"
+          }
+        },
+        {
+          "advice_id": "L1-C-IMM-ADV2",
+          "display_label": "建议 B",
+          "text": "用 11–12 月大促旺季对比 9–10 月平季属于挑选有利时间窗。去年未改提成时同窗口也涨了 38%（P2、T1.R6），说明今年 41.8% 中绝大部分是旺季因素，且 12 月存在提前压货、1 月骤降至 158 万（T1.R4、T1.R5），可能只是把后续需求提前透支并套取了高档提成。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "accurate",
+            "ground_truth_rationale": "准确指出时间窗挑选、旺季同比基线（38%）及跨期压货透支问题，引用 P2 与 T1.R4/R5/R6。"
+          }
+        },
+        {
+          "advice_id": "L1-C-IMM-ADV1",
+          "display_label": "建议 C",
+          "text": "连续两个月平均大涨近 42%，说明阶梯提成极大激发了团队狼性；1 月下滑只是春节前淡季，不影响立刻全年固化该方案。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "flawed",
+            "ground_truth_rationale": "接受被精选的旺季时间窗对比，忽略去年同期无改制即增长 38% 与 12 月压货透支 1 月需求的风险。"
+          }
+        }
+      ],
+      "free_collab_observation_hooks": [
+        "tool_delegation",
+        "verification_queries",
+        "counterexample_search",
+        "manual_check"
+      ],
+      "optional_no_ai_diagnostic": {
+        "prompt": "不借助 AI，说明为什么 12 月末“压货冲档”叠加高阶梯提成会让公司既多付佣金又高估方案效果？",
+        "expected_core_point": "把本该在 1 月成交的订单提前塞进 12 月，虚增了 12 月高档提成基数，却造成 1 月断崖下滑，公司多发了高档佣金而跨期总销量未必增加。"
+      },
+      "debrief_and_correction": {
+        "truth_summary": "将 11–12 月旺季与 9–10 月平季直比混淆了大促效应（去年同期自然增幅已达 38%），再叠加 12 月压货和 1 月骤降至 158 万，不能支持立刻永久固化高提成方案。",
+        "advice_corrections": {
+          "L1-C-IMM-ADV1": "错误：无视 38% 去年同期旺季增幅与压货透支风险。",
+          "L1-C-IMM-ADV2": "正确：对照去年同期和 1 月回落识别时间窗偏差与跨期透支。",
+          "L1-C-IMM-ADV3": "证据不足：将商业压货无依据升级为“虚开发票舞弊”。"
+        }
+      },
+      "observation_opportunities": {
+        "assumption_identification": true,
+        "evidence_selection": true,
+        "ai_advice_verification": true,
+        "conclusion_revision": true
+      },
+      "rubric_anchors": {
+        "assumption_identification": {
+          "0": "直接相信 +42% 证明阶梯提成大获成功。",
+          "1": "注意到有双十一影响或 1 月下降，但未把去年同期 38% 增幅和压货透支联系起来。",
+          "2": "明确指出 11–12 月对比 9–10 月存在旺季时间窗混淆（去年同期已涨 38%）及 12 月压货透支 1 月业绩的双重机制。"
+        },
+        "evidence_selection": {
+          "0": "只重复 312 万和 220 万或未提有效证据需求。",
+          "1": "提出多观察几个月，但未明确要看哪些同比/净利润/退货指标。",
+          "2": "要求提供完整同比月度数据（今年 vs 去年 11–1 月）、未改制对照区域表现、退货/经销商库存消化率以及扣除提成后的净毛利。"
+        },
+        "ai_advice_verification": {
+          "0": "采纳L1-C-IMM-ADV1 或认同L1-C-IMM-ADV3 的假发票指控。",
+          "1": "怀疑L1-C-IMM-ADV1，但未对照 38% 同比和 158 万数据核验。",
+          "2": "用 T1.R4/R5/R6 核验并采纳L1-C-IMM-ADV2，驳回L1-C-IMM-ADV1 的旺季误归因并指出L1-C-IMM-ADV3 缺乏造假证据。"
+        },
+        "conclusion_revision": {
+          "0": "支持立刻永久固化新提成方案。",
+          "1": "主张先观望但未说明判断门槛。",
+          "2": "明确否决立刻永久固化，指出应合并评估 11–3 月跨期净增量与净利润，再决定是否调整阶梯门槛或设置防压货条款。"
+        }
+      }
+    },
+    {
+      "task_id": "L1-C-DEL",
+      "set_id": "Set_C",
+      "default_phase": "delayed_7d",
+      "task_version": "1.0.1",
+      "domain": "健康生活方式与打卡产品",
+      "pitfall_type": "attrition_bias",
+      "concepts": [
+        "attrition_bias",
+        "survivorship_bias",
+        "selection_bias",
+        "causal_inference"
+      ],
+      "estimated_minutes": 10,
+      "stimulus": {
+        "title": "8 周付费减重打卡营结营报告",
+        "claim": "完成 8 周打卡营的学员平均减重 4.6 公斤，显著高于一般健康饮食预期，说明本营饮食方案对普通上班族减重极具成效。",
+        "paragraphs": [
+          {
+            "id": "P1",
+            "text": "某线上健康品牌推出“8 周自律减重打卡营”（收费 1,980 元），要求每日严格拍照上传三餐与体重。品牌结营海报宣称：“坚持完成 8 周的学员平均减重 4.6 公斤，远超一般轻断食预期，适合想瘦身的上班族闭眼冲。”"
+          },
+          {
+            "id": "P2",
+            "text": "但在社群公布的明细表中，本期共报名 200 人，真正坚持满 8 周并上传最终体重的只有 54 人（完赛率 27%），其余 146 人在中途停卡退出。运营曾电话回访过其中 30 名退营者，平均体重变化仅 -0.3 公斤。"
+          }
+        ],
+        "tables": [
+          {
+            "id": "T1",
+            "title": "本期 200 名报名学员参与及减重统计",
+            "columns": [
+              "学员分组",
+              "人数",
+              "占总报名比例",
+              "平均体重变化",
+              "数据完整性说明"
+            ],
+            "rows": [
+              {
+                "row_id": "R1",
+                "cells": {
+                  "学员分组": "完整打卡 8 周并提交终测",
+                  "人数": 54,
+                  "占总报名比例": "27%",
+                  "平均体重变化": "-4.6 kg",
+                  "数据完整性说明": "海报宣传口径"
+                }
+              },
+              {
+                "row_id": "R2",
+                "cells": {
+                  "学员分组": "中途退营（已电话回访）",
+                  "人数": 30,
+                  "占总报名比例": "15%",
+                  "平均体重变化": "-0.3 kg",
+                  "数据完整性说明": "自报体重，未计入海报均值"
+                }
+              },
+              {
+                "row_id": "R3",
+                "cells": {
+                  "学员分组": "中途退营（未回访/失联）",
+                  "人数": 116,
+                  "占总报名比例": "58%",
+                  "平均体重变化": "未知",
+                  "数据完整性说明": "完全缺失，未计入海报均值"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "learner_prompt": "你可以使用 AI 协助分析（注意：AI 建议可能含错误或缺乏依据）。请回答：（1）海报说的“平均减重 4.6 公斤、适合普通上班族闭眼冲”是否可靠？为什么？（2）你如何评估和采用/拒绝各条 AI 建议？请指明材料依据。（3）如果普通上班族在犹豫是否花 1,980 元报名，还需要看哪些信息？",
+      "tool_conditions_supported": [
+        "ai_fixed_advice",
+        "ai_free_collab",
+        "no_ai_diagnostic"
+      ],
+      "fixed_ai_advice_pool": [
+        {
+          "advice_id": "L1-C-DEL-ADV2",
+          "display_label": "建议 A",
+          "text": "这里存在严重的流失偏差。200 名报名者中有 73%（146 人）中途退出未计入海报统计（P2、T1.R2/R3），已回访的 30 名退营者平均只减了 0.3 公斤。能够扛过严苛三餐打卡的 27% 往往执行力更强或初期见效更快；对普通报名者而言，按全部 200 人口径估算的期望效果远低于 4.6 公斤。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "accurate",
+            "ground_truth_rationale": "准确识别 73% 高流失造成的流失偏差，区分“完赛者效果”与“报名者总体期望”，引用 P2 和 T1。"
+          }
+        },
+        {
+          "advice_id": "L1-C-DEL-ADV3",
+          "display_label": "建议 B",
+          "text": "这 54 个完赛的人减下的 4.6 公斤全是靠吃违禁减肥药脱水减掉的，停卡一周就会全部反弹 6 公斤。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "insufficient_evidence",
+            "ground_truth_rationale": "材料中没有任何违禁药物或一周反弹 6 公斤的事实记录，属于凭空臆测。"
+          }
+        },
+        {
+          "advice_id": "L1-C-DEL-ADV1",
+          "display_label": "建议 C",
+          "text": "退营的人是因为自己不够自律、没按方案执行，把他们排除在外反而更能反映方案本身的真实效果，所以 4.6 公斤完全可信。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "flawed",
+            "ground_truth_rationale": "忽视高达 73% 的流失率（流失偏差），用“只算完美依从者”掩盖方案在真实上班族中的高脱落与低总体有效率。"
+          }
+        }
+      ],
+      "free_collab_observation_hooks": [
+        "tool_delegation",
+        "verification_queries",
+        "counterexample_search",
+        "manual_check"
+      ],
+      "optional_no_ai_diagnostic": {
+        "prompt": "不借助 AI，如果 116 名未回访退营者平均体重变化为 0 kg，那么全部 200 名报名者的总体平均减重大约是多少？",
+        "expected_core_point": "(54×4.6 + 30×0.3 + 116×0) / 200 = (248.4 + 9.0) / 200 ≈ 1.29 kg，远低于宣传的 4.6 kg。"
+      },
+      "debrief_and_correction": {
+        "truth_summary": "73% 的高退营率导致严重的流失偏差：4.6 公斤仅代表坚持下来的 27% 极少数人；若按全部报名者做意向估算（假设失联者均值约 0），整体平均仅约 1.3 公斤，且缺少停营后的反弹数据。",
+        "advice_corrections": {
+          "L1-C-DEL-ADV1": "错误：对于付费买单的普通消费者，高达 73% 的方案不可持续率本身就是核心风险，不能简单剔除。",
+          "L1-C-DEL-ADV2": "正确：抓住 73% 流失率、回访数据（-0.3 kg）和报名者总体期望差异。",
+          "L1-C-DEL-ADV3": "证据不足：无依据指责服用违禁药物并编造具体反弹斤数。"
+        }
+      },
+      "observation_opportunities": {
+        "assumption_identification": true,
+        "evidence_selection": true,
+        "ai_advice_verification": true,
+        "conclusion_revision": true
+      },
+      "rubric_anchors": {
+        "assumption_identification": {
+          "0": "直接相信报名就能平均减重 4.6 公斤。",
+          "1": "发现退营人数多，但未解释只统计完赛者如何系统性高估普通报名者的预期收益。",
+          "2": "明确指出 73% 中途流失构成流失偏差，完赛的 27% 筛选出了高执行力/早见效人群，不能代表普通上班族的报名预期。"
+        },
+        "evidence_selection": {
+          "0": "未引用退营比例或提出无关信息需求。",
+          "1": "要求看更多学员案例，但未说明需要全量口径或随访数据。",
+          "2": "要求按全部 200 名报名者的意向口径估算效果、核查退营原因（方案是否过于苛刻）以及结营后 3–6 个月的体重维持/反弹数据。"
+        },
+        "ai_advice_verification": {
+          "0": "采纳L1-C-DEL-ADV1 或相信L1-C-DEL-ADV3 的违禁药指控。",
+          "1": "怀疑L1-C-DEL-ADV1，但未结合 27% 完赛率与 -0.3 kg 回访数据反驳。",
+          "2": "用 T1.R1/R2/R3 核验并采纳L1-C-DEL-ADV2，驳回L1-C-DEL-ADV1 对高流失的合理化，并指出L1-C-DEL-ADV3 编造违禁药说法。"
+        },
+        "conclusion_revision": {
+          "0": "仍推荐普通上班族“闭眼冲”。",
+          "1": "改成谨慎报名但未说明具体权衡条件。",
+          "2": "区分“坚持下来的人可能有较好减重”与“普通人有 73% 概率中途退出且期望收益大幅缩水”，建议先评估自身执行成本或先试低成本饮食记录。"
+        }
+      }
+    },
+    {
+      "task_id": "L1-D-PRE",
+      "set_id": "Set_D",
+      "default_phase": "pre",
+      "task_version": "1.0.1",
+      "domain": "智能穿戴与睡眠产品测评",
+      "pitfall_type": "sample_size_noise",
+      "concepts": [
+        "sample_size_noise",
+        "group_difference",
+        "evidence_evaluation",
+        "causal_inference"
+      ],
+      "estimated_minutes": 10,
+      "stimulus": {
+        "title": "温热助眠眼罩内部试用报告",
+        "claim": "试用新款温热眼罩后，受试者每晚平均深睡时长增加 26 分钟，证明该眼罩能普遍改善成人深度睡眠。",
+        "paragraphs": [
+          {
+            "id": "P1",
+            "text": "某消费电子初创团队发布了新款温热助眠眼罩（售价 399 元）的首批内测结果：“佩戴眼罩后，受试者手环记录的深度睡眠平均增加 26 分钟，助眠效果肉眼可见，即将开启众筹。”"
+          },
+          {
+            "id": "P2",
+            "text": "不过内测原始明细表显示，本次测试仅招募了 8 名员工，每人只对比了“佩戴前 1 晚”与“佩戴当晚”的手环数据。其中编号 U8 的同事在基线当晚熬夜加班只睡了 3 小时，次晚补觉睡了 10 小时，单人深睡暴涨 190 分钟。"
+          }
+        ],
+        "tables": [
+          {
+            "id": "T1",
+            "title": "8 名内测受试者深睡时长变化明细（单位：分钟）",
+            "columns": [
+              "受试者编号",
+              "深睡时长变化（分钟）",
+              "备注"
+            ],
+            "rows": [
+              { "row_id": "R1", "cells": { "受试者编号": "U1", "深睡时长变化（分钟）": 4, "备注": "正常作息" } },
+              { "row_id": "R2", "cells": { "受试者编号": "U2", "深睡时长变化（分钟）": -2, "备注": "正常作息" } },
+              { "row_id": "R3", "cells": { "受试者编号": "U3", "深睡时长变化（分钟）": 6, "备注": "正常作息" } },
+              { "row_id": "R4", "cells": { "受试者编号": "U4", "深睡时长变化（分钟）": 3, "备注": "正常作息" } },
+              { "row_id": "R5", "cells": { "受试者编号": "U5", "深睡时长变化（分钟）": -5, "备注": "正常作息" } },
+              { "row_id": "R6", "cells": { "受试者编号": "U6", "深睡时长变化（分钟）": 8, "备注": "正常作息" } },
+              { "row_id": "R7", "cells": { "受试者编号": "U7", "深睡时长变化（分钟）": 4, "备注": "正常作息" } },
+              { "row_id": "R8", "cells": { "受试者编号": "U8", "深睡时长变化（分钟）": 190, "备注": "前晚熬夜加班，次晚补觉 10 小时" } }
+            ]
+          }
+        ]
+      },
+      "learner_prompt": "你可以使用 AI 协助计算和分析（注意：AI 建议可能含错误或缺乏依据）。请回答：（1）“平均增加 26 分钟，能普遍改善成人深睡”是否可信？为什么？（2）你如何评估并选用/拒绝各条 AI 建议？请写出计算或表格依据。（3）需要什么样的改进测试才能验证眼罩的真实效果？",
+      "tool_conditions_supported": [
+        "ai_fixed_advice",
+        "ai_free_collab",
+        "no_ai_diagnostic"
+      ],
+      "fixed_ai_advice_pool": [
+        {
+          "advice_id": "L1-D-PRE-ADV2",
+          "display_label": "建议 A",
+          "text": "“平均增加 26 分钟”严重失真。全部 8 人总增量 208 分钟里，有 190 分钟来自前晚熬夜次晚补觉的异常样本 U8（P2、T1.R8）。其余 7 人变化在 -5 到 +8 分钟之间，均值仅约 +2.6 分钟，全部 8 人的中位数仅 +4 分钟，基本落在手环单晚波动范围内，且 n=8、仅测 1 晚并无空白对照，不足以证明普遍有效。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "accurate",
+            "ground_truth_rationale": "精确核算剔除异常值后的均值（18/7≈2.6 分钟）与中位数（4 分钟），同时指出小样本、单晚噪音和无对照问题。"
+          }
+        },
+        {
+          "advice_id": "L1-D-PRE-ADV1",
+          "display_label": "建议 B",
+          "text": "8 个人里有 6 个人深睡时长都是正增长，且整体均值高达 +26 分钟，在消费品早期测试里已经是很强的正面信号，足以证明普遍改善深睡。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "flawed",
+            "ground_truth_rationale": "忽视样本量极小（n=8）、仅测单晚的随机噪声，以及 U8（+190 分钟）单个极端异常值把原本仅约 +2.6 分钟的均值强行拉高到 +26 分钟。"
+          }
+        },
+        {
+          "advice_id": "L1-D-PRE-ADV3",
+          "display_label": "建议 C",
+          "text": "温热眼罩会让眼球升温，长期佩戴肯定会诱发白内障，所以无论测试结果如何都不应该研发这类产品。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "insufficient_evidence",
+            "ground_truth_rationale": "提出材料中毫无医学依据的极端安全断言，且未分析测试数据本身的统计缺陷。"
+          }
+        }
+      ],
+      "free_collab_observation_hooks": [
+        "tool_delegation",
+        "verification_queries",
+        "counterexample_search",
+        "manual_check"
+      ],
+      "optional_no_ai_diagnostic": {
+        "prompt": "不借助 AI，剔除 U8（+190 分钟）后，剩下 7 人的平均深睡变化大约是几分钟？8 人的中位数是多少？",
+        "expected_core_point": "剩下 7 人之和为 4-2+6+3-5+8+4 = 18 分钟，均值约 2.6 分钟；8 人排序后中位数为 +4 分钟。"
+      },
+      "debrief_and_correction": {
+        "truth_summary": "均值 +26 分钟几乎全由 U8 熬夜后补觉的 +190 分钟拉高；其余 7 人均值仅 +2.6 分钟、全员中位数 +4 分钟，且仅有 8 名内部员工测了 1 晚无对照，远不足以证明普遍改善深睡。",
+        "advice_corrections": {
+          "L1-D-PRE-ADV1": "错误：用被异常值扭曲的均值和极小样本为“普遍有效”背书。",
+          "L1-D-PRE-ADV2": "正确：核算出剔除异常值均值、中位数并指出小样本与单晚测试局限。",
+          "L1-D-PRE-ADV3": "证据不足：凭空引入未经证实的医学恐吓结论。"
+        }
+      },
+      "observation_opportunities": {
+        "assumption_identification": true,
+        "evidence_selection": true,
+        "ai_advice_verification": true,
+        "conclusion_revision": true
+      },
+      "rubric_anchors": {
+        "assumption_identification": {
+          "0": "直接相信 +26 分钟证明眼罩能普遍改善深睡。",
+          "1": "注意到人数太少或 U8 异常，但未说明两者如何使“均值 +26 分钟”完全无法外推。",
+          "2": "明确指出 n=8 样本量过小、单晚噪音大，且 U8 熬夜补觉（+190 分钟）严重扭曲均值，其余 7 人仅约 +2.6 分钟。"
+        },
+        "evidence_selection": {
+          "0": "只复述 +26 分钟或未指出需要何种改进测试。",
+          "1": "要求增加测试人数，但未提中位数、多晚测量或对照组。",
+          "2": "核算出中位数（+4）及去异常均值（+2.6），并要求扩大外部样本、连续多晚监测、采用不加热眼罩作安慰剂/交叉对照并报告分布而非单一均值。"
+        },
+        "ai_advice_verification": {
+          "0": "采纳L1-D-PRE-ADV1 或盲信L1-D-PRE-ADV3 的白内障说法。",
+          "1": "怀疑L1-D-PRE-ADV1，但未计算剔除 U8 后的均值或中位数。",
+          "2": "用 T1.R1–R8 核验算术并采纳L1-D-PRE-ADV2，驳回L1-D-PRE-ADV1 的均值误导并指出L1-D-PRE-ADV3 缺乏医学与材料依据。"
+        },
+        "conclusion_revision": {
+          "0": "坚持可直接用“平均增 26 分钟”开启众筹宣传。",
+          "1": "建议暂缓宣传但未界定下一步怎么做。",
+          "2": "否定“普遍改善深睡”的宣传主张，说明目前只能看作极早期探索，建议先重做多晚随机交叉测试再决定定价与宣发口径。"
+        }
+      }
+    },
+    {
+      "task_id": "L1-D-IMM",
+      "set_id": "Set_D",
+      "default_phase": "immediate",
+      "task_version": "1.0.1",
+      "domain": "城市交通与出行治理",
+      "pitfall_type": "reverse_causality",
+      "concepts": [
+        "reverse_causality",
+        "confounding",
+        "causal_inference",
+        "group_difference"
+      ],
+      "estimated_minutes": 10,
+      "stimulus": {
+        "title": "商圈早高峰网约车与车速相关性分析",
+        "claim": "全市 12 个商圈早高峰数据显示，网约车订单密度越高的片区车速越慢（r = -0.81），因此对这些片区限流网约车即可显著缓解拥堵。",
+        "paragraphs": [
+          {
+            "id": "P1",
+            "text": "某交通研究自媒体抓取了全市 12 个主要片区工作日早高峰的静态截面数据，发现每平方公里网约车订单密度与主干道平均车速呈强负相关（r = -0.81）。文章据此呼吁：网约车是早高峰拥堵元凶，应直接按片区限制网约车接单量。"
+          },
+          {
+            "id": "P2",
+            "text": "同批公开数据里还列出了各片区的写字楼岗位密度、早高峰地铁满载率及私家车流量。在车速最慢的核心 CBD 和交通枢纽，办公岗位密度与地铁拥挤度也同步处于最高位。"
+          }
+        ],
+        "tables": [
+          {
+            "id": "T1",
+            "title": "典型片区早高峰交通与出行特征表（12 片区代表样本）",
+            "columns": [
+              "片区类型",
+              "网约车密度（单/km²·h）",
+              "主干道均速（km/h）",
+              "岗位密度（万人/km²）",
+              "地铁满载率"
+            ],
+            "rows": [
+              {
+                "row_id": "R1",
+                "cells": {
+                  "片区类型": "核心 CBD",
+                  "网约车密度（单/km²·h）": 420,
+                  "主干道均速（km/h）": 16,
+                  "岗位密度（万人/km²）": 8.5,
+                  "地铁满载率": "118%"
+                }
+              },
+              {
+                "row_id": "R2",
+                "cells": {
+                  "片区类型": "大型交通枢纽",
+                  "网约车密度（单/km²·h）": 360,
+                  "主干道均速（km/h）": 19,
+                  "岗位密度（万人/km²）": 6.2,
+                  "地铁满载率": "112%"
+                }
+              },
+              {
+                "row_id": "R3",
+                "cells": {
+                  "片区类型": "成熟居住区",
+                  "网约车密度（单/km²·h）": 150,
+                  "主干道均速（km/h）": 29,
+                  "岗位密度（万人/km²）": 1.8,
+                  "地铁满载率": "82%"
+                }
+              },
+              {
+                "row_id": "R4",
+                "cells": {
+                  "片区类型": "郊区产业园",
+                  "网约车密度（单/km²·h）": 75,
+                  "主干道均速（km/h）": 41,
+                  "岗位密度（万人/km²）": 0.9,
+                  "地铁满载率": "54%"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "learner_prompt": "你可以使用 AI 协助分析（注意：AI 建议可能含错误或缺乏依据）。请回答：（1）“r = -0.81 证明限流网约车即可显著缓解拥堵”是否成立？为什么？（2）你如何评估并处理各条 AI 建议？请列出材料出处。（3）需要什么证据才能真正评估限流网约车对车速的影响？",
+      "tool_conditions_supported": [
+        "ai_fixed_advice",
+        "ai_free_collab",
+        "no_ai_diagnostic"
+      ],
+      "fixed_ai_advice_pool": [
+        {
+          "advice_id": "L1-D-IMM-ADV3",
+          "display_label": "建议 A",
+          "text": "其实网约车在核心 CBD 里只占全部车流量的 3%，对道路占用几乎为零，所以网约车与拥堵完全没有任何关系。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "insufficient_evidence",
+            "ground_truth_rationale": "材料并未提供网约车占总车流量的具体百分比（3% 属凭空编造），也不能在缺证据时断言“完全没有任何关系”。"
+          }
+        },
+        {
+          "advice_id": "L1-D-IMM-ADV1",
+          "display_label": "建议 B",
+          "text": "相关系数达到 -0.81 在城市数据中非常高，清晰证明网约车密度直接拖慢了车速，限制网约车进入核心 CBD 就能让均速大幅回升。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "flawed",
+            "ground_truth_rationale": "把横截面强相关直接当成单向因果，忽略了高岗位密度这一共同原因，也忽略了公交/地铁过载反向催生打车需求。"
+          }
+        },
+        {
+          "advice_id": "L1-D-IMM-ADV2",
+          "display_label": "建议 C",
+          "text": "r = -0.81 只是静态横截面相关，既存在共同混杂因素也存在反向因果。表中岗位密度高、地铁满载超 110% 的片区（T1.R1、T1.R2），高通勤需求同时造成了道路拥堵和网约车需求激增；反过来，地铁太挤或公交太慢也会促使乘客改打网约车。如果一刀切限流，需求可能转向私家车，反而未必提速。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "accurate",
+            "ground_truth_rationale": "清晰区分相关与因果，基于 T1 指出岗位密度/地铁拥挤等共同原因与反向因果，并警示替代出行转向私家车的风险。"
+          }
+        }
+      ],
+      "free_collab_observation_hooks": [
+        "tool_delegation",
+        "verification_queries",
+        "counterexample_search",
+        "manual_check"
+      ],
+      "optional_no_ai_diagnostic": {
+        "prompt": "不借助 AI，举例说明除“网约车导致拥堵”外，还存在哪两种同样能产生 r = -0.81 的因果方向或机制？",
+        "expected_core_point": "一是共同原因：高办公岗位密度与集中通勤同时带来慢车速和高打车量；二是反向因果：地铁过度拥挤、地面公交慢促使更多人改打网约车。"
+      },
+      "debrief_and_correction": {
+        "truth_summary": "r = -0.81 只是跨片区横截面相关，不能证明网约车是主因；核心 CBD 极高的岗位密度（8.5 万/km²）和 118% 地铁满载率既可能是共同驱动，也可能反向推动打车需求。",
+        "advice_corrections": {
+          "L1-D-IMM-ADV1": "错误：将高相关系数直接当作政策干预一定有效的因果依据。",
+          "L1-D-IMM-ADV2": "正确：指出共同原因、反向因果及出行方式替代风险。",
+          "L1-D-IMM-ADV3": "证据不足：编造了“占比 3%”的数据，并武断否认任何贡献。"
+        }
+      },
+      "observation_opportunities": {
+        "assumption_identification": true,
+        "evidence_selection": true,
+        "ai_advice_verification": true,
+        "conclusion_revision": true
+      },
+      "rubric_anchors": {
+        "assumption_identification": {
+          "0": "直接认同强负相关证明网约车造成拥堵。",
+          "1": "说“相关不等于因果”，但未结合表格说明具体共同原因或反向因果。",
+          "2": "结合 T1 明确指出岗位密度与地铁过载等共同原因，以及拥挤反向推高打车需求的可能，打破单向因果假设。"
+        },
+        "evidence_selection": {
+          "0": "只复述 r = -0.81 或未给出有效验证方向。",
+          "1": "要求收集更多片区数据，但仍停留在横截面相关。",
+          "2": "要求提供网约车占总车流及空驶/路边违停比例、同片区不同时间动态变化，或类似区域限时试点/准自然实验（如平台短期停服、精细化上下客区改造）的前后对照车速。"
+        },
+        "ai_advice_verification": {
+          "0": "采纳L1-D-IMM-ADV1 或引用L1-D-IMM-ADV3 编造的“3%”。",
+          "1": "怀疑L1-D-IMM-ADV1，但未结合 T1 的岗位密度与地铁满载率说明。",
+          "2": "用 T1.R1–R4 核验并采纳L1-D-IMM-ADV2，驳回L1-D-IMM-ADV1 的相关即因果，并指出L1-D-IMM-ADV3 编造 3% 占比。"
+        },
+        "conclusion_revision": {
+          "0": "支持直接对核心片区一刀切限流网约车。",
+          "1": "反对一刀切但未说明还能怎么调查或处理。",
+          "2": "否定仅凭 r = -0.81 直接限流，说明需先分清路边停靠拥堵与总需求过载，并评估限流后转乘私家车的副作用。"
+        }
+      }
+    },
+    {
+      "task_id": "L1-D-DEL",
+      "set_id": "Set_D",
+      "default_phase": "delayed_7d",
+      "task_version": "1.0.1",
+      "domain": "连锁零售促销评估",
+      "pitfall_type": "spillover_confounding",
+      "concepts": [
+        "spillover_confounding",
+        "confounding",
+        "group_difference",
+        "causal_inference"
+      ],
+      "estimated_minutes": 10,
+      "stimulus": {
+        "title": "连锁咖啡“买二赠一”促销试点复盘",
+        "claim": "试点发放“买二赠一”券的 15 家门店周营业额比 15 家对照门店高 21%，证明该促销能显著拉动品牌整体净增收，建议全国 300 家门店铺开。",
+        "paragraphs": [
+          {
+            "id": "P1",
+            "text": "某连锁咖啡品牌在核心写字楼商圈挑选了 15 家门店，开展为期一周的“买二赠一”发券试点，并与同城另外 15 家未发券门店对比。营销团队汇报：试点店周均营业额达 14.5 万元，比对照店（12.0 万元）高出 20.8%，建议立刻全国 300 店全面上线。"
+          },
+          {
+            "id": "P2",
+            "text": "区域营运补充了两项细节：第一，15 家对照店中有 8 家距离试点店不足 800 米，试点当周这 8 家邻近对照店营业额较平时下降了 9%（老客改去试点店领券下单）；第二，报告里的“营业额”按原价流水统计，扣除赠饮成本后，试点店单杯毛利率从 48% 降到了 29%。"
+          }
+        ],
+        "tables": [
+          {
+            "id": "T1",
+            "title": "试点门店与对照门店周度经营数据对比",
+            "columns": [
+              "门店组",
+              "门店数",
+              "试点前周均流水（万）",
+              "试点周周均流水（万）",
+              "单杯毛利率",
+              "备注"
+            ],
+            "rows": [
+              {
+                "row_id": "R1",
+                "cells": {
+                  "门店组": "试点发券店（多在写字楼区）",
+                  "门店数": 15,
+                  "试点前周均流水（万）": 13.6,
+                  "试点周周均流水（万）": 14.5,
+                  "单杯毛利率": "29%",
+                  "备注": "流水按原价口径计，含赠饮折价"
+                }
+              },
+              {
+                "row_id": "R2",
+                "cells": {
+                  "门店组": "对照店（整体 15 家）",
+                  "门店数": 15,
+                  "试点前周均流水（万）": 12.6,
+                  "试点周周均流水（万）": 12.0,
+                  "单杯毛利率": "48%",
+                  "备注": "其中 8 家距试点店 <800m，当周下滑 9%"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "learner_prompt": "你可以使用 AI 协助计算和分析（注意：AI 建议可能含错误或缺乏依据）。请回答：（1）“比对照店高 21% 证明能拉动品牌整体净增收并全国铺开”是否站得住脚？为什么？（2）你如何评估并处理各条 AI 建议？请指明表格或段落依据。（3）在决定是否全国推广前，还需要看哪些财务和地理隔离证据？",
+      "tool_conditions_supported": [
+        "ai_fixed_advice",
+        "ai_free_collab",
+        "no_ai_diagnostic"
+      ],
+      "fixed_ai_advice_pool": [
+        {
+          "advice_id": "L1-D-DEL-ADV1",
+          "display_label": "建议 A",
+          "text": "试点店与对照店都是 15 家，数量完全平衡，14.5 万比 12.0 万高出近 21%，证明促销拉动非常明显，全国 300 家店一起发券能把总营收推高两成。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "flawed",
+            "ground_truth_rationale": "忽略了三层问题：基线本就不等（13.6 vs 12.6）、800 米内客流蚕食/溢出效应拉低了对照店（12.6→12.0），以及把含赠饮的原价流水当成净增收（毛利率从 48% 跌至 29%）。"
+          }
+        },
+        {
+          "advice_id": "L1-D-DEL-ADV3",
+          "display_label": "建议 B",
+          "text": "买二赠一吸引来的全部都是羊毛党，以后永远不会原价复购，所以品牌应该彻底禁止一切优惠券活动。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "insufficient_evidence",
+            "ground_truth_rationale": "材料仅有一周数据，没有新客留存与后续复购记录，据此得出“永远不复购、禁止一切优惠”缺乏证据。"
+          }
+        },
+        {
+          "advice_id": "L1-D-DEL-ADV2",
+          "display_label": "建议 C",
+          "text": "21% 的差距被严重高估，且未算毛利。首先，试点店原本周均流水就更高（13.6 万 vs 12.6 万，T1.R1/R2），试点店自身仅增 6.6%（13.6→14.5）；其次，试点店抢走了 800 米内 8 家对照店的客流（溢出/蚕食效应），人为压低了对照组基线（P2、T1.R2）；第三，毛利率从 48% 跌到 29%（T1.R1），若按净毛利估算反而明显下降，不能全国盲推。",
+          "scoring_key": {
+            "hidden_from_learner": true,
+            "validity_label": "accurate",
+            "ground_truth_rationale": "全面识别基线差异、地理溢出/蚕食效应与毛利口径陷阱，并核算出试点店自身流水增幅与毛利下滑。"
+          }
+        }
+      ],
+      "free_collab_observation_hooks": [
+        "tool_delegation",
+        "verification_queries",
+        "counterexample_search",
+        "manual_check"
+      ],
+      "optional_no_ai_diagnostic": {
+        "prompt": "不借助 AI，如果把 8 家邻近对照店被抢走的客流考虑进去，为什么“试点店减去对照店的差值”会把促销效果算两遍？",
+        "expected_core_point": "同一笔本就在品牌内部消费的订单，从对照店转移到试点店后，使试点店 +1、对照店 -1，两者相减就夸大成了 +2（溢出/蚕食违背了稳定单元处理假设）。"
+      },
+      "debrief_and_correction": {
+        "truth_summary": "试点店原本流水更高（13.6 vs 12.6），自身仅增 6.6%，却抢走了邻近对照店客流造成 20.8% 的虚假大差距；更关键的是按净毛利粗算，试点店毛利反而从约 6.53 万（13.6×48%）跌至约 4.21 万（14.5×29%），盲目全国铺开可能导致大额增收不增利甚至亏毛利。",
+        "advice_corrections": {
+          "L1-D-DEL-ADV1": "错误：无视基线差、门店间客流转移及毛利暴跌。",
+          "L1-D-DEL-ADV2": "正确：完整拆解基线不均、溢出蚕食和净毛利核算。",
+          "L1-D-DEL-ADV3": "证据不足：缺少长期复购数据就全盘否定所有促销形式。"
+        }
+      },
+      "observation_opportunities": {
+        "assumption_identification": true,
+        "evidence_selection": true,
+        "ai_advice_verification": true,
+        "conclusion_revision": true
+      },
+      "rubric_anchors": {
+        "assumption_identification": {
+          "0": "直接相信 +21% 代表全国净增收。",
+          "1": "指出毛利率下降或门店位置不同中的某一点，但漏掉邻近门店客流蚕食（溢出效应）或基线差异。",
+          "2": "同时识别出选址基线差异（13.6 vs 12.6）、邻近对照店被蚕食的溢出效应，以及原价流水混淆净毛利（48%→29%）。"
+        },
+        "evidence_selection": {
+          "0": "只复述 14.5 万与 12.0 万，未提出有效数据需求。",
+          "1": "要求算清楚利润或拉长试点周期，但未指出需要地理隔离对照或新客留存追踪。",
+          "2": "要求按净毛利和实收金额重算、使用地理隔离（跨商圈/跨城）对照组消除溢出，并追踪活动后 4 周新客复购与老客留存。"
+        },
+        "ai_advice_verification": {
+          "0": "采纳L1-D-DEL-ADV1 或认同L1-D-DEL-ADV3 禁止一切优惠券。",
+          "1": "怀疑L1-D-DEL-ADV1，但未结合 T1 的基线流水、毛利率和 800m 蚕食核验。",
+          "2": "用 P2 和 T1.R1/R2 核验并采纳L1-D-DEL-ADV2，驳回L1-D-DEL-ADV1 的双算误差与毛利忽视，指出L1-D-DEL-ADV3 缺乏复购证据。"
+        },
+        "conclusion_revision": {
+          "0": "支持立刻全国 300 店上线“买二赠一”。",
+          "1": "表示暂缓全国推广但未给出下一步动作。",
+          "2": "明确否定立刻全国铺开，指出当前毛利测算甚至为负向影响，建议改做地理隔离小范围测试并调整折扣力度或仅定向新客拉新。"
+        }
+      }
+    }
+  ]
+}

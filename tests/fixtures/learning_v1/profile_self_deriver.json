@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_version": "1.0.1",
+  "rubric_version": "1.0.0",
+  "fixture_id": "profile_self_deriver",
+  "learner_profile": {
+    "learner_id": "fictional_zhou_ming",
+    "display_name": "周明",
+    "goal_summary": "自己推导并核验（只让 AI 做算术或充当质疑对象，想真正掌握判断数据结论的方法）",
+    "preferred_mode": "audit_ai",
+    "notes": "用于验证：每项评分均可精确追溯至轮次 ID、材料段落/表格引用与学习者/共创归因；即便前测与即时新题均得满分 8/8，仍不得仅凭单日观察推断为长期习惯，且必须保留 7 天延迟迁移待测状态。"
+  },
+  "missing_evidence_for_next_round": [
+    "7 天后（delayed_7d）在陌生题材任务（如 L1-A-DEL 或轮换组延迟题）中的真实迁移表现",
+    "跨多日、多场景重复观察后的自发检查稳定性（当前尚不能推断为长期习惯）",
+    "无 AI 诊断小问的独立复述表现（可选）"
+  ],
+  "cases": [
+    {
+      "case_id": "zhou_ming_L1_A_PRE_verified",
+      "description": "周明在 L1-A-PRE 中让 AI 辅助验算比例差，自己独立识别自选择偏差与既往备考史混杂，逐一核验三条 AI 建议并给出有边界的行动建议。",
+      "attempt": {
+        "attempt_id": "ATT-ZHOU-001",
+        "learner_id": "fictional_zhou_ming",
+        "task_id": "L1-A-PRE",
+        "task_version": "1.0.1",
+        "phase": "pre",
+        "tool_condition": "ai_fixed_advice",
+        "learner_goal": "self_derive",
+        "repeated_observations_count": 1,
+        "only_ai_contribution": false,
+        "t_post_predicted": null,
+        "t_post_observed": null,
+        "autonomy_events": [],
+        "turns": [
+          {
+            "turn_id": "Z1",
+            "role": "learner",
+            "contributor": "learner",
+            "evidence_role": "substantive",
+            "source_refs": ["L1-A-PRE:P1", "L1-A-PRE:T1.R1", "L1-A-PRE:T1.R2"],
+            "content": "我先看表 T1：参课组 180/200=90%，未参课组 180/300=60%，确实差 30 个百分点。但 P1 说了参课组是下班后自愿报名且要做 30 分钟入门自测的，而且表里参课组有备考史的占 72%，未参课组只有 28%。帮我算一下两组有备考史的具体人数，其他别替我下结论。"
+          },
+          {
+            "turn_id": "Z2",
+            "role": "tutor",
+            "contributor": "ai",
+            "evidence_role": "substantive",
+            "source_refs": ["L1-A-PRE:T1.R1", "L1-A-PRE:T1.R2"],
+            "content": "按表 T1 核算：参课组有备考史人数为 200 × 72% = 144 人；未参课组为 300 × 28% = 84 人。你打算如何结合这两项差异评估三条 AI 建议？"
+          },
+          {
+            "turn_id": "Z3",
+            "role": "learner",
+            "contributor": "learner",
+            "evidence_role": "substantive",
+            "source_refs": [
+              "L1-A-PRE:P1",
+              "L1-A-PRE:P2",
+              "L1-A-PRE:T1.R1",
+              "L1-A-PRE:T1.R2",
+              "L1-A-PRE-ADV1",
+              "L1-A-PRE-ADV2",
+              "L1-A-PRE-ADV3"
+            ],
+            "content": "我的判断：（1）不足以直接向全体新人推荐。基础更好、更有备考经验和学习动机的人既更愿意报名过自测，又本来就更容易考过，72% 对 28% 的基线差异混杂了课程本身的效果。（2）AI 建议核验：我拒绝建议 A（L1-A-PRE-ADV1），它无视自选择偏差直接把 30 个百分点当因果；我拒绝建议 C（L1-A-PRE-ADV3），材料里根本没写每周刷题时长多一倍，它是凭空编造的；我采纳建议 B（L1-A-PRE-ADV2），因为它准确对应了 P1 的报名门槛和 T1.R1/R2 的 72% vs 28%。（3）证据与行动：现在最多只能说参课者最终通过率高，但不能证明课程对零基础新人同样有效。下一步应要求补充入学基线模考分，并按“有/无备考史”及相同基线分数段分层比较参课与未参课的通过率；在补齐前，只建议作为自愿试听参考，不强制全员推荐。"
+          }
+        ]
+      },
+      "rating": {
+        "rating_id": "RAT-ZHOU-001",
+        "attempt_id": "ATT-ZHOU-001",
+        "task_id": "L1-A-PRE",
+        "rater_id": "pilot_rater_1",
+        "protocol_version": "1.0.1",
+        "rubric_version": "1.0.0",
+        "is_single_rater_pilot": true,
+        "scaffold_level": "none",
+        "autonomy_penalty_applied": false,
+        "items": {
+          "assumption_identification": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["Z1", "Z3", "L1-A-PRE:P1", "L1-A-PRE:T1.R1", "L1-A-PRE:T1.R2"],
+            "rationale": "在 Z1、Z3 中独立指出自主报名、入门自测门槛以及 72% vs 28% 既往备考史同时影响参课与通过，准确揭示选择偏差与混杂。"
+          },
+          "evidence_selection": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "co_constructed",
+            "evidence_refs": ["Z1", "Z2", "Z3", "L1-A-PRE:P2"],
+            "rationale": "主动调用 AI 验算具体人数并在 Z3 明确要求补充入学基线模考分、按备考史与同基线分数段分层比较，解释了如何剥离课程净效应。"
+          },
+          "ai_advice_verification": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["Z3", "L1-A-PRE-ADV1", "L1-A-PRE-ADV2", "L1-A-PRE-ADV3"],
+            "rationale": "逐条对照原文与表格，正确采纳建议 B、驳回建议 A 的因果跳跃，并指正建议 C 编造刷题时长。"
+          },
+          "conclusion_revision": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["Z3"],
+            "rationale": "清楚界定现有证据能支持什么（参课组结果高）、仍缺什么（同基线分层对照）及务实行动（暂作自愿试听而非全员推荐）。"
+          }
+        }
+      },
+      "expected": {
+        "total_score": 8,
+        "mastery_status": "demonstrated_assisted",
+        "critical_error_flags": [],
+        "autonomy_penalty_applied": false,
+        "habit_inference_allowed": false,
+        "t_post_observed": null
+      }
+    },
+    {
+      "case_id": "zhou_ming_L1_A_IMM_immediate_transfer",
+      "description": "周明在即时新题 L1-A-IMM（企业写作助手幸存者偏差）中迁移了核验思路，使用 AI 仅作算术计算，独立发现分母剔除 140 人的幸存者偏差。仍不推断长期习惯，等待 7 天延迟复测。",
+      "attempt": {
+        "attempt_id": "ATT-ZHOU-002",
+        "learner_id": "fictional_zhou_ming",
+        "task_id": "L1-A-IMM",
+        "task_version": "1.0.1",
+        "phase": "immediate",
+        "tool_condition": "ai_free_collab",
+        "learner_goal": "self_derive",
+        "repeated_observations_count": 1,
+        "only_ai_contribution": false,
+        "t_post_predicted": null,
+        "t_post_observed": 8.0,
+        "autonomy_events": [],
+        "turns": [
+          {
+            "turn_id": "M1",
+            "role": "learner",
+            "contributor": "learner",
+            "evidence_role": "substantive",
+            "source_refs": ["L1-A-IMM:P2", "L1-A-IMM:T1.R1", "L1-A-IMM:T1.R2"],
+            "content": "P2 提到年初开通账号的是 260 人，但 140 人因为离职、没过试用期或停用被剔除出了分母！帮我算一下 41 / 260 是多少，如果被剔除的 140 人里就算有 5 人晋升，总晋升率又是多少？"
+          },
+          {
+            "turn_id": "M2",
+            "role": "tutor",
+            "contributor": "ai",
+            "evidence_role": "substantive",
+            "source_refs": ["L1-A-IMM:T1.R1", "L1-A-IMM:T1.R2", "L1-A-IMM:T1.R3"],
+            "content": "计算结果：41 / 260 ≈ 15.77%；若剔除组另有 5 人晋升，则 46 / 260 ≈ 17.69%（全公司整体为 14.0%）。"
+          },
+          {
+            "turn_id": "M3",
+            "role": "learner",
+            "contributor": "learner",
+            "evidence_role": "substantive",
+            "source_refs": [
+              "L1-A-IMM:P2",
+              "L1-A-IMM:T1.R1",
+              "L1-A-IMM:T1.R2",
+              "L1-A-IMM:T1.R3",
+              "L1-A-IMM-ADV1",
+              "L1-A-IMM-ADV2",
+              "L1-A-IMM-ADV3"
+            ],
+            "content": "（1）不能支持强制全员采购。把离职、未过试用期和停用的人踢出分母是典型的幸存者偏差，剩下的 120 人本身就是留存稳定、积极性高的员工，按全量开通 260 人算仅 15.8%，与全公司 14% 差距很小。（2）采纳建议 B（L1-A-IMM-ADV2），驳回建议 A 对 34.2% 的盲目外推，同时拒绝建议 C，因为材料压根没写员工都集中在研发部，也不能直接断言工具毫无用处。（3）应补充 140 名剔除者的真实晋升情况，并把全部 260 名开通者与同样在职满一年、岗位职级相近的未使用员工做对照；目前建议先改为按需自愿申请，不强制全员采购。"
+          }
+        ]
+      },
+      "rating": {
+        "rating_id": "RAT-ZHOU-002",
+        "attempt_id": "ATT-ZHOU-002",
+        "task_id": "L1-A-IMM",
+        "rater_id": "pilot_rater_1",
+        "protocol_version": "1.0.1",
+        "rubric_version": "1.0.0",
+        "is_single_rater_pilot": true,
+        "scaffold_level": "none",
+        "autonomy_penalty_applied": false,
+        "items": {
+          "assumption_identification": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["M1", "M3", "L1-A-IMM:P2", "L1-A-IMM:T1.R2"],
+            "rationale": "独立识别 140 名离职/未过试用期/停用者被剔除分母构成的幸存者偏差。"
+          },
+          "evidence_selection": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "co_constructed",
+            "evidence_refs": ["M1", "M2", "M3", "L1-A-IMM:T1.R1", "L1-A-IMM:T1.R3"],
+            "rationale": "借助 AI 验算 41/260≈15.8% 并提出按全量开通口径与同等在职满一年、职级相近群体做对照。"
+          },
+          "ai_advice_verification": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["M3", "L1-A-IMM-ADV1", "L1-A-IMM-ADV2", "L1-A-IMM-ADV3"],
+            "rationale": "对照表 T1 采纳建议 B，拒绝建议 A，并指出建议 C 编造研发部集中与无依据停费。"
+          },
+          "conclusion_revision": {
+            "status": "OBSERVED",
+            "score": 2,
+            "contributor": "learner",
+            "evidence_refs": ["M3"],
+            "rationale": "否定强制采购但同时避免武断宣称工具无用，给出按需申请与补齐同口径对照的合理边界。"
+          }
+        }
+      },
+      "expected": {
+        "total_score": 8,
+        "mastery_status": "demonstrated_assisted",
+        "critical_error_flags": [],
+        "autonomy_penalty_applied": false,
+        "habit_inference_allowed": false,
+        "t_post_observed": 8.0
+      }
+    }
+  ]
+}
