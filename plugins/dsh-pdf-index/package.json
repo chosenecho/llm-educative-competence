@@ -1,0 +1,1 @@
+{"name":"dsh-pdf-index","version":"0.1.0","type":"module","private":true,"exports":{".":"./index.mjs","./package.json":"./package.json"},"dsh":{"bundle":{"patch":"./cordis.patch.yml"}}}
