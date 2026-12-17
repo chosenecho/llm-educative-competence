@@ -316,12 +316,13 @@ window.__ModuleLoader__.load({
           check()
           if(show) {
             try {sessionStorage.removeItem('writing-hidden:'+sessionId)} catch {}
-            show()
-            for(let i=0;i<30 && !view?.visible();i++) await new Promise(resolve=>setTimeout(resolve,40))
-            check()
-            await new Promise(resolve=>setTimeout(resolve,60))
-            check()
-            if(!view?.visible() || !view.reveal(state)) throw Error('未确认展示，勿重复写入')
+            await show()
+            for(let i=0;i<100;i++) {
+              check()
+              if(view?.visible() && view.reveal(state))break
+              if(i===99)throw Error('未确认展示，请用 open 查看原文件，勿重复写入')
+              await new Promise(resolve=>setTimeout(resolve,40))
+            }
           }
           return {...result(),success:true,documentTarget:full,...describe(focus)}
         } catch(e) {return {...result(),success:false,error:e.message}}
@@ -344,7 +345,7 @@ window.__ModuleLoader__.load({
         let path
         try {if(sessionStorage.getItem('writing-hidden:'+sessionId))return;path=sessionStorage.getItem('writing:'+sessionId)} catch {}
         if(!path) path=(await call('last').catch(()=>({}))).path
-        if(path && !state.path && !state.busy) return open('read',path)
+        if(path && !state.path && !state.busy) return open('read',path,'',false)
       }
       const model={restore,refresh,recoverStash,discardStash,flushStash,close(){epoch++;focus=null;try{sessionStorage.setItem('writing-hidden:'+sessionId,'1')}catch{};flushStash();set({mark:null});void save()},call,run,quote,open,save,
         manual,select,set,bind(v){view=v},epoch:()=>epoch,
@@ -433,6 +434,27 @@ window.__ModuleLoader__.load({
         h('div',{ref:parent,style:{height:'100%'}}),
         s.selected&&h(QuoteAction,{anchor:tip,disabled:s.busy||s.composing,
           onClick:()=>api.current.quote(inputActions)}))
+    }
+    function DraftList({model,busy}) {
+      const [paths,setPaths]=useState(null)
+      useEffect(()=>{
+        let active=true
+        model.call('list').then(result=>{
+          if(active) setPaths(result.paths)
+        },()=>{if(active) setPaths(false)})
+        return ()=>{active=false}
+      },[model])
+      if(paths===null) return h('p',{role:'status'},'正在查找文稿…')
+      if(!paths) return h('p',{role:'alert'},'无法列出文稿，请检查工作区和读取权限。')
+      if(!paths.length) return null
+      return h('section',{className:'kw-drafts'},
+        h('h3',null,'工作区文稿'),
+        h('div',null,paths.map(path=>{
+          const split=path.lastIndexOf('/')+1
+          return h('button',{key:path,type:'button',title:path,disabled:busy,
+            onClick:()=>void model.open('read',path)},
+            h('span',null,path.slice(split)),split>0&&h('small',null,path.slice(0,split)))
+        })))
     }
     function Body({sessionId,inputActions}) {
       const m=editor(sessionId)
@@ -533,6 +555,12 @@ window.__ModuleLoader__.load({
 .kw-pane{display:flex;flex-direction:column;height:100%;padding:10px 16px;gap:8px;box-sizing:border-box;overflow:auto;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-base)}
 .kw-pane footer{overflow-wrap:anywhere}.kw-pane footer button{padding:5px 10px}
 .kw-start label{display:block;text-align:left;font-size:13px;font-weight:500}
+.kw-drafts{text-align:left;margin-bottom:18px}
+.kw-drafts h3{margin:0 0 6px;font-size:13px;font-weight:500}
+.kw-drafts>div{max-height:180px;overflow:auto}
+.kw-drafts button{display:flex;width:100%;min-height:36px;padding:6px 10px;align-items:center;justify-content:space-between;gap:12px}
+.kw-drafts :is(span,small){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kw-drafts small{max-width:45%;color:var(--dsw-alias-label-secondary);font-size:12px}
 .kw-start input{margin-top:7px;font-size:14px}.kw-start input::placeholder{color:var(--dsw-alias-label-tertiary)}
 .kw-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .kw-pane .kw-actions button{flex:1 1 104px;min-height:38px;border:1px solid var(--dsw-alias-border-l2)}
@@ -574,6 +602,7 @@ window.__ModuleLoader__.load({
           h('div',{className:'kw-start'},
             h(icon,{size:34}),h('h2',null,'开始写作'),
             h('p',null,'告诉 AI 你想写什么。'),
+            h(DraftList,{key:sessionId,model:m,busy:s.busy}),
             h('label',null,'工作区路径',h('input',{value:initialPath,onChange:e=>setInitialPath(e.target.value),placeholder:'例如 初稿.md','aria-label':'文稿路径','aria-invalid':!!s.error,'aria-describedby':s.error?'kw-error-'+sessionId:undefined})),
             s.error&&h('p',{id:'kw-error-'+sessionId,role:'alert',style:{color:'var(--dsw-alias-state-error-primary)',textAlign:'left',fontSize:13}},s.status),
             h('div',{className:'kw-actions'},
@@ -616,7 +645,7 @@ window.__ModuleLoader__.load({
           async function poll() {
             try {
               const {id,args}=await m.call('poll')
-              if(id) {
+              if(id && !stopped && (await m.call('claim',{id})).claimed) {
                 const result=stopped?{success:false,error:'当前会话已切换'}:await m.run(args,()=>show(sessionId),expected,async()=>{
                   if(stopped)throw Error('当前会话已切换')
                   for(const tab of ctx.sidebarRight.tabsIn(sessionId).filter(t=>t.kind===kind)) {
@@ -625,9 +654,16 @@ window.__ModuleLoader__.load({
                   }
                   if(ctx.sidebarRight.tabsIn(sessionId).some(t=>t.kind===kind))throw Error('写作视图尚未关闭')
                 })
-                await m.call('ack',{id,result})
+                // Retry only the acknowledgement. Never repeat the edit.
+                for(let attempt=0;attempt<3;attempt++) {
+                  try {await m.call('ack',{id,result});break}
+                  catch(e) {
+                    if(attempt===2)throw e
+                    await new Promise(resolve=>setTimeout(resolve,300))
+                  }
+                }
               }
-            } catch {} finally {if(!stopped) timer=setTimeout(poll,850)}
+            } catch(e) {console.warn('[dsh-writing] 编辑器通信失败',e.name)} finally {if(!stopped) timer=setTimeout(poll,850)}
           }
           timer=setTimeout(poll,500)
           return ()=>{stopped=true;clearTimeout(timer)}
