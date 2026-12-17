@@ -224,6 +224,8 @@ def verify(page, root, out, report):
         data = r.request.post_data_json
         if data['action'] == 'poll' and jobs:
             r.fulfill(json=jobs.pop(0))
+        elif data['action'] == 'claim' and data['id'].startswith('fixture-'):
+            r.fulfill(json={'claimed': True})
         elif data['action'] == 'ack' and data['id'].startswith('fixture-'):
             results[data['id']] = data['result']
             r.fulfill(json={'ok': True})
@@ -243,7 +245,7 @@ def verify(page, root, out, report):
     state=job('state')
     parts=[dict(type='circle',x=360,y=480,r=120,fill='#8fce53',stroke='#166434')]
     parts += [dict(type='path',d=f'M360 362 Q{x} 480 360 598',stroke='#166434',strokeWidth=12) for x in (240,480)]
-    require(job('replace',version=state['version'],id=rect.get_attribute('data-id'),objects=parts)['success'])
+    require(job('replace',turn=state['snapshot'],id=rect.get_attribute('data-id'),objects=parts)['success'])
     group=svg.locator('[data-id^="dshg-"]')
     expect(group).to_have_count(3)
     def positions():

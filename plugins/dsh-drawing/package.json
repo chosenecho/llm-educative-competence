@@ -1,5 +1,6 @@
 {
-  "name":"dsh-drawing","version":"0.1.0","type":"module","private":true,"scripts":{"build":"esbuild client.js --bundle --outfile=bundle.js","test":"node --test *.test.mjs"},"devDependencies":{"esbuild":"0.27.2"},
+  "icon": "./icons/icon.png",
+  "name":"dsh-drawing","version":"0.2.0","type":"module","private":true,"scripts":{"build":"esbuild client.js --bundle --outfile=bundle.js","test":"node --test *.test.mjs"},"devDependencies":{"esbuild":"0.27.2"},
   "exports":{".":"./index.mjs","./client":"./bundle.js","./package.json":"./package.json"},
   "dsh":{"client":{"platform":"web","immediately":true,"inject":["@deepseek-ai/dsh-client-ui-sidebar-right","@deepseek-ai/dsh-client-ui-conversation"]},"bundle":{"patch":"./cordis.patch.yml"}}
 }

@@ -115,6 +115,17 @@
 
   // state.mjs
   var token = () => crypto.randomUUID();
+  async function deliverDrawingJob(call, id, execute) {
+    const owner = { id, token: token() };
+    if (!(await call("claim", owner)).claimed) return;
+    let result;
+    try {
+      result = await execute();
+    } catch (e) {
+      result = { error: e.message };
+    }
+    await call("ack", { ...owner, result });
+  }
   var filename = (path) => path.split(/[\\/]/).pop();
   var maxRecent = 12;
   var maxThumbnail = 24 * 1024;
@@ -156,6 +167,13 @@
   function makeObject({ groupId: ignored, ...props }, groupId) {
     const base = { stroke: "#222222", fill: "none", strokeWidth: 4, ...props };
     return groupId ? { ...base, groupId, id: "dshg-" + groupId + "-" + compactId() } : { ...base, id: token() };
+  }
+  function checkFields(values, type, creating) {
+    const fields = { circle: ["x", "y", "r"], rect: ["x", "y", "width", "height", "rx"], line: ["x", "y", "x2", "y2"], path: ["d"], text: ["x", "y", "text", "fontSize"] };
+    if (!Object.hasOwn(fields, type)) throw Error("\u56FE\u5F62\u7C7B\u578B\u65E0\u6548");
+    const allowed = [...fields[type], "stroke", "fill", "strokeWidth", "tx", "ty"];
+    if (creating) allowed.push("type");
+    for (const key of Object.keys(values)) if (!allowed.includes(key)) throw Error("\u4E0D\u652F\u6301\u5C5E\u6027 " + key);
   }
   function patch(o, { id, groupId, ...changes }) {
     return { ...o, ...changes };
@@ -226,8 +244,8 @@
         set({ storageError: "\u672C\u5730\u8349\u7A3F\u4FDD\u5B58\u5931\u8D25\uFF0C\u4FEE\u6539\u4ECD\u4FDD\u7559\u5728\u5F53\u524D\u9875\u9762\uFF0C\u8BF7\u4FDD\u5B58\u5230\u5DE5\u4F5C\u533A" });
       }
     }
-    function remember(path, snapshot) {
-      const item = { path, name: filename(path), thumbnail: thumbnail(snapshot) };
+    function remember(path, snapshot2) {
+      const item = { path, name: filename(path), thumbnail: thumbnail(snapshot2) };
       set({ recent: [item, ...s.recent.filter((r) => r.path !== path)].slice(0, maxRecent) });
       stash();
     }
@@ -304,20 +322,20 @@
       return serial(async () => {
         if (!active() || generation !== requestGeneration || requestPath !== s.path) throw Error("\u4F5C\u54C1\u6216\u89C6\u56FE\u5DF2\u5207\u6362\uFF0C\u4FDD\u5B58\u5DF2\u53D6\u6D88");
         if (expectedRevision !== void 0 && s.revision !== expectedRevision) throw Error("\u753B\u5E03\u5DF2\u53D8\u5316\uFF0C\u4FDD\u5B58\u5DF2\u53D6\u6D88");
-        const snapshot = doc, version = path === s.path ? s.fileVersion : "";
+        const snapshot2 = doc, version = path === s.path ? s.fileVersion : "";
         set({ busy: true, status: "\u6B63\u5728\u4FDD\u5B58\u2026" });
         try {
-          const out = await call("save", { path, document: snapshot, version });
+          const out = await call("save", { path, document: snapshot2, version });
           set({
             path,
             input: path,
             displayName: filename(path),
             fileVersion: out.version,
-            dirty: snapshot !== doc,
-            status: snapshot === doc ? "\u5DF2\u4FDD\u5B58\u5230\u5DE5\u4F5C\u533A" : "\u6709\u65B0\u4FEE\u6539\u672A\u4FDD\u5B58"
+            dirty: snapshot2 !== doc,
+            status: snapshot2 === doc ? "\u5DF2\u4FDD\u5B58\u5230\u5DE5\u4F5C\u533A" : "\u6709\u65B0\u4FEE\u6539\u672A\u4FDD\u5B58"
           });
           if (manual) restored = false;
-          remember(path, snapshot);
+          remember(path, snapshot2);
           await view().catch(() => {
           });
           autosave();
@@ -424,48 +442,62 @@
         });
       }
     }
+    function snapshot() {
+      return { generation, revision: s.revision, visible: s.visible, target: s.path || s.displayName };
+    }
     async function view() {
-      await call("view", { path: s.path, version: s.fileVersion, visible: s.visible, revision: s.revision, generation });
+      await call("view", { path: s.path, version: s.fileVersion, ...snapshot() });
     }
     function edit(a) {
       const objects = [...doc.objects], index = objects.findIndex((o) => o.id === a.id), old = objects[index];
-      if (a.action !== "add" && !old) throw Error("\u5BF9\u8C61\u5DF2\u4E0D\u5B58\u5728\uFF0C\u8BF7\u91CD\u65B0\u8BFB\u53D6 state");
+      if (a.action !== "draw" && !old) throw Object.assign(Error("\u627E\u4E0D\u5230\u76EE\u6807\u56FE\u5F62"), { code: "TARGET_NOT_FOUND" });
       let changedIds = [a.id], object;
       switch (a.action) {
-        case "add":
         case "duplicate":
-          object = makeObject(a.action === "add" ? a.object : { ...old, ...a.changes });
+          object = makeObject(old);
           objects.push(object);
           changedIds = [object.id];
           break;
+        case "draw":
         case "replace": {
-          if (!Array.isArray(a.objects) || !a.objects.length) throw Error("\u7F3A\u5C11\u5BF9\u8C61");
-          const group = a.objects.length > 1 ? compactId() : old.groupId;
-          const parts = a.objects.map((o) => makeObject(o, group));
-          objects.splice(index, 1, ...parts);
+          if (!Array.isArray(a.objects) || !a.objects.length) throw Error("\u7F3A\u5C11\u56FE\u5F62");
+          const group = old ? a.objects.length > 1 ? compactId() : old.groupId : void 0;
+          const parts = a.objects.map((o, i) => {
+            try {
+              checkFields(o, o?.type, true);
+              const part = makeObject(o, group);
+              validateDocument({ ...doc, objects: [part] });
+              return part;
+            } catch (e) {
+              throw Object.assign(Error("\u7B2C " + (i + 1) + " \u4E2A\u56FE\u5F62\uFF1A" + e.message), { code: "INVALID_OBJECT" });
+            }
+          });
+          if (old) objects.splice(index, 1, ...parts);
+          else objects.push(...parts);
           changedIds = parts.map((o) => o.id);
           break;
         }
         case "update":
+          checkFields(a.changes, old.type, false);
           objects[index] = patch(old, a.changes);
           break;
         case "remove":
           objects.splice(index, 1);
           break;
         case "reorder":
-          if (!Number.isInteger(a.to)) throw Error("\u56FE\u5C42\u4F4D\u7F6E\u65E0\u6548");
+          if (!Number.isInteger(a.to) || a.to < 0 || a.to >= objects.length) throw Error("\u56FE\u5C42\u4F4D\u7F6E\u65E0\u6548");
           objects.splice(index, 1);
-          objects.splice(Math.max(0, a.to), 0, old);
+          objects.splice(a.to, 0, old);
           break;
         default:
           throw Error("\u672A\u77E5\u7ED8\u753B\u64CD\u4F5C");
       }
       commit({ ...doc, objects });
-      return object ? { id: object.id, object, changedIds } : { objects, changed: a.id, changedIds };
+      return { changedIds };
     }
     async function execute(a, ctx, active) {
-      if (!active() || ctx.path !== void 0 && ctx.path !== s.path || ctx.visible !== void 0 && ctx.visible !== s.visible || ctx.generation !== void 0 && ctx.generation !== generation || ctx.revision !== void 0 && ctx.revision !== s.revision)
-        throw Error("\u4F5C\u54C1\u6216\u89C6\u56FE\u5DF2\u5207\u6362\uFF0C\u8BF7\u91CD\u65B0\u8BFB\u53D6 state");
+      if (!active() || ctx.target !== void 0 && ctx.target !== (s.path || s.displayName) || ctx.path !== void 0 && ctx.path !== s.path || ctx.visible !== void 0 && ctx.visible !== s.visible || ctx.generation !== void 0 && ctx.generation !== generation || ctx.revision !== void 0 && ctx.revision !== s.revision)
+        throw Object.assign(Error("\u753B\u5E03\u6216\u89C6\u56FE\u5DF2\u53D8\u5316\uFF0C\u672C\u6B21\u64CD\u4F5C\u5DF2\u505C\u6B62"), { code: "CANVAS_CHANGED" });
       if (a.action === "open") {
         if (!await open(a.path, active)) throw Error("\u6253\u5F00\u5DF2\u53D6\u6D88");
         visibility(true);
@@ -475,7 +507,6 @@
         if (a.action === "state") visibility(true);
         return { path: s.path, displayName: s.displayName, visible: s.visible, dirty: s.dirty, selected: s.selected, document: doc };
       }
-      if (a.action !== "close" && a.version !== s.revision) throw Error("\u753B\u5E03\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u8BFB\u53D6 state");
       if (a.action === "save" || a.action === "close") {
         const before = generation, revision = s.revision;
         if (a.action === "save" || s.dirty) await save(a.action === "save" ? a.path : s.path, true, revision, active);
@@ -488,25 +519,29 @@
         return { visible: false };
       }
       if (a.action === "undo" || a.action === "redo") {
+        if (a.action === "undo" ? !s.canUndo : !s.canRedo) throw Error("\u6CA1\u6709\u53EF\u64A4\u9500\u6216\u91CD\u505A\u7684\u64CD\u4F5C");
         const previous = doc.objects;
         if (a.action === "undo") undo();
         else redo();
         const changedIds = doc.objects.filter((o, i) => o !== previous[i]).map((o) => o.id);
         return { document: doc, changedIds };
       }
-      return edit(a);
+      const result = edit(a);
+      if (a.action === "draw") visibility(true);
+      return result;
     }
     async function run(job, active = () => true) {
       if (s.aiStatus === "busy") return { error: "\u753B\u5E03\u6B63\u5728\u5904\u7406\u53E6\u4E00\u9879\u64CD\u4F5C" };
       set({ aiStatus: "busy", aiNotice: "AI \u6B63\u5728\u5904\u7406\u753B\u5E03\u64CD\u4F5C", changedIds: [] });
       try {
-        const data = await execute(job.args, job.context ?? job.turn ?? {}, active);
+        if (!["state", "read"].includes(job.args.action) && (!job.turn?.generation || !Number.isSafeInteger(job.turn.revision))) throw Error("\u7F3A\u5C11\u753B\u5E03\u72B6\u6001");
+        const data = await execute(job.args, job.turn ?? {}, active);
         const changedIds = data.changedIds ?? [];
         set({ aiStatus: "done", aiNotice: changedIds.length ? "AI \u5DF2\u5904\u7406 " + changedIds.length + " \u4E2A\u5BF9\u8C61" : "AI \u64CD\u4F5C\u5DF2\u5B8C\u6210", changedIds });
-        return { success: true, version: s.revision, generation, ...data };
+        return { success: true, snapshot: snapshot(), ...data };
       } catch (e) {
         set({ aiStatus: "error", aiNotice: e.message, changedIds: [] });
-        return { error: e.message };
+        return { error: e.message, code: e.code };
       }
     }
     const api = {
@@ -527,6 +562,7 @@
       newDocument,
       open,
       view,
+      snapshot,
       run,
       visibility,
       selectionIds,
@@ -1036,10 +1072,10 @@
           async function poll() {
             try {
               const j = await m.call("poll");
-              if (j.id) {
+              if (j.id && !stop) await deliverDrawingJob(m.call, j.id, async () => {
                 let result = stop ? { error: "\u4F1A\u8BDD\u5DF2\u5207\u6362" } : await m.run(j, () => !stop);
                 if (stop) result = { error: "\u4F1A\u8BDD\u5DF2\u5207\u6362" };
-                if (result.success && ["state", "open"].includes(j.args.action)) {
+                if (result.success && ["state", "open", "draw"].includes(j.args.action)) {
                   m.visibility(true);
                   show(sessionId);
                 }
@@ -1050,14 +1086,15 @@
                     result = { error: "\u65E0\u6CD5\u6536\u8D77\u753B\u5E03" };
                   }
                 }
-                if (result.success && ["state", "open", "close"].includes(j.args.action)) await m.view();
-                await m.call("ack", { id: j.id, result });
-              }
-            } catch {
+                return result;
+              });
+            } catch (e) {
+              if (!stop) m.set({ aiStatus: "error", aiNotice: e.message });
             } finally {
               if (!stop) timer = setTimeout(poll, 700);
             }
           }
+          void m.view().catch((e) => m.set({ aiStatus: "error", aiNotice: e.message }));
           void poll();
           return () => {
             stop = true;

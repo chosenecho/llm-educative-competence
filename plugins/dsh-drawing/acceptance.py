@@ -17,6 +17,8 @@ def verify(page):
         data = r.request.post_data_json
         if data['action'] == 'poll' and jobs:
             r.fulfill(json=jobs.pop(0))
+        elif data['action'] == 'claim' and data['id'].startswith('fixture-'):
+            r.fulfill(json={'claimed': True})
         elif data['action'] == 'ack' and data['id'].startswith('fixture-'):
             results[data['id']] = data['result']
             r.fulfill(json={'ok': True})
@@ -85,7 +87,7 @@ def verify(page):
     x,y = circle['x']+circle['tx'],circle['y']+circle['ty']
     objects = [dict(type='circle',x=x,y=y,r=130,fill='#8fce53',stroke='#166434')]
     objects += [dict(type='path', d=f'M{x} {y-128} Q{x+i} {y} {x} {y+128}',stroke='#166434',strokeWidth=14) for i in (-200,-85,85,200)]
-    args = dict(version=state['version'],id=circle['id'],objects=objects)
+    args = dict(turn=state['snapshot'],id=circle['id'],objects=objects)
     assert job('replace',**args)['success']
     expect(paths).to_have_count(6)
     assert 'error' in job('replace',**args)
@@ -100,8 +102,8 @@ def verify(page):
     recent.select_option(value=state['path'])
     page.wait_for_timeout(500)
     now = job('state')
-    assert now['generation'] != state['generation'] and not now['dirty']
-    assert 'error' in job('remove', turn=state, version=now['version'], id=now['document']['objects'][0]['id'])
+    assert now['snapshot']['generation'] != state['snapshot']['generation'] and not now['dirty']
+    assert 'error' in job('remove', turn=state['snapshot'], id=now['document']['objects'][0]['id'])
     expect(paths).to_have_count(6)
     for ext in ['svg','png']:
         with page.expect_download() as info:
@@ -118,15 +120,15 @@ def verify(page):
     expect(paths).to_have_count(6)
     expect(circles).to_have_attribute('fill','#8fce53')
     now = job('state')
-    assert job('save', version=now['version'])['success']
+    assert job('save', turn=now['snapshot'])['success']
     now = job('state')
-    assert job('undo', version=now['version'])['success']
+    assert job('undo', turn=now['snapshot'])['success']
     now = job('state')
-    assert job('redo', version=now['version'])['success']
+    assert job('redo', turn=now['snapshot'])['success']
     now = job('state')
-    assert job('close')['success']
+    assert job('close',turn=now['snapshot'])['success']
     expect(svg).not_to_be_visible()
-    assert 'error' in job('remove', turn=now, version=now['version'], id=now['document']['objects'][0]['id'])
+    assert 'error' in job('remove', turn=now['snapshot'], id=now['document']['objects'][0]['id'])
     expect(svg).not_to_be_visible()
     click('绘画')
     expect(paths).to_have_count(6)

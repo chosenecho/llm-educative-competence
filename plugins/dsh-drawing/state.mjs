@@ -1,6 +1,15 @@
 import {createDocument, validateDocument, toSVG, fromSVG} from './model.mjs'
 
 const token=()=>crypto.randomUUID()
+
+// Claim once. An unknown delivery outcome must never replay the edit.
+export async function deliverDrawingJob(call,id,execute){
+  const owner={id,token:token()}
+  if(!(await call('claim',owner)).claimed)return
+  let result
+  try{result=await execute()}catch(e){result={error:e.message}}
+  await call('ack',{...owner,result})
+}
 const filename=path=>path.split(/[\\/]/).pop()
 const maxRecent=12, maxThumbnail=24*1024
 function defaultName(){
@@ -42,6 +51,13 @@ function restoreGroups(document){
 function makeObject({groupId:ignored,...props},groupId){
   const base={stroke:'#222222',fill:'none',strokeWidth:4,...props}
   return groupId?{...base,groupId,id:'dshg-'+groupId+'-'+compactId()}:{...base,id:token()}
+}
+function checkFields(values,type,creating){
+  const fields={circle:['x','y','r'],rect:['x','y','width','height','rx'],line:['x','y','x2','y2'],path:['d'],text:['x','y','text','fontSize']}
+  if(!Object.hasOwn(fields,type))throw Error('图形类型无效')
+  const allowed=[...fields[type],'stroke','fill','strokeWidth','tx','ty']
+  if(creating)allowed.push('type')
+  for(const key of Object.keys(values))if(!allowed.includes(key))throw Error('不支持属性 '+key)
 }
 function patch(o,{id,groupId,...changes}){return {...o,...changes}}
 
@@ -211,42 +227,51 @@ export function createDrawingModel(sid){
   function visibility(visible){
     if(s.visible!==visible){generation=token();set({visible});stash();void view().catch(()=>{})}
   }
-  async function view(){await call('view',{path:s.path,version:s.fileVersion,visible:s.visible,revision:s.revision,generation})}
+  function snapshot(){return {generation,revision:s.revision,visible:s.visible,target:s.path||s.displayName}}
+  async function view(){await call('view',{path:s.path,version:s.fileVersion,...snapshot()})}
   function edit(a){
     const objects=[...doc.objects], index=objects.findIndex(o=>o.id===a.id), old=objects[index]
-    if(a.action!=='add'&&!old)throw Error('对象已不存在，请重新读取 state')
+    if(a.action!=='draw'&&!old)throw Object.assign(Error('找不到目标图形'),{code:'TARGET_NOT_FOUND'})
     let changedIds=[a.id], object
     switch(a.action){
-      case 'add':
       case 'duplicate':
-        object=makeObject(a.action==='add'?a.object:{...old,...a.changes})
+        object=makeObject(old)
         objects.push(object)
         changedIds=[object.id]
         break
+      case 'draw':
       case 'replace':{
-        if(!Array.isArray(a.objects)||!a.objects.length)throw Error('缺少对象')
-        const group=a.objects.length>1?compactId():old.groupId
-        const parts=a.objects.map(o=>makeObject(o,group))
-        objects.splice(index,1,...parts)
+        if(!Array.isArray(a.objects)||!a.objects.length)throw Error('缺少图形')
+        const group=old?(a.objects.length>1?compactId():old.groupId):undefined
+        const parts=a.objects.map((o,i)=>{
+          try{
+            checkFields(o,o?.type,true)
+            const part=makeObject(o,group)
+            validateDocument({...doc,objects:[part]})
+            return part
+          }catch(e){throw Object.assign(Error('第 '+(i+1)+' 个图形：'+e.message),{code:'INVALID_OBJECT'})}
+        })
+        if(old)objects.splice(index,1,...parts)
+        else objects.push(...parts)
         changedIds=parts.map(o=>o.id)
         break
       }
-      case 'update':objects[index]=patch(old,a.changes);break
+      case 'update':checkFields(a.changes,old.type,false);objects[index]=patch(old,a.changes);break
       case 'remove':objects.splice(index,1);break
       case 'reorder':
-        if(!Number.isInteger(a.to))throw Error('图层位置无效')
+        if(!Number.isInteger(a.to)||a.to<0||a.to>=objects.length)throw Error('图层位置无效')
         objects.splice(index,1)
-        objects.splice(Math.max(0,a.to),0,old)
+        objects.splice(a.to,0,old)
         break
       default:throw Error('未知绘画操作')
     }
     commit({...doc,objects})
-    return object?{id:object.id,object,changedIds}:{objects,changed:a.id,changedIds}
+    return {changedIds}
   }
   async function execute(a,ctx,active){
-    if(!active()||(ctx.path!==undefined&&ctx.path!==s.path)||(ctx.visible!==undefined&&ctx.visible!==s.visible)||
+    if(!active()||(ctx.target!==undefined&&ctx.target!==(s.path||s.displayName))||(ctx.path!==undefined&&ctx.path!==s.path)||(ctx.visible!==undefined&&ctx.visible!==s.visible)||
        (ctx.generation!==undefined&&ctx.generation!==generation)||(ctx.revision!==undefined&&ctx.revision!==s.revision))
-      throw Error('作品或视图已切换，请重新读取 state')
+      throw Object.assign(Error('画布或视图已变化，本次操作已停止'),{code:'CANVAS_CHANGED'})
     if(a.action==='open'){
       if(!await open(a.path,active))throw Error('打开已取消')
       visibility(true)
@@ -256,7 +281,6 @@ export function createDrawingModel(sid){
       if(a.action==='state')visibility(true)
       return {path:s.path,displayName:s.displayName,visible:s.visible,dirty:s.dirty,selected:s.selected,document:doc}
     }
-    if(a.action!=='close'&&a.version!==s.revision)throw Error('画布已变化，请重新读取 state')
     if(a.action==='save'||a.action==='close'){
       const before=generation,revision=s.revision
       if(a.action==='save'||s.dirty)await save(a.action==='save'?a.path:s.path,true,revision,active)
@@ -269,27 +293,31 @@ export function createDrawingModel(sid){
       return {visible:false}
     }
     if(a.action==='undo'||a.action==='redo'){
+      if(a.action==='undo'?!s.canUndo:!s.canRedo)throw Error('没有可撤销或重做的操作')
       const previous=doc.objects
       if(a.action==='undo')undo();else redo()
       const changedIds=doc.objects.filter((o,i)=>o!==previous[i]).map(o=>o.id)
       return {document:doc,changedIds}
     }
-    return edit(a)
+    const result=edit(a)
+    if(a.action==='draw')visibility(true)
+    return result
   }
   async function run(job,active=()=>true){
     if(s.aiStatus==='busy')return {error:'画布正在处理另一项操作'}
     set({aiStatus:'busy',aiNotice:'AI 正在处理画布操作',changedIds:[]})
     try{
-      const data=await execute(job.args,job.context??job.turn??{},active)
+      if(!['state','read'].includes(job.args.action)&&(!job.turn?.generation||!Number.isSafeInteger(job.turn.revision)))throw Error('缺少画布状态')
+      const data=await execute(job.args,job.turn??{},active)
       const changedIds=data.changedIds??[]
       set({aiStatus:'done',aiNotice:changedIds.length?'AI 已处理 '+changedIds.length+' 个对象':'AI 操作已完成',changedIds})
-      return {success:true,version:s.revision,generation,...data}
+      return {success:true,snapshot:snapshot(),...data}
     }catch(e){
       set({aiStatus:'error',aiNotice:e.message,changedIds:[]})
-      return {error:e.message}
+      return {error:e.message,code:e.code}
     }
   }
-  const api={get doc(){return doc},get s(){return s},set,sub,call,commit,undo,redo,save,rename,newDocument,open,view,run,visibility,
+  const api={get doc(){return doc},get s(){return s},set,sub,call,commit,undo,redo,save,rename,newDocument,open,view,snapshot,run,visibility,
     selectionIds,select,transformSelection}
   return api
 }
