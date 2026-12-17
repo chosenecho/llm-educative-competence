@@ -22,3 +22,26 @@ Thumbs.db
 .env.*
 !.env.example
 *.log
+
+# Local browser snapshots and reproducible deployment archives
+.playwright-cli/
+plugins/dsh-pdf-index/deploy.tar
+# Downloaded full-book benchmark inputs remain local
+plugins/dsh-pdf-index/benchmarks/*.pdf
+plugins/dsh-pdf-index/benchmarks/modern-chinese/*.pdf
+plugins/dsh-reading/longbook-demo.pdf
+plugins/dsh-reading/republic-longbook-demo.pdf
+plugins/dsh-reading/pride-prejudice-source.txt
+plugins/dsh-reading/republic-source.txt
+
+# Local browser snapshots, generated plugin outputs, and sample media
+plugins/dsh-pdf-index/reading-scan-demo.pdf
+plugins/dsh-pdf-index/benchmarks/modern-chinese/*.png
+plugins/dsh-pdf-index/benchmarks/modern-chinese/*.txt
+plugins/dsh-pdf-index/benchmarks/modern-chinese/*.json
+plugins/dsh-reading/*.png
+plugins/dsh-reading/reading-image-demo.pdf
+
+plugins/dsh-pdf-index/wheels/
+plugins/dsh-pdf-index/benchmarks/*.png
+plugins/dsh-pdf-index/benchmarks/ocr-page-*.txt
