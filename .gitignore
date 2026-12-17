@@ -45,3 +45,4 @@ plugins/dsh-reading/reading-image-demo.pdf
 plugins/dsh-pdf-index/wheels/
 plugins/dsh-pdf-index/benchmarks/*.png
 plugins/dsh-pdf-index/benchmarks/ocr-page-*.txt
+!plugins/dsh-reading/*.png
