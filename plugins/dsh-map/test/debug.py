@@ -20,5 +20,3 @@ echo '{"name":"map-iso","private":true,"dsh":{"profile":{"bundles":["@deepseek-a
 chown -R ka-dsh:ka-dsh "$root"
 unit=map-ui-$(basename "$root")
 systemd-run --wait --pipe --collect -p RootDirectory=$lab -p BindReadOnlyPaths=/usr -p MountAPIVFS=yes --unit=$unit -p WorkingDirectory=$iso/work -p User=ka-dsh -p RuntimeMaxSec=75 -p TimeoutStopSec=2 /usr/bin/env -i TMPDIR=$iso/work HOME=$iso DSH_HOME=$iso/.dsh DSH_TELEMETRY_MODE=DISABLED PATH=/node/bin:/usr/bin:/bin LANG=C.UTF-8 /node/bin/node /app/node_modules/@deepseek-ai/dsh/lib/bin.js web --no-open --host 127.0.0.1 --port 18967 > "$root/out" 2>&1 &
-
-

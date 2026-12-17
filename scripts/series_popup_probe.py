@@ -25,4 +25,3 @@ with sync_playwright() as p:
    expected=('rgb(44, 44, 46)','rgb(249, 250, 251)') if theme=='Dark' else ('rgb(255, 255, 255)','rgb(15, 17, 21)')
    assert (style['bg'],style['color'])==expected,style
  print(n,'popup theme PASS');b.close()
-

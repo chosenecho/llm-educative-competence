@@ -35,4 +35,3 @@ for n in ['writing','reading','drawing','explore']:
   results[n]['profiles_preserved']=len(before)
  else:assert hashes
 print(json.dumps(results));(SOURCE/'evidence/isolated/lifecycle.json').write_text(json.dumps(results,indent=2))
-

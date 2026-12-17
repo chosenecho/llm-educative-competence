@@ -25,4 +25,3 @@ with sync_playwright() as p:
    assert q.get_by_role('img',name='绘画画布').locator('[data-id]').count()>0
    assert file.read_bytes()==old
  q.screenshot(path='/mnt/d/Compute/ka-review-20261217/evidence/isolated/'+n+'/interaction.png');print(n,'interaction PASS');b.close()
-

@@ -72,4 +72,3 @@ with sync_playwright() as p:
  except Exception as e:
   (O/'failure.txt').write_text(str(e)+'\n'+traceback.format_exc());q.screenshot(path=str(O/'failure.png'));raise
  finally:b.close()
-

@@ -29,5 +29,3 @@ cd "$lab"
 rm -rf -- "$root"
 '''
 subprocess.run(['ssh','pc-gpu','wsl.exe -u root -- bash -s'],input=script.encode(),check=True)
-
-

@@ -26,4 +26,3 @@ try:
  (S/'evidence/isolated/pdf-index/lifecycle.json').write_text(json.dumps({'fresh_venv':True,'remove_reinstall_data_files':len(data),'restarted_query':True,'same_document_id':doc}))
 finally:
  stop('series-review-pdf-index');stop(unit)
-

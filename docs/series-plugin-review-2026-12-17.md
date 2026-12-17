@@ -66,4 +66,3 @@
 复验脚本在 scripts/series_isolated_host.py、series_isolated_probe.py、series_interaction_probe.py、series_tool_probe.py、series_popup_probe.py、series_lifecycle.py、series_pdf_probe.py 和 series_final_validation.py。需先把对应插件源码和脚本同步到测试副本，再在算力机调用。series_tool_probe 的模型作业是合成的，写作还仅在浏览器测试中覆写 running 门控，未改产品 bundle。
 
 仅将远端 evidence/isolated 收回 results/series-review-isolated。该子目录使用合成测试材料，未复制早期含个人记忆的顶层证据。未清理用户已有未提交改动，也未提交或推送仓库。
-

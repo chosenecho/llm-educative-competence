@@ -40,4 +40,3 @@ with sync_playwright() as p:
  assert not errors,errors
  print(json.dumps({'render':True,'manualBookmarks':True,'find':result,'javascriptErrors':errors}))
  b.close()
-

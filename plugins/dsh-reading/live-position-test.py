@@ -43,4 +43,3 @@ with sync_playwright() as p:
   results.append(result);out.write_text(json.dumps({'results':results,'errors':errors},ensure_ascii=False,indent=2),encoding='utf8')
   print(prompt,result["visiblePage"],jobs[before:],flush=True)
  page.screenshot(path='plugins/dsh-reading/live-position-preview.png');b.close()
-

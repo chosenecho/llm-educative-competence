@@ -15,5 +15,3 @@ subprocess.run(['chown','-R','ka-dsh:ka-dsh',str(target)],check=True)
 subprocess.run(['chown','ka-dsh:ka-dsh',str(p),str(root/'work/reading-demo.pdf')],check=True)
 subprocess.run(['systemctl','restart','ka-dsh.service'],check=True)
 print('reading installed')
-
-

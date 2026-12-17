@@ -30,4 +30,3 @@ Python 依赖 PyMuPDF、rapidocr-onnxruntime 和 SQLite FTS5。使用 requiremen
 在仓库根执行 python plugins/dsh-pdf-index/package-deploy.py，再通过 ssh pc-gpu wsl.exe -u root -- python3 /mnt/d/Compute/pdf-index-install.py 安装。停用旧 ka-library 服务，启用 ka-pdf-index，重启隔离宿主 ka-dsh，不改用户 PDF。
 
 本地验证执行 python plugins/dsh-pdf-index/test_service.py 和 node --test plugins/dsh-pdf-index/index.test.mjs。真实模型验收脚本为 live-visual-test.py，需要本机已连接隔离宿主隧道。
-

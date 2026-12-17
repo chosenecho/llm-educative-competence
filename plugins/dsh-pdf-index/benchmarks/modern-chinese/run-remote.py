@@ -19,4 +19,3 @@ for q in ['歷史','历史','語言','语言','中國','中国','Tibetan','殷�
  v,t=call('query',id=id,query=q);result['queries'][q]={'seconds':t,**v}
 result['service']=subprocess.check_output(['systemctl','show','ka-pdf-index','-p','MemoryPeak','-p','MemoryCurrent','-p','CPUUsageNSec']).decode()
 out.write_text(json.dumps(result,ensure_ascii=False,indent=2));print('COMPLETE',result['elapsedSeconds'],flush=True)
-

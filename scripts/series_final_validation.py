@@ -10,4 +10,3 @@ for i,cmd in enumerate(commands):
 assert hashes()==before,'snapshot changed during tests'
 (out/'snapshot.json').write_text(json.dumps({'sha256':before,'commands':commands,'pass':True},indent=2))
 print('final snapshot PASS')
-

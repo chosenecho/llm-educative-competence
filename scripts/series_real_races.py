@@ -57,4 +57,3 @@ with sync_playwright() as p:
  except Exception:
   q.screenshot(path=str(O/'error.png'));raise
  finally:b.close()
-

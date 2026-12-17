@@ -70,7 +70,3 @@ export function apply(ctx){
  })
  }catch(e){send({error:e.message??'地图操作失败'})}}}))
 }
-
-
-
-

@@ -71,7 +71,3 @@ with sync_playwright() as p:
   result=job('close');assert result.get('success'),result
   q.get_by_role('img',name='绘画画布').wait_for(state='hidden')
  print(n,'scripted tool UI PASS');(out/'scripted-tool.json').write_text(json.dumps({'pass':True,'note':'mock tool job, actual UI and file IO'}));b.close()
-
-
-
-

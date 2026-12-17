@@ -40,5 +40,3 @@ export async function writePlaces(ctx,sid,path,doc,version){
  const saved=await ctx.fs.writeText(file,text,replace?{kind:'replaceIfVersion',version}:{kind:'createIfAbsent'},undefined,policy)
  return {version:saved.version,path}
 }
-
-

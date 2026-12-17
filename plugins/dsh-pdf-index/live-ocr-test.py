@@ -70,4 +70,3 @@ with sync_playwright() as p:
         )
     )
     b.close()
-

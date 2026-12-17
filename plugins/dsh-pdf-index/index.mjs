@@ -56,4 +56,3 @@ export function apply(ctx){
   try{let body='';for await(const chunk of req){body+=chunk;if(body.length>10000)return res.writeHead(413).end()}const data=JSON.parse(body);if(!['ingest','status','query'].includes(data.action))throw Error('未知操作');const result=await execute(data,{agent:{session:{id:data.sessionId}}});res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(result))}catch(e){res.writeHead(400,{'Content-Type':'application/json'}).end(JSON.stringify({error:e.message}))}
  }}))
 }
-

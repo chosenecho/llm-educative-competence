@@ -39,4 +39,3 @@ printf '%s\n%s\n%s\n' "$unit" "$root" "$url"
 lines=subprocess.check_output(['ssh','pc-gpu','wsl.exe -u root -- bash -s'],input=check.encode(),timeout=35).decode().splitlines()
 if len(lines)<3 or not lines[2].startswith('http://127.0.0.1:18967/?token='):raise RuntimeError('service auth URL unavailable')
 print('\n'.join(lines))
-
