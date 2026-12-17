@@ -1,0 +1,8 @@
+{
+  "name":"dsh-reading","version":"0.1.0","type":"module","private":true,
+  "exports":{".":"./index.mjs","./client":"./bundle.js","./package.json":"./package.json"},
+  "dsh":{"client":{"platform":"web","immediately":true,"inject":["@deepseek-ai/dsh-client-ui-sidebar-right","@deepseek-ai/dsh-client-ui-conversation"]},"bundle":{"patch":"./cordis.patch.yml"}},
+  "dependencies":{"pdfjs-dist":"5.4.624"},
+  "devDependencies":{"esbuild":"0.27.2"},
+  "scripts":{"build":"node build.mjs","test":"node --test *.test.mjs"}
+}

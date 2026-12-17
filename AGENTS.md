@@ -1,6 +1,10 @@
 # 项目协作
 
-本项目由发起人授权分级推进。沿用全局 AGENTS.md 的模型、Git 协作检查、权限和沟通约定。开始前读[方向决策](docs/decisions/003-free-development.md)、[路线图](docs/knowledge-agent-roadmap.md)及[当前 MVP 验收条件](docs/mvp/acceptance.md)。项目自主开发个人记忆和活动引导，领域能力优先复用。旧实验见[存档索引](docs/archive.md)。
+本项目由发起人授权分级推进。沿用全局 AGENTS.md 的模型、Git 协作检查、权限和沟通约定。开始前读[方向决策](docs/decisions/003-free-development.md)、[全系列交互原则](docs/decisions/004-workspace-interaction.md)、[路线图](docs/knowledge-agent-roadmap.md)及[当前 MVP 验收条件](docs/mvp/acceptance.md)。项目自主开发个人记忆、活动引导和领域功能。统一界面和操作入口，不接入或适配第三方领域插件。
+
+开发或审查任一插件时，按[插件开发约定](docs/domain-plugins.md)说明用户如何只用对话完成主要任务、AI 如何组织视图并展示结果、用户如何随时接手。验收要核对实际呈现和作品状态，记录仍需手动操作的环节。
+
+所有前端设计必须与 DeepSeek Harness 保持一致，覆盖各插件、设置、入口、菜单、弹窗和状态提示。开发与审查遵循[全项目前端视觉规范](docs/visual-style.md)，以实际宿主效果验收，并保持插件独立安装。
 
 ## 分工和汇报
 
