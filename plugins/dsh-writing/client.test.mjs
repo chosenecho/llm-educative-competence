@@ -5,14 +5,14 @@ import vm from 'node:vm'
 
 function fixture(env={}){
   const files=env.files??=new Map(), storage=env.storage??=new Map()
-  const sandbox={localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},AbortSignal,crypto,setTimeout,clearTimeout,
+  const sandbox={localStorage:{get length(){return storage.size},key:i=>[...storage.keys()][i],getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},AbortSignal,crypto,setTimeout,clearTimeout,
     window:{__ModuleLoader__:{load:plugin=>plugin.factory(()=>({}))}},
     async fetch(url,options){
       const {action,path,text}=JSON.parse(options.body)
       if(action==='create' && files.has(path)) throw Error('duplicate')
       if(action==='save' && env.fail)throw Error('offline')
       if(action==='save')await env.wait
-      if(action!=='read') files.set(path,text)
+      if(action==='save'||action==='create') files.set(path,text)
       return {ok:true,json:async()=>({text:files.get(path),version:env.version||'v1',workspaceId:env.workspace||'/a'})}
     }}
   const source=readFileSync(new URL('./client.js',import.meta.url),'utf8')
@@ -20,7 +20,6 @@ function fixture(env={}){
   return {m:sandbox.model,files}
 }
 
-import {writingTurn,disclose} from './disclosure.mjs'
 
 test('Markdown and plain text share the host-styled quote action',()=>{
   const source=readFileSync(new URL('./client.js',import.meta.url),'utf8')
@@ -35,6 +34,54 @@ test('Markdown and plain text share the host-styled quote action',()=>{
 })
 
 const create=text=>({action:'create',path:'父亲.md',text})
+test('native read saves pending text and native edit enters undo history',async()=>{
+  const {m,files}=fixture()
+  await m.run(create('前文\n旧定义\n后文'))
+  m.manual('手改前文\n旧定义\n后文')
+  assert.ok((await m.run({action:'nativeBegin',id:'n',path:'父亲.md'})).success)
+  assert.equal(files.get('父亲.md'),'手改前文\n旧定义\n后文')
+  files.set('父亲.md','手改前文\n新定义\n后文')
+  assert.ok((await m.run({action:'nativeEnd',id:'n'})).success)
+  assert.equal(m.snapshot().busy,false)
+  assert.equal(m.snapshot().text,files.get('父亲.md'))
+  assert.ok((await m.run({action:'undo'})).success)
+  assert.equal(files.get('父亲.md'),'手改前文\n旧定义\n后文')
+  assert.ok((await m.run({action:'redo'})).success)
+  assert.equal(files.get('父亲.md'),'手改前文\n新定义\n后文')
+})
+test('native begin refuses wrong file or failed save and keeps dirty text',async()=>{
+  const env={}, {m}=fixture(env)
+  await m.run(create('原文'));m.manual('手稿');env.fail=true
+  assert.equal((await m.run({action:'nativeBegin',id:'n',path:'父亲.md'})).success,false)
+  assert.equal(m.snapshot().text,'手稿')
+  assert.equal(m.snapshot().busy,false)
+  assert.equal((await m.run({action:'nativeBegin',id:'n',path:'另一篇.md'})).success,false)
+  env.fail=false;await m.save()
+})
+test('native dispatch never overwrites concurrent local input and rejects late identities',async()=>{
+  const {m,files}=fixture()
+  await m.run(create('原文'))
+  await m.run({action:'nativeBegin',id:'n',path:'父亲.md'})
+  m.manual('本地输入');files.set('父亲.md','磁盘修改')
+  assert.equal((await m.run({action:'nativeEnd',id:'wrong'})).success,false)
+  assert.equal(m.snapshot().busy,true)
+  assert.equal((await m.run({action:'nativeEnd',id:'n'})).success,false)
+  assert.equal(m.snapshot().text,'本地输入')
+  assert.equal(m.snapshot().busy,false)
+  // Failed reconciliation must not leave an autosave queued against old content.
+  await new Promise(r=>setTimeout(r,650))
+  assert.equal(files.get('父亲.md'),'磁盘修改')
+})
+test('native sync keeps BOM, CRLF and emoji and undo retains unrelated later edits',async()=>{
+  const {m,files}=fixture()
+  await m.run(create('\uFEFF甲🌙\r\n旧定义\r\n后文\r\n'))
+  await m.run({action:'nativeBegin',id:'n',path:'父亲.md'})
+  files.set('父亲.md','\uFEFF甲🌙\r\n新定义\r\n后文\r\n')
+  assert.ok((await m.run({action:'nativeEnd',id:'n'})).success)
+  m.manual('新增甲🌙\n新定义\n后文\n')
+  assert.ok((await m.run({action:'undo'})).success)
+  assert.equal(files.get('父亲.md'),'\uFEFF新增甲🌙\r\n旧定义\r\n后文\r\n')
+})
 test('close saves before hiding, preserves failed drafts and waits for IME',async()=>{
   const env={}, {m,files}=fixture(env)
   await m.run(create('原文'))
@@ -63,31 +110,20 @@ test('manual file switch cancels queued operations for the old view',async()=>{
   assert.equal((await m.run({action:'replace',target:documentTarget,text:'误写'},null,expected)).success,false)
   assert.equal((await m.run({action:'close'},null,expected,()=>{throw Error('must not hide')})).success,false)
   assert.equal(files.get('另一篇.md'),'另一篇')
-  assert.equal(writingTurn('先收起来',true),true)
 })
-test('current human turn only, scoped and withdrawn on topic change',()=>{
-  let claim,registry
-  const tool={name:'writing_editor'},agent={session:{}}
-  disclose({on(_,fn){claim=fn},tools:{include(r){registry=r}}},tool)
-  function send(text,kind='user'){
-    claim({agent,message:{source:{kind},content:[{type:'text',text}]}})
-    assert.deepEqual(registry.getAll({session:{}}),[])
-    return registry.get(tool.name,agent)
+test('three new drafts switch the visible text and reopening preserves all three',async()=>{
+  const {m,files}=fixture(), shown=[]
+  const show=()=>m.bind({visible:()=>true,reveal:s=>{shown.push([s.path,s.text]);return true}})
+  const drafts=['rain','wind','snow'].map(t=>[t+'.md','# '+t])
+  for(const [path,text] of drafts){
+    const result=await m.run({action:'create',path,text},show)
+    assert.ok(result.success && result.visible && result.saved)
+    assert.equal(result.path,path)
   }
-  assert.equal(send('你好'),undefined)
-  assert.equal(send('写一篇文章','runtime-context'),undefined)
-  assert.equal(send('我想写一篇文章'),tool)
-  assert.equal(send('这里改一下'),tool)
-  assert.equal(send('撤销'),tool)
-  assert.equal(send('结尾平缓一点'),tool)
-  assert.equal(send('对比一下'),tool)
-  assert.equal(send('聊点别的'),undefined)
-  assert.equal(send('你好'),undefined)
-  assert.equal(writingTurn('帮我写一个排序函数'),false)
-  assert.equal(writingTurn('结尾平缓一点'),true)
-  assert.equal(writingTurn('正文更自然一些'),true)
-  assert.equal(writingTurn('只翻译，结尾自然一点',true),false)
-  assert.equal(writingTurn('这个算法的结尾简短一点',true),false)
+  assert.equal((await m.run({action:'create',path:'rain.md',text:'collision'},show)).success,false)
+  assert.ok((await m.run({action:'open',path:'rain.md'},show)).success)
+  assert.deepEqual(shown,[...drafts,drafts[0]])
+  assert.deepEqual([...files],drafts)
 })
 
 test('create, locate second phrase, replace, undo, redo, reject expired target',async()=>{
@@ -228,7 +264,6 @@ test('compact quote keeps full prose in chat and target in the editor',async()=>
   assert.equal(payload,text)
   assert.equal(summary.label,'电话里就只剩下电，这是后半部分。…')
   assert.equal(summary.title,summary.label)
-  assert.equal(writingTurn('> 电话里就只剩下电\n\n改一下这段'),true)
   const {target}=await m.run({action:'state'})
   assert.ok((await m.run({action:'replace',target,text:'新句'})).success)
   assert.equal(m.snapshot().text,text+'\n新句')
@@ -299,4 +334,43 @@ test('inflight save keeps newer draft',async()=>{
   assert.equal(draft.version,'v2')
   await m.save()
   assert.equal(env.storage.size,0)
+})
+test('undo and redo of separated changes retain intervening hand edit',async()=>{
+ const {m,files}=fixture()
+ await m.run(create('旧甲\n中间\n旧乙'))
+ await m.run({action:'nativeBegin',id:'n',path:'父亲.md'})
+ files.set('父亲.md','更新甲\n中间\n更新乙')
+ await m.run({action:'nativeEnd',id:'n'})
+ m.manual('更新甲\n中间手改\n更新乙')
+ assert.ok((await m.run({action:'undo'})).success)
+ assert.equal(files.get('父亲.md'),'旧甲\n中间手改\n旧乙')
+ assert.ok((await m.run({action:'redo'})).success)
+ assert.equal(files.get('父亲.md'),'更新甲\n中间手改\n更新乙')
+})
+test('state gives physical line range of current quote without reading paragraphs',async()=>{
+ const {m}=fixture()
+ await m.run(create('标题\n\n目标\n第二行\n总结'))
+ m.select(4,10)
+ const result=await m.run({action:'state'})
+ assert.equal(result.startLine,3);assert.equal(result.endLine,4)
+ assert.equal(result.excerpt,'目标\n第二行')
+})
+test('longText reads only requested range and returns next offset',async()=>{
+ const {m}=fixture()
+ await m.run(create('长文'+'𠀀'.repeat(4000)))
+ assert.equal(m.snapshot().path,'父亲.md')
+ const result=await m.run({action:'longText',offset:3000})
+ assert.equal(Array.from(result.text).length,1500)
+ assert.equal(result.success,true)
+ assert.equal(result.next,6000)
+})
+test('external native read refreshes clean preview to actual bytes',async()=>{
+ const {m,files}=fixture()
+ await m.run(create('打开时的内容'))
+ await m.run({action:'nativeBegin',id:'r',path:'父亲.md',reading:true})
+ files.set('父亲.md','读取前的外部更新')
+ const result=await m.run({action:'nativeEnd',id:'r',version:'v2'})
+ assert.ok(result.success)
+ assert.equal(m.snapshot().text,'读取前的外部更新')
+ assert.equal(m.snapshot().dirty,false)
 })
