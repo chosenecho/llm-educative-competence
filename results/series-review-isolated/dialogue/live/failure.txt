@@ -1,0 +1,11 @@
+model timeout 02-reveal
+Traceback (most recent call last):
+  File "/mnt/d/Compute/ka-review-20261217/series_real_suite.py", line 34, in <module>
+    turn('02-reveal','把刚才短文的第二段定位给我看看，只展示，不修改。')
+  File "/mnt/d/Compute/ka-review-20261217/series_real_suite.py", line 29, in turn
+    def turn(label,text):submit(text);finish(label,text)
+                                      ^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Compute/ka-review-20261217/series_real_suite.py", line 25, in finish
+    else:raise AssertionError('model timeout '+label)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: model timeout 02-reveal

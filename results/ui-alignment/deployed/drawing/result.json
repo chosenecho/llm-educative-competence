@@ -1,0 +1,498 @@
+{
+  "pass": true,
+  "pageErrors": [],
+  "states": [
+    {
+      "theme": "Dark",
+      "viewport": 1440,
+      "width": 647,
+      "scroll": 647,
+      "bg": "rgb(21, 21, 23)",
+      "buttons": [
+        {
+          "label": "撤销",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "9px"
+        },
+        {
+          "label": "重做",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "9px"
+        },
+        {
+          "label": "选择",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "9px"
+        },
+        {
+          "label": "画笔",
+          "bg": "rgba(255, 255, 255, 0.14)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "9px"
+        },
+        {
+          "label": "橡皮擦",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "9px"
+        },
+        {
+          "label": "形状",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "9px"
+        },
+        {
+          "label": "文字",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "9px"
+        },
+        {
+          "label": "平移",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "9px"
+        },
+        {
+          "label": "保存作品",
+          "bg": "rgb(249, 250, 251)",
+          "color": "rgb(53, 54, 56)",
+          "radius": "9px"
+        },
+        {
+          "label": "文件操作",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "9px"
+        },
+        {
+          "label": "颜色 #2463eb",
+          "bg": "rgb(36, 99, 235)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "50%"
+        },
+        {
+          "label": "颜色 #111827",
+          "bg": "rgb(17, 24, 39)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "50%"
+        },
+        {
+          "label": "颜色 #ef4444",
+          "bg": "rgb(239, 68, 68)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "50%"
+        },
+        {
+          "label": "颜色 #f59e0b",
+          "bg": "rgb(245, 158, 11)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "50%"
+        },
+        {
+          "label": "颜色 #16a34a",
+          "bg": "rgb(22, 163, 74)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "50%"
+        },
+        {
+          "label": "缩小",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(207, 211, 214)",
+          "radius": "9px"
+        },
+        {
+          "label": "恢复 100%",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(207, 211, 214)",
+          "radius": "9px"
+        },
+        {
+          "label": "放大",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(207, 211, 214)",
+          "radius": "9px"
+        },
+        {
+          "label": "适应窗口",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(207, 211, 214)",
+          "radius": "9px"
+        }
+      ]
+    },
+    {
+      "theme": "Dark",
+      "viewport": 768,
+      "width": 311,
+      "scroll": 311,
+      "bg": "rgb(21, 21, 23)",
+      "buttons": [
+        {
+          "label": "撤销",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "9px"
+        },
+        {
+          "label": "重做",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "9px"
+        },
+        {
+          "label": "选择",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "9px"
+        },
+        {
+          "label": "画笔",
+          "bg": "rgba(255, 255, 255, 0.14)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "9px"
+        },
+        {
+          "label": "橡皮擦",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "9px"
+        },
+        {
+          "label": "形状",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "9px"
+        },
+        {
+          "label": "文字",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "9px"
+        },
+        {
+          "label": "平移",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "9px"
+        },
+        {
+          "label": "保存作品",
+          "bg": "rgb(249, 250, 251)",
+          "color": "rgb(53, 54, 56)",
+          "radius": "9px"
+        },
+        {
+          "label": "文件操作",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "9px"
+        },
+        {
+          "label": "颜色 #2463eb",
+          "bg": "rgb(36, 99, 235)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "50%"
+        },
+        {
+          "label": "颜色 #111827",
+          "bg": "rgb(17, 24, 39)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "50%"
+        },
+        {
+          "label": "颜色 #ef4444",
+          "bg": "rgb(239, 68, 68)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "50%"
+        },
+        {
+          "label": "颜色 #f59e0b",
+          "bg": "rgb(245, 158, 11)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "50%"
+        },
+        {
+          "label": "颜色 #16a34a",
+          "bg": "rgb(22, 163, 74)",
+          "color": "rgb(249, 250, 251)",
+          "radius": "50%"
+        },
+        {
+          "label": "缩小",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(207, 211, 214)",
+          "radius": "9px"
+        },
+        {
+          "label": "恢复 100%",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(207, 211, 214)",
+          "radius": "9px"
+        },
+        {
+          "label": "放大",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(207, 211, 214)",
+          "radius": "9px"
+        },
+        {
+          "label": "适应窗口",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(207, 211, 214)",
+          "radius": "9px"
+        }
+      ]
+    },
+    {
+      "theme": "Light",
+      "viewport": 1440,
+      "width": 647,
+      "scroll": 647,
+      "bg": "rgb(255, 255, 255)",
+      "buttons": [
+        {
+          "label": "撤销",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "9px"
+        },
+        {
+          "label": "重做",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "9px"
+        },
+        {
+          "label": "选择",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "9px"
+        },
+        {
+          "label": "画笔",
+          "bg": "rgba(38, 49, 72, 0.1)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "9px"
+        },
+        {
+          "label": "橡皮擦",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "9px"
+        },
+        {
+          "label": "形状",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "9px"
+        },
+        {
+          "label": "文字",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "9px"
+        },
+        {
+          "label": "平移",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "9px"
+        },
+        {
+          "label": "保存作品",
+          "bg": "rgb(15, 17, 21)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "9px"
+        },
+        {
+          "label": "文件操作",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "9px"
+        },
+        {
+          "label": "颜色 #2463eb",
+          "bg": "rgb(36, 99, 235)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "50%"
+        },
+        {
+          "label": "颜色 #111827",
+          "bg": "rgb(17, 24, 39)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "50%"
+        },
+        {
+          "label": "颜色 #ef4444",
+          "bg": "rgb(239, 68, 68)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "50%"
+        },
+        {
+          "label": "颜色 #f59e0b",
+          "bg": "rgb(245, 158, 11)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "50%"
+        },
+        {
+          "label": "颜色 #16a34a",
+          "bg": "rgb(22, 163, 74)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "50%"
+        },
+        {
+          "label": "缩小",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(97, 102, 107)",
+          "radius": "9px"
+        },
+        {
+          "label": "恢复 100%",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(97, 102, 107)",
+          "radius": "9px"
+        },
+        {
+          "label": "放大",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(97, 102, 107)",
+          "radius": "9px"
+        },
+        {
+          "label": "适应窗口",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(97, 102, 107)",
+          "radius": "9px"
+        }
+      ]
+    },
+    {
+      "theme": "Light",
+      "viewport": 768,
+      "width": 311,
+      "scroll": 311,
+      "bg": "rgb(255, 255, 255)",
+      "buttons": [
+        {
+          "label": "撤销",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "9px"
+        },
+        {
+          "label": "重做",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "9px"
+        },
+        {
+          "label": "选择",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "9px"
+        },
+        {
+          "label": "画笔",
+          "bg": "rgba(38, 49, 72, 0.1)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "9px"
+        },
+        {
+          "label": "橡皮擦",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "9px"
+        },
+        {
+          "label": "形状",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "9px"
+        },
+        {
+          "label": "文字",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "9px"
+        },
+        {
+          "label": "平移",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "9px"
+        },
+        {
+          "label": "保存作品",
+          "bg": "rgb(15, 17, 21)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "9px"
+        },
+        {
+          "label": "文件操作",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "9px"
+        },
+        {
+          "label": "颜色 #2463eb",
+          "bg": "rgb(36, 99, 235)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "50%"
+        },
+        {
+          "label": "颜色 #111827",
+          "bg": "rgb(17, 24, 39)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "50%"
+        },
+        {
+          "label": "颜色 #ef4444",
+          "bg": "rgb(239, 68, 68)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "50%"
+        },
+        {
+          "label": "颜色 #f59e0b",
+          "bg": "rgb(245, 158, 11)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "50%"
+        },
+        {
+          "label": "颜色 #16a34a",
+          "bg": "rgb(22, 163, 74)",
+          "color": "rgb(15, 17, 21)",
+          "radius": "50%"
+        },
+        {
+          "label": "缩小",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(97, 102, 107)",
+          "radius": "9px"
+        },
+        {
+          "label": "恢复 100%",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(97, 102, 107)",
+          "radius": "9px"
+        },
+        {
+          "label": "放大",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(97, 102, 107)",
+          "radius": "9px"
+        },
+        {
+          "label": "适应窗口",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(97, 102, 107)",
+          "radius": "9px"
+        }
+      ]
+    }
+  ]
+}

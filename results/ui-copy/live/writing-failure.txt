@@ -1,0 +1,38 @@
+New Session
+Plugins
+Automation tasks
+More
+Workspaces
+work
+New Session
+Running
+恢复上次PDF阅读进度
+now
+恢复上次PDF阅读页
+4min
+打开潮汐PDF第2页并展示
+5min
+查询书中量子纠错内容
+4h
+核查PDF量子纠错内容
+4h
+Show 51 more sessions
+More
+Into the Unknown
+Preview
+work
+Standard mode
+Describe what you want to build, / commands, @ files or sessions
+auto/deepseek-v4.1-flash
+写作
+开始写作
+
+在对话里告诉 AI 你想写什么，或输入路径打开、新建文稿。
+
+工作区路径
+
+操作失败，请检查工作区路径、权限与格式（UTF-8，最多 1 MiB）。
+
+打开文稿
+新建文稿
+操作失败，请检查工作区路径、权限与格式（UTF-8，最多 1 MiB）。
