@@ -85,17 +85,31 @@ return {inject:['slots','sidebarRightTabs','sidebarRight'],apply(ctx){
   useEffect(()=>{
    if(!sid)return
    const m=model(sid);let stop=false,t
+   async function retry(action,data){
+    for(let attempt=1;;attempt++){
+     try{return await m.call(action,data)}catch(e){
+      if(attempt===3)throw e
+      await new Promise(resolve=>setTimeout(resolve,300))
+     }
+    }
+   }
    async function poll(){
     const before=m.s.generation
     try{
-     const j=await m.call('poll');if(!j.id)return
+     const j=await m.call('poll');if(!j.id||stop)return
+     const claim={id:j.id,token:crypto.randomUUID()}
+     if(!(await retry('claim',claim)).claimed)return
      const active=()=>!stop&&before===m.s.generation&&(!j.turn?.generation||j.turn.generation===before)
      const a=j.args
-     if(active()&&['open','search'].includes(a.action))bar.openTabIn(sid,kind)
-     const result=await m.run(a,active)
-     if(result.success&&a.action==='close')for(const tab of bar.tabsIn(sid).filter(x=>x.kind===kind))bar.closeIn(sid,tab.id)
-     result.visible=bar.tabsIn(sid).some(x=>x.kind===kind)
-     await m.view(result.visible);await m.call('ack',{id:j.id,result})
+     let result
+     try{
+      if(active()&&['open','search'].includes(a.action))await bar.openTabIn(sid,kind)
+      result=await m.run(a,active)
+      if(result.success&&a.action==='close')for(const tab of bar.tabsIn(sid).filter(x=>x.kind===kind))await bar.closeIn(sid,tab.id)
+      result.visible=bar.tabsIn(sid).some(x=>x.kind===kind)
+      await m.view(result.visible)
+     }catch(e){result={...result,success:false,error:result?.error||e?.message||'地图操作失败'}}
+     await retry('ack',{...claim,result})
     }catch{}finally{if(!stop)t=setTimeout(poll,900)}
    }
    poll();return()=>{stop=true;clearTimeout(t)}
