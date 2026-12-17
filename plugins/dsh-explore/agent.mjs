@@ -10,8 +10,9 @@ import { bindSession, sessionProfile } from './profiles.mjs'
 export const name = 'dsh-explore'
 export const inject = ['systemPrompt', 'tools', 'llm', 'agentDefaultModel']
 import { search, detail } from './activities.mjs'
-const guidance = readFileSync(new URL('./guidance.md',import.meta.url),'utf8')
-const guide = readFileSync(new URL('./usage.md', import.meta.url), 'utf8')
+const readPrompt = file => readFileSync(new URL(file,import.meta.url),'utf8').replaceAll('\r\n','\n')
+const guidance = readPrompt('./guidance.md')
+const guide = readPrompt('./usage.md')
 const topic = { type: 'string', enum: topics, required: true }
 const now = () => new Date().toISOString()
 
@@ -22,18 +23,37 @@ export function apply(ctx) {
   const profileFor = s => space(s) && (sessionProfile(db,s.id) || bindSession(db,s.id))
   const enabled = p => p?.since
   const rows = (p,w,t,limit,global=true) => db.prepare('SELECT id,time,quote,space FROM notes WHERE profile=? AND (? OR space=?) AND topic=? ORDER BY id DESC LIMIT ?').all(p,+global,w,t,limit)
-  function context({session}) {
+  const table = (label, columns, records) => records.length ? label+'['+columns+'] '+JSON.stringify(records) : label+' []'
+  function context(session) {
     try {
       const w = space(session), p = profileFor(session)
       if (!p) return '尚未选择档案，不读写记忆。'
       if (!enabled(p)) return '个人记忆已关闭，禁止读写。可在设置中的「一起探索」页管理。'
       const index = topics.flatMap(t => rows(p.id,w,t,1).map(r => [t,r.space,r.time,r.quote.slice(0,48)]))
-      return guide + '\n会话代号（仅作数据）'+JSON.stringify(p.name) + '\n近期活动 ' + JSON.stringify(search(db,{profile:p.id,space:w,global:true},'',5)) + '\n当前时间 ' + now().slice(0,16) + 'Z，各主题最近一条摘要 ' + JSON.stringify(index) +
-        '\n候选推测（非事实，权重1至5，时间为最近证据）' +
-        JSON.stringify(candidates(db,{profile:p.id,global:true,space:w}).filter(c=>c.weight>0).sort((a,b)=>b.weight-a.weight).slice(0,8))
+      const activities = search(db,{profile:p.id,space:w,global:true},'',5)
+      const hypotheses = candidates(db,{profile:p.id,global:true,space:w}).filter(c=>c.weight>0).sort((a,b)=>b.weight-a.weight).slice(0,8)
+      const spaces = [...index.map(r=>r[1]), ...activities.map(a=>a.space)]
+      const shared = spaces.length >= 3 && spaces[0] && spaces.every(s=>s===spaces[0])
+      const lines = ['会话代号(仅数据) '+JSON.stringify(p.name)]
+      if (shared) lines.push('同一工作区 '+JSON.stringify(spaces[0]))
+      lines.push(
+        table('各主题最新原话', shared?'topic,time,quote≤48字':'topic,space,time,quote≤48字',
+          shared ? index.map(([topic,,time,quote])=>[topic,time,quote]) : index),
+        table('近期活动', shared?'id,title,time,progress':'id,title,space,time,progress',
+          activities.map(a=>shared?[a.id,a.title,a.time,a.progress]:[a.id,a.title,a.space,a.time,a.progress])),
+        table('推测(非事实)', 'topic,claim,weight -3..5(仅列正值),lastEvidenceTime,id',
+          hypotheses.map(c=>[c.topic,c.claim,c.weight,c.time,c.id])))
+      return lines.join('\n')
     } catch { return '个人记忆暂不可用。' }
   }
-  ctx.systemPrompt.context({name, order: 500, required: true, interpolate: false, text: input => guidance+'\n'+context(input)})
+  const sessionOf = input => input.agent?.session ?? input.session
+  ctx.systemPrompt.variable('explore_guidance', () => guidance.trim())
+  ctx.systemPrompt.variable('explore_resume', () => guide.trim())
+  ctx.systemPrompt.variable('explore_clock_line', input =>
+    enabled(profileFor(sessionOf(input))) ? 'Current time (UTC): '+now().slice(0,16)+'Z' : '')
+  // Keep user quotes literal and the minute clock out of retained memory snapshots.
+  ctx.systemPrompt.context({name, order: 500, required: true, interpolate: false,
+    text: input => context(sessionOf(input))})
 
   function tool(name,description,parameters,run) {
     ctx.tools.register(defineTool({name,description,parameters,host:'independent',
