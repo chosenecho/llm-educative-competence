@@ -2,6 +2,7 @@
 import argparse
 import http.client
 import json
+import os
 import re
 import socket
 import subprocess
@@ -31,6 +32,29 @@ def remote(host, command):
     return subprocess.check_output([*SSH, host, command], timeout=35).strip()
 
 
+def existing_tunnel(host):
+    """Only send a fresh login link to our own known loopback forward."""
+    if os.name != 'nt':
+        return False
+    script = """
+    $listener = Get-NetTCPConnection -LocalAddress 127.0.0.1 -LocalPort 18958 -State Listen -ErrorAction SilentlyContinue
+    if ($listener) {
+        $proc = Get-CimInstance Win32_Process -Filter "ProcessId=$($listener.OwningProcess)"
+        if ($proc.Name -eq 'ssh.exe') { $proc.CommandLine }
+    }
+    exit 0
+    """
+    line = subprocess.check_output(['powershell', '-NoProfile', '-Command', script],
+                                   timeout=15).decode(errors='replace').strip()
+    return line.endswith('-N -L 127.0.0.1:18958:127.0.0.1:18958 -R 127.0.0.1:13425:127.0.0.1:3425 ' + host)
+
+
+def login_url(host):
+    lines = remote(host, 'wsl.exe -u root -- head -c 65536 /var/log/ka-dsh-web.log')
+    token = re.search(rb'http://127\.0\.0\.1:18958/\?token=([\w-]+)', lines)
+    return BASE + '/?token=' + token[1].decode('ascii') if token else None
+
+
 @contextmanager
 def connect(host='pc-gpu'):
     check_gateway()
@@ -49,10 +73,9 @@ def connect(host='pc-gpu'):
                 if tunnel.poll() is not None:
                     raise SystemExit('SSH 隧道连接失败。')
                 # Never print, persist or include the Web token in the SSH command.
-                lines = remote(host, 'wsl.exe -u root -- head -c 65536 /var/log/ka-dsh-web.log')
-                token = re.search(rb'http://127\.0\.0\.1:18958/\?token=([\w-]+)', lines)
-                if token:
-                    yield BASE + '/?token=' + token[1].decode('ascii'), tunnel
+                url = login_url(host)
+                if url:
+                    yield url, tunnel
                     return
             raise SystemExit('DeepSeek Harness 未就绪。')
         finally:
@@ -64,7 +87,13 @@ if __name__ == '__main__':
     parser.add_argument('--away', action='store_true')
     args = parser.parse_args()
     try:
-        with connect('pc-gpu-away' if args.away else 'pc-gpu') as (url, tunnel):
+        host = 'pc-gpu-away' if args.away else 'pc-gpu'
+        if existing_tunnel(host):
+            url = login_url(host)
+            if not url or not webbrowser.open(url):
+                raise SystemExit('已有隧道，网页尚未就绪。')
+            raise SystemExit(0)
+        with connect(host) as (url, tunnel):
             if not webbrowser.open(url):
                 raise SystemExit('默认浏览器未启动。')
             print('已打开算力机上的 DeepSeek Harness。保留窗口，按 Ctrl+C 断开隧道。')

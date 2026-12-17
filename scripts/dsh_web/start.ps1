@@ -21,16 +21,31 @@ New-Item -ItemType Directory -Path $profile | Out-Null
 $bundles = @('@deepseek-ai/dsh-base','@deepseek-ai/dsh-web-app')
 $manifest = @{ name='eh-local-profile'; private=$true; dsh=@{profile=@{bundles=$bundles}} }
 if ($Mode -eq 'on') {
+    $deps = @{}
     $plugin = Join-Path $PSScriptRoot '../../plugins/deepseek-harness'
-    $dest = Join-Path $profile 'node_modules/dsh-collab-local'
-    New-Item -ItemType Directory -Path $dest | Out-Null
-    $pkg = Get-Content -LiteralPath "$plugin/package.json" -Raw | ConvertFrom-Json
-    if ($pkg.version -ne '0.2.0') { throw 'Expected plugin 0.2.0' }
-    foreach ($file in @('package.json') + $pkg.files) {
-        Copy-Item -LiteralPath "$plugin/$file" -Destination $dest
+    if (Test-Path -LiteralPath "$plugin/package.json") {
+        $dest = Join-Path $profile 'node_modules/dsh-collab-local'
+        New-Item -ItemType Directory -Path $dest | Out-Null
+        $pkg = Get-Content -LiteralPath "$plugin/package.json" -Raw | ConvertFrom-Json
+        if ($pkg.version -ne '0.2.0') { throw 'Expected plugin 0.2.0' }
+        foreach ($file in @('package.json') + $pkg.files) {
+            Copy-Item -LiteralPath "$plugin/$file" -Destination $dest
+        }
+        $manifest.dsh.profile.bundles += 'dsh-collab-local'
+        $deps['dsh-collab-local'] = '0.2.0'
     }
-    $manifest.dsh.profile.bundles += 'dsh-collab-local'
-    $manifest.dependencies = @{'dsh-collab-local'='0.2.0'}
+    $mvp = Join-Path $PSScriptRoot '../../plugins/mvp0-probe'
+    if (!(Test-Path -LiteralPath "$mvp/package.json")) { throw 'Missing plugins/mvp0-probe' }
+    $mvpDest = Join-Path $profile 'node_modules/dsh-mvp0-probe'
+    New-Item -ItemType Directory -Path $mvpDest | Out-Null
+    $mvpPkg = Get-Content -LiteralPath "$mvp/package.json" -Raw | ConvertFrom-Json
+    if ($mvpPkg.name -ne 'dsh-mvp0-probe') { throw 'Expected dsh-mvp0-probe package' }
+    foreach ($file in @('package.json') + $mvpPkg.files) {
+        Copy-Item -LiteralPath "$mvp/$file" -Destination $mvpDest
+    }
+    $manifest.dsh.profile.bundles += 'dsh-mvp0-probe'
+    $deps['dsh-mvp0-probe'] = $mvpPkg.version
+    $manifest.dependencies = $deps
 }
 $manifest | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath "$profile/package.json" -Encoding utf8NoBOM
 $patch = Get-Content -LiteralPath "$PSScriptRoot/local.yml" -Raw

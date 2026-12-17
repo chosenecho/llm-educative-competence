@@ -4,7 +4,7 @@
 
 ## 连接与退出
 
-启动本机 Magpie 网关，双击 [open.cmd](open.cmd)。浏览器打开后保留终端，选择 `work` 和标准模式。Ctrl+C 断开隧道。远端服务和作品会保留。
+启动本机 Magpie 网关，双击 [open.cmd](open.cmd)。浏览器打开后保留终端，选择 `work` 和「一起探索 · Explore」。Ctrl+C 断开隧道。远端服务和作品会保留。
 
 从仓库根目录运行异地入口需要预先配置 `pc-gpu-away`。异地链路尚未复验。
 
@@ -19,7 +19,7 @@ python -B scripts/dsh_lab/open.py --away
 | 远端 | SSH 别名 `pc-gpu`，WSL 服务 `ka-dsh.service`，用户 `ka-dsh` |
 | 隔离根目录 | `/opt/ka-dsh-lab`，下列路径均为环境内部路径 |
 | 文件与会话 | `/work` 与 `/home/lab/.dsh` 持久保存 |
-| 插件 | `/home/lab/.dsh/profiles/web` 配置，依赖与安装目录在 `/home/lab/experience`，含运行时链接，勿当成缓存删除 |
+| 插件 | `/home/lab/.dsh/profiles/web` 配置，自研预设装在该目录的 `node_modules/dsh-explore`，记忆库在 `/home/lab/.dsh/explore` |
 | 工具 | DeepSeek Harness Web 0.3.0-rc.2，Node 24.22.3，Python 3.12 虚拟环境 `/home/lab/.venv` |
 | 模型 | DeepSeek V4.1 Flash，路由 `auto/deepseek-v4.1-flash` |
 
