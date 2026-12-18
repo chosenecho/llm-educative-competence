@@ -41,7 +41,7 @@ with sync_playwright() as p:
   for theme in ['Dark','Light']:
    page.get_by_role('button',name='Account menu',exact=True).click();page.get_by_text('Settings',exact=True).last.click();page.wait_for_timeout(500)
    page.get_by_text('General',exact=True).last.click();page.get_by_text(theme,exact=True).click()
-   if name=='explore':page.get_by_text('一起探索',exact=True).click();page.wait_for_timeout(500);assert '一起探索' in page.locator('body').inner_text()
+   if name=='explore':page.get_by_text('一起试试 · Try Together',exact=True).click();page.wait_for_timeout(500);assert '一起试试 · Try Together' in page.locator('body').inner_text()
    page.screenshot(path=str(out/(theme+'-settings.png')))
    page.get_by_role('button',name='Close',exact=True).last.click();page.wait_for_timeout(500)
    page.screenshot(path=str(out/(theme+'.png')))

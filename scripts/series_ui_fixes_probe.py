@@ -32,7 +32,7 @@ with sync_playwright() as p:
     if a['action'] in ('off','on'):
      sample['profile']['since']=1 if a['action']=='on' else None;sample['profiles'][0]['since']=sample['profile']['since']
     r.fulfill(content_type='application/json',body=json.dumps(sample))
-   q.route('**/explore/settings',route);settings();q.get_by_text('一起探索',exact=True).click();q.get_by_role('alert').filter(has_text='暂时无法加载').wait_for();snap('load-error')
+   q.route('**/explore/settings',route);settings();q.get_by_text('一起试试 · Try Together',exact=True).click();q.get_by_role('alert').filter(has_text='暂时无法加载').wait_for();snap('load-error')
    fail[0]=False;q.get_by_role('button',name='重试',exact=True).click();q.get_by_role('switch',name='个人记忆').wait_for()
    assert q.get_by_role('button',name='已设为默认').is_disabled()
    q.get_by_role('switch').click();q.wait_for_timeout(150);assert q.get_by_role('switch').get_attribute('aria-checked')=='false'
@@ -42,7 +42,7 @@ with sync_playwright() as p:
    q.get_by_role('button',name='删除',exact=True).click();assert not any(x['action']=='delete' for x in calls);snap('delete-confirm');q.get_by_role('button',name='取消',exact=True).click();assert not any(x['action']=='delete' for x in calls)
    q.get_by_role('button',name='删除',exact=True).click();q.get_by_role('button',name='确认删除',exact=True).click();q.get_by_text('暂无记忆',exact=True).wait_for()
    for t in ['Dark','Light']:
-    q.get_by_text('General',exact=True).last.click();q.get_by_text(t,exact=True).click();q.get_by_text('一起探索',exact=True).click();snap(t);q.set_viewport_size({'width':768,'height':900});snap(t+'-narrow');q.set_viewport_size({'width':1440,'height':900})
+    q.get_by_text('General',exact=True).last.click();q.get_by_text(t,exact=True).click();q.get_by_text('一起试试 · Try Together',exact=True).click();snap(t);q.set_viewport_size({'width':768,'height':900});snap(t+'-narrow');q.set_viewport_size({'width':1440,'height':900})
   else:
    q.get_by_role('button',name='Open right sidebar',exact=True).click();q.get_by_text({'writing':'写作','drawing':'绘画','reading':'阅读'}[n],exact=True).last.click();q.wait_for_timeout(400)
    if n=='writing':
