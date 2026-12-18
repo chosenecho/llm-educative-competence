@@ -11,6 +11,7 @@ results/smoke_records.jsonl
 results/pi_smoke_raw_trajectories.jsonl
 results/pi_v2_smoke_raw.jsonl
 results/blind_scratch/
+results/runs/
 pi_bench/*.db
 pi_bench/bare_sandbox/
 pi_bench/smoke_sdk.mjs

@@ -13,6 +13,7 @@
 - [写作插件设计](writing.md)
 - [绘画插件设计](drawing.md)
 - [MVP 验收用例](mvp/acceptance.md)
+- [测试约定](testing.md)
 - [Explore 插件说明](../plugins/dsh-explore/README.md)
 - [写作插件说明](../plugins/dsh-writing/README.md)
 
