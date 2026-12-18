@@ -94,6 +94,12 @@ class Host:
             meta = json.loads((repo / 'package.json').read_text(encoding='utf8'))
             info = pack(self.cfg, repo, modules / meta['name'])
             self.installed[plugin] = modules / meta['name']
+            # npm pack omits dependencies. Resolve the reader's server import from its locked install.
+            if plugin == 'reading' and 'pdf-lib' in meta.get('dependencies', {}):
+                dep = repo / 'node_modules' / 'pdf-lib'
+                if json.loads((dep / 'package.json').read_text(encoding='utf8'))['version'] != meta['dependencies']['pdf-lib']:
+                    raise ValueError('run npm ci in read-together to install the pinned pdf-lib')
+                link_dir(modules / 'pdf-lib', dep)
             bundles.append(meta['name'])
             deps[meta['name']] = meta['version']
             self.builds[plugin] = {'package': meta['name'], 'version': meta['version'],

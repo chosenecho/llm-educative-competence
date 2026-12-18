@@ -1,6 +1,6 @@
 # M1 第 2 天：跨学科同题对话案例复核（Case Review）
 
-[M1 教育研究基础](../stages/m1-education-research.md) · [总计划](../knowledge-agent-roadmap.md) · [历史行为评分手册](../taxonomy_and_rubric.md)
+[M1 教育研究基础](../stages/m1-education-research.md) · [历史行为评分手册](../taxonomy_and_rubric.md)
 
 **复核日期**：2026-12-14　|　**对应任务**：W1 Day 2（文、理、工各 2 对同题对话，共 12 段完整 8 轮交互）
 

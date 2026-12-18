@@ -1,9 +1,9 @@
 # 实证学习科学与人机协作证据库（M1 Day 3）
 
-[总计划](../knowledge-agent-roadmap.md) · [M1 教育研究基础](../stages/m1-education-research.md)
+[M1 教育研究基础](../stages/m1-education-research.md)
 
 **版本**　v1.0 · 2026-12-14  
-**对应任务**　[M1 教育研究基础](../stages/m1-education-research.md) 第一周第 3 天 · [推进计划](../knowledge-agent-roadmap.md) W1 Day 3  
+**对应任务**　[M1 教育研究基础](../stages/m1-education-research.md) 第一周第 3 天
 **编制目标**　为 Knowledge Agent 的测量协议（M1）、个人导师原型（M2）、主动建议试点（M3）与人机分工实验（M4）建立可核查、可反驳、区分证据边界的实证基础。
 
 ---
@@ -497,7 +497,7 @@
 
 ### 二、研究问题清单（Research Questions Checklist for M1–M4）
 
-以下将已有研究发现与尚待验证的问题映射到 [总计划](../knowledge-agent-roadmap.md) 与 [M1 教育研究基础](../stages/m1-education-research.md)，供设计试验时使用。
+以下将已有研究发现与尚待验证的问题映射到 [M1 教育研究基础](../stages/m1-education-research.md)，供设计试验时使用。
 
 #### 1. 为什么采用这些测量选择？（M1 协议与量表依据）
 

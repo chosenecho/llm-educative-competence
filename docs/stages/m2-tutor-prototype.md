@@ -1,6 +1,6 @@
 # M2 最小可用原型
 
-[M1 教育研究基础](m1-education-research.md) · [总计划](../knowledge-agent-roadmap.md) · [M3 教育效果验证](m3-learning-pilot.md)
+[M1 教育研究基础](m1-education-research.md) · [M3 教育效果验证](m3-learning-pilot.md)
 
 **建议周期**　第 3–4 周
 
@@ -51,4 +51,4 @@
 - [x] 实际走通两次会话。工程回放可以模拟日期，不能把它计作真人 7 天复测。
 - [x] 向 M3 提供固定版本、事件字段说明、演示记录和已知缺陷。若证据链仍不可靠，暂时只显示可查原始记录，关闭自动能力更新。
 
-[M1 教育研究基础](m1-education-research.md) · [总计划](../knowledge-agent-roadmap.md) · [M3 教育效果验证](m3-learning-pilot.md)
+[M1 教育研究基础](m1-education-research.md) · [M3 教育效果验证](m3-learning-pilot.md)

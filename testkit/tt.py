@@ -110,8 +110,7 @@ def scenario_cases(cfg, target, level, case_filter, out):
         result = scenario.Session(cfg, level, sc, out / level / sc['id']).run()
         if level == 'L4':
             cfg['model']['budget_tokens'] -= result['usage']['total_tokens']
-            if result.get('usage_unknown'):
-                cfg['model']['budget_tokens'] = 0
+            cfg['model']['budget_tokens'] -= result.get('estimated_budget_tokens', 0)
         yield result
 
 
@@ -124,6 +123,8 @@ def write_summary(report, out):
     usage = report.get('usage')
     if usage and usage['total_tokens']:
         lines += ['', f'真实模型用量 {usage["total_tokens"]} tokens，路由 {report["env"]["model_route"]}。']
+    if report.get('estimated_budget_tokens'):
+        lines += ['', f'部分请求未返回用量，另按估算扣减预算 {report["estimated_budget_tokens"]} tokens，实际总用量未知。']
     (out / 'summary.md').write_text('\n'.join(lines) + '\n', encoding='utf8')
 
 
@@ -178,6 +179,7 @@ def cmd_test(cfg, args):
                 add(scenario_cases(cfg, plugin, level, args.case, out))
     report['usage'] = {k: sum((c.get('usage') or {}).get(k, 0) for c in report['cases'])
                        for k in ('prompt_tokens', 'completion_tokens', 'total_tokens')}
+    report['estimated_budget_tokens'] = sum(c.get('estimated_budget_tokens', 0) for c in report['cases'])
     (out / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf8')
     write_summary(report, out)
     failed = [c['id'] for c in report['cases'] if c['status'] == 'fail']

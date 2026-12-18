@@ -1,8 +1,8 @@
 # M3 教育效果验证
 
-[M2 最小可用原型](m2-tutor-prototype.md) · [总计划](../knowledge-agent-roadmap.md)
+[M2 最小可用原型](m2-tutor-prototype.md)
 
-> 本文保留原 M3 阶段的研究范围与历史排期。当前开发按 [当前路线图](../knowledge-agent-roadmap.md)执行。原 M3 试点独立管理，真人仍待放行。
+> 本文保留原 M3 阶段的研究范围与历史排期。当前开发按 [产品方向](../README.md)执行。原 M3 试点独立管理，真人仍待放行。
 
 **建议周期**　第 5–12 周
 
@@ -73,4 +73,4 @@
 - [ ] 招募或随访延误时交付离线报告，保留真人任务清单。不得用模拟学生补齐参与人数。
 - [ ] 向 M4 移交可复现的测量流程、待解决偏差和建议固定的主动程度。若测量不稳定，先修订测量，再比较人机分工。
 
-[M2 最小可用原型](m2-tutor-prototype.md) · [总计划](../knowledge-agent-roadmap.md)
+[M2 最小可用原型](m2-tutor-prototype.md)

@@ -1,6 +1,6 @@
 # M1 教育研究基础
 
-[总计划](../knowledge-agent-roadmap.md) · [M2 最小可用原型](m2-tutor-prototype.md)
+[M2 最小可用原型](m2-tutor-prototype.md)
 
 **建议周期**　第 1–2 周
 
@@ -51,4 +51,4 @@
 - [x] 一份完整作答能追溯每项评分，一份只有 AI 结论的记录不会被标为已掌握。（[protocol_v1.py](../../src/learning/protocol_v1.py)、[validate_learning_v1.py](../../scripts/validate_learning_v1.py)、[fixtures](../../tests/fixtures/learning_v1/)、[test_m1_learning_v1.py](../../tests/test_m1_learning_v1.py)、[001-pilot.md](../decisions/001-pilot.md)）
 - [x] 将一套可公开的开发样例和记录字段交给 M2。独立试评未完成时可以开发原型，真人研究前在 M3 补齐。（[m2_dev_sample_pack.json](../../data/learning_v1/m2_dev_sample_pack.json)，已保留 `SINGLE_RATER_PRECALIBRATION` 标记）
 
-[总计划](../knowledge-agent-roadmap.md) · [M2 最小可用原型](m2-tutor-prototype.md)
+[M2 最小可用原型](m2-tutor-prototype.md)

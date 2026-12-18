@@ -12,7 +12,7 @@ LAB = Path('/opt/ka-dsh-lab')
 BASE = LAB / 'home/lab/series-isolated'
 SOURCE = Path('/mnt/d/Compute/ka-review-20261217')
 name = sys.argv[1]
-if name not in {'writing', 'reading', 'drawing', 'pdf-index', 'explore'}:
+if name not in {'writing', 'reading', 'drawing', 'explore'}:
     raise SystemExit('unknown plugin')
 root = BASE / name
 profile = root / 'home/.dsh/profiles/web'
@@ -30,10 +30,12 @@ for item in (SOURCE / package).iterdir():
         shutil.copy2(item, target / item.name)
     elif item.name == 'skill':
         shutil.copytree(item, target / item.name, dirs_exist_ok=True)
+if name == 'reading':
+    subprocess.run(['npm', 'ci', '--omit=dev', '--ignore-scripts', '--no-audit', '--no-fund'], cwd=target, check=True)
 link = profile / 'node_modules' / '@deepseek-ai'
 if not link.is_symlink():
     link.symlink_to('/app/node_modules/@deepseek-ai', target_is_directory=True)
-if name in ('reading','pdf-index') and not (work / 'reading-demo.pdf').exists():
+if name == 'reading' and not (work / 'reading-demo.pdf').exists():
     shutil.copy2(LAB / 'work/reading-demo.pdf',work)
 meta = json.loads((target / 'package.json').read_text())
 config = {'name':'series-isolated','private':True,'dsh':{'profile':{'bundles':['@deepseek-ai/dsh-base','@deepseek-ai/dsh-web-app',package]}},'dependencies':{package:meta['version']}}

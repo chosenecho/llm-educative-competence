@@ -1,6 +1,6 @@
 # 连接算力机上的 DeepSeek Harness
 
-[返回项目](../../README.md) · [实机工具清单](../../docs/tools.md)
+[返回项目](../../README.md)
 
 ## 连接与退出
 

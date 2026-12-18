@@ -1,6 +1,9 @@
 """Run scenario files against a fresh local host (L3 scripted model, L4 real model)."""
 import hashlib
+import json
 import re
+import sqlite3
+from contextlib import closing
 import time
 import traceback
 from pathlib import Path
@@ -90,6 +93,9 @@ class Session:
                   'mocked': self.mode == 'scripted', 'status': 'pass', 'reason': None, 'steps': [], 'pageerrors': []}
         self.out.mkdir(parents=True, exist_ok=True)
         model = ModelServer(self.cfg, self.mode)
+        if self.mode == 'scripted' and 'organizer_script' in sc:
+            model.organizer_script = sc['organizer_script']
+        model.allowed_tools = set(sc['allowed_tools']) if 'allowed_tools' in sc else None
         host = Host(self.cfg, self.out / 'host', sc['plugins'], model.base_url, sc.get('fixtures', []))
         try:
             host.prepare()
@@ -126,8 +132,8 @@ class Session:
             host.stop()
             model.close()
         result['usage'] = model.usage
-        if model.usage_unknown:
-            result.update(status='fail', reason='gateway token usage unknown, stopping relay', usage_unknown=True)
+        if model.estimated_tokens:
+            result.update(usage_unknown=True, estimated_budget_tokens=model.estimated_tokens)
         result['models'] = sorted(model.models)
         result['model_errors'] = model.errors
         return result
@@ -145,6 +151,19 @@ class Session:
             page.wait_for_timeout(300)
         else:
             raise StepFailed('host page did not reach a session with the default workspace')
+        if name := self.scenario.get('explore_profile'):
+            profile = page.evaluate("""async name => {
+                const response = await fetch('/explore/settings', {method:'POST',
+                    headers:{'X-Explore-Settings':'1','Content-Type':'application/json'},
+                    body:JSON.stringify({action:'create',name})})
+                if (!response.ok) throw Error('create profile: ' + response.status)
+                return response.json()
+            }""", name)
+            if not profile['enabled'] or profile['current']['name'] != name:
+                raise StepFailed('test profile not enabled')
+        self._select_preset(page)
+
+    def _select_preset(self, page):
         preset = self.scenario.get('preset')
         if preset:
             page.get_by_role('button', name='标准模式').first.click()
@@ -162,7 +181,8 @@ class Session:
             return record
         try:
             if 'say' in step:
-                model.begin_turn(step.get('script', []) if self.mode == 'scripted' else [], expect_.get('system_counts', {}))
+                model.begin_turn(step.get('script', []) if self.mode == 'scripted' else [],
+                                 expect_.get('system_counts', {}))
                 self._say(page, model, step['say'])
                 record['tool_calls'] = model.turn_calls()
                 record['requests'] = list(model.snapshots.get(model.turn, []))
@@ -188,7 +208,7 @@ class Session:
         while time.monotonic() < deadline:
             page.wait_for_timeout(400)
             if model.errors:
-                raise StepFailed('model server: ' + model.errors[-1])
+                raise StepFailed('model server: ' + model.errors[0])
             if FAILED_TURN.search(page.locator('main').inner_text() if page.locator('main').count() else ''):
                 raise StepFailed('host reported a failed turn')
             if model.turn in model.finished and send.count() and send.first.is_visible():
@@ -199,6 +219,12 @@ class Session:
     def _do(self, page, action):
         if 'click' in action:
             role_locator(page, action['click']).first.click()
+        elif 'new_session' in action:
+            if action['new_session'] is not True:
+                raise StepFailed('new_session action must be true')
+            page.get_by_role('button', name=re.compile('新建会话|New Session|New session')).first.click()
+            expect(page.get_by_role('textbox', name=re.compile('描述你想要构建'))).to_be_visible()
+            self._select_preset(page)
         elif 'fill' in action:
             role_locator(page, action['fill']).first.fill(str(action['fill']['value']))
         elif 'press' in action:
@@ -209,8 +235,53 @@ class Session:
             raise StepFailed(f'unknown action {action}')
         page.wait_for_timeout(300)
 
+    def _check_activity(self, page, host, model, record, rule):
+        path = host.home / '.dsh' / 'explore' / 'profiles.sqlite'
+        deadline = time.monotonic() + (50 if self.level == 'L4' else 5)
+        with closing(sqlite3.connect(path.as_uri() + '?mode=ro', uri=True)) as db:
+            while True:
+                if model.errors:
+                    raise StepFailed(model.errors[0])
+                sessions = db.execute('''SELECT s.session FROM memory_sources s
+                    JOIN profiles p ON p.id=s.profile AND p.since IS NOT NULL
+                    JOIN session_profiles b ON b.profile=p.id AND b.session=s.session
+                    WHERE p.name=? AND s.processed=1 ORDER BY s.id''', (self.scenario['explore_profile'],)).fetchall()
+                if len(sessions) >= rule['sessions']:
+                    break
+                if time.monotonic() >= deadline:
+                    raise StepFailed('organizer did not commit the expected sources')
+                page.wait_for_timeout(150)
+            if len(set(sessions)) != rule['sessions'] or len(sessions) != rule['sessions']:
+                raise StepFailed('expected one processed message per distinct session')
+            events = db.execute('''SELECT a.id,e.progress,e.question,n.quote,s.session,e.note
+                FROM activity_events e JOIN activities a ON a.id=e.activity
+                JOIN notes n ON n.id=e.note AND n.profile=a.profile AND n.space=a.space
+                JOIN memory_blocks b ON b.note=n.id
+                JOIN memory_sources s ON s.id=b.source AND s.profile=n.profile AND s.space=n.space''').fetchall()
+            if len(events) != 1 or db.execute('SELECT count(*) FROM activities').fetchone()[0] != 1:
+                raise StepFailed('expected exactly one sourced activity and one event')
+            key, progress, question, quote, session, note = events[0]
+            if quote != self.scenario['steps'][0]['say'] or session != sessions[0][0]:
+                raise StepFailed('activity evidence does not match the first user turn')
+            if not re.search(rule['progress'], progress) or not re.search(rule['question'], question or ''):
+                raise StepFailed('stored progress or open question missing')
+            record['activity'] = dict(id=key, note=note, sessions=len(sessions), progress=progress, question=question)
+            if rule.get('followup'):
+                found = False
+                for call in record['tool_calls']:
+                    if call['name'] == 'activity_search':
+                        found = any(row['id'] == key for row in json.loads(call['result']))
+                    if found and call['name'] == 'activity_read' and call['args'].get('id') == key:
+                        detail = json.loads(call['result'])
+                        if detail['id'] == key and any(subset(dict(note=note, progress=progress, question=question,
+                                                                quote=quote), e) for e in detail['events']):
+                            return
+                raise StepFailed('search and read did not return the saved event in order')
+
     def _check(self, page, host, model, record, want, before):
         calls = record['tool_calls']
+        if 'activity' in want:
+            self._check_activity(page, host, model, record, want['activity'])
         if 'system_counts' in want or 'each_offered' in want or 'initial_views' in want:
             requests = [r for r in record.get('requests', []) if r['tools']]
             if not requests:
@@ -259,6 +330,10 @@ class Session:
             if problem:
                 raise StepFailed(f'{name}: {problem}')
         body = page.locator('body').inner_text()
+        if self.level == 'L4':
+            for pattern in want.get('live_reply_patterns', []):
+                if not re.search(pattern, model.last_reply) or not re.search(pattern, body):
+                    raise StepFailed(f'final answer missing {pattern!r}')
         for piece in want.get('reply_contains', []):
             if piece not in body:
                 raise StepFailed(f'page does not show {piece!r}')

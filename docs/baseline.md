@@ -1,6 +1,6 @@
 # 历史基线离线复算与差异审计报告
 
-[总计划](knowledge-agent-roadmap.md) · [M1 教育研究基础](stages/m1-education-research.md)
+[M1 教育研究基础](stages/m1-education-research.md)
 
 **基线版本**　`d6db04d`（只读核验，未修改任何原始实验记录）  
 **复算脚本**　[`scripts/replay_baseline.py`](../scripts/replay_baseline.py)（100% 离线确定性重算，零外部网络/模型调用）  

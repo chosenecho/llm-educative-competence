@@ -26,3 +26,9 @@ Thumbs.db
 
 # Local browser snapshots
 .playwright-cli/
+
+# Generated screenshots and reports from earlier UI checks
+/results/ui-audit/
+/results/ui-alignment/
+/results/ui-copy/
+/results/ui-fixes/

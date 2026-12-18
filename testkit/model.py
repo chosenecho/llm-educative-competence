@@ -31,7 +31,7 @@ class ModelServer:
         self.cfg, self.mode = cfg, mode
         self.lock = threading.Lock()
         self.relay_lock = threading.Lock()
-        self.usage_unknown = False
+        self.estimated_tokens = 0
         self.turn = 0
         self.pending = []
         self.calls = []        # every tool call: {turn, name, args, id, result}
@@ -41,8 +41,11 @@ class ModelServer:
         self.snapshots = {}
         self.markers = ()
         self.finished = set()  # turns whose last agent response carried no tool call
+        self.last_reply = ''
         self.errors = []
         self.models = set()
+        self.allowed_tools = None
+        self.organizer_script = None
         server = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -67,6 +70,7 @@ class ModelServer:
     def begin_turn(self, script=(), markers=()):
         with self.lock:
             self.turn += 1
+            self.last_reply = ''
             self.markers = tuple(markers)
             self.pending = [dict(step) for step in script]
 
@@ -88,6 +92,9 @@ class ModelServer:
             h.send_error(404)
             return
         body = json.loads(h.rfile.read(int(h.headers.get('Content-Length') or 0)) or b'{}')
+        if self.allowed_tools is not None:
+            body['tools'] = [tool for tool in body.get('tools') or []
+                             if tool.get('function', {}).get('name') in self.allowed_tools]
         with self.lock:
             self.requests += 1
             self._attach_results(body.get('messages', []))
@@ -171,7 +178,26 @@ class ModelServer:
                 'function': {'name': call['name'], 'arguments': json.dumps(call['args'], ensure_ascii=False)}}]}
             finish = 'tool_calls'
         else:
-            delta, finish = {'role': 'assistant', 'content': FINAL_TEXT}, 'stop'
+            content = FINAL_TEXT
+            if not agent and self.organizer_script is not None:
+                for message in body.get('messages', []):
+                    if message.get('role') != 'user':
+                        continue
+                    raw = message.get('content')
+                    if isinstance(raw, list):
+                        raw = ''.join(part.get('text', '') for part in raw)
+                    try:
+                        data = json.loads(raw or '{}')
+                    except ValueError:
+                        continue
+                    if isinstance(data, dict) and data.get('sources') and 'activities' in data:
+                        output = dict(records=[], judgments=[], merges=[], corrections=[])
+                        for source in data['sources']:
+                            entry = self.organizer_script.get(source['text'])
+                            if entry:
+                                output['activity'] = dict(entry, note=source['id'], quote=source['text'])
+                        content = json.dumps(output, ensure_ascii=False)
+            delta, finish = {'role': 'assistant', 'content': content}, 'stop'
             if agent:
                 self.finished.add(turn)
         usage = {'prompt_tokens': 0, 'completion_tokens': 0, 'total_tokens': 0}
@@ -201,19 +227,25 @@ class ModelServer:
 
     def _relay(self, h, body):
         model = self.cfg['model']
-        if self.usage_unknown or self.usage['total_tokens'] >= model['budget_tokens']:
+        if self.estimated_tokens + self.usage['total_tokens'] >= model['budget_tokens']:
             raise BudgetExceeded()
         agent = bool(body.pop('_offered'))
+        if agent and self.allowed_tools is not None:
+            # The host builds tool instructions before this scenario filters its schemas.
+            scope = '本次隔离测试只提供以下工具，忽略其他工具的使用说明。' + '、'.join(sorted(self.allowed_tools))
+            body['messages'] = [{'role':'system', 'content':scope}, *body['messages']]
         body = {**body, 'model': model['route']}
         if body.get('stream'):
             body['stream_options'] = {'include_usage': True}
         target = urlsplit(model['gateway'])
         conn = http.client.HTTPConnection(target.hostname, target.port, timeout=300)
         previous = self.usage['total_tokens']
+        rejected = False
         try:
             conn.request('POST', target.path.rstrip('/') + '/chat/completions', json.dumps(body).encode(),
                          {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + model['gateway_key']})
             response = conn.getresponse()
+            rejected = response.status == 429
             h.send_response(response.status)
             h.send_header('Content-Type', response.getheader('Content-Type', 'application/json'))
             h.end_headers()
@@ -221,16 +253,29 @@ class ModelServer:
                 turn = self.turn
             if not body.get('stream'):
                 data = response.read()
-                h.wfile.write(data)
                 if response.status == 200:
                     value = json.loads(data)
+                    if self._gateway_error(value):
+                        h.wfile.write(data)
+                        return
                     self._meter(value.get('usage'), value.get('model'))
                     tool_calls = (value.get('choices') or [{}])[0].get('message', {}).get('tool_calls') or []
-                    for tc in tool_calls:
-                        self._record(turn, tc['id'], tc['function']['name'], tc['function'].get('arguments'))
+                    blocked = [tc['function']['name'] for tc in tool_calls
+                               if self.allowed_tools is not None and tc['function']['name'] not in self.allowed_tools]
+                    if blocked:
+                        self.errors.append('blocked disallowed tool call: ' + ', '.join(blocked))
+                        value['choices'][0]['message'] = {'role':'assistant','content':'此验收场景已阻止未列入许可范围的工具。'}
+                        value['choices'][0]['finish_reason'] = 'stop'
+                        tool_calls = []
+                    else:
+                        for tc in tool_calls:
+                            self._record(turn, tc['id'], tc['function']['name'], tc['function'].get('arguments'))
+                    h.wfile.write(json.dumps(value, ensure_ascii=False).encode())
                     if not tool_calls and agent:
+                        self.last_reply = value['choices'][0]['message'].get('content') or ''
                         self.finished.add(turn)
                 else:
+                    h.wfile.write(data)
                     self.errors.append(f'gateway HTTP {response.status}')
                 return
             if response.status != 200:
@@ -238,30 +283,75 @@ class ModelServer:
                 self.errors.append(f'gateway HTTP {response.status}')
                 return
             calls = {}
+            buffered = []
+            reply = []
+            failed = False
+            finished = False
             for raw in response:
-                h.wfile.write(raw)
-                h.wfile.flush()
+                if self.allowed_tools is None:
+                    h.wfile.write(raw)
+                    h.wfile.flush()
+                else:
+                    buffered.append(raw)
                 line = raw.strip()
                 if not line.startswith(b'data:') or line[5:].strip() == b'[DONE]':
                     continue
                 chunk = json.loads(line[5:])
+                if self._gateway_error(chunk):
+                    failed = True
                 self._meter(chunk.get('usage'), chunk.get('model'))
                 for choice in chunk.get('choices') or []:
+                    finished |= choice.get('finish_reason') in ('stop', 'tool_calls', 'length', 'content_filter')
+                    if agent and choice.get('index', 0) == 0:
+                        reply.append((choice.get('delta') or {}).get('content') or '')
                     for tc in (choice.get('delta') or {}).get('tool_calls') or []:
                         slot = calls.setdefault(tc.get('index', 0), {'id': None, 'name': '', 'args': ''})
                         slot['id'] = tc.get('id') or slot['id']
                         fn = tc.get('function') or {}
                         slot['name'] += fn.get('name') or ''
                         slot['args'] += fn.get('arguments') or ''
-            for slot in calls.values():
-                self._record(turn, slot['id'], slot['name'], slot['args'])
-            if not calls and agent:
+            if failed or not finished:
+                if not failed:
+                    self.errors.append('gateway stream ended without a finish reason')
+                if self.allowed_tools is not None:
+                    h.wfile.write(b'data: [DONE]\n\n')
+                return
+            blocked = [slot['name'] for slot in calls.values()
+                       if self.allowed_tools is not None and slot['name'] not in self.allowed_tools]
+            if blocked:
+                self.errors.append('blocked disallowed tool call: ' + ', '.join(blocked))
+                event = {'choices':[{'index':0,'delta':{'role':'assistant','content':'此验收场景已阻止未列入许可范围的工具。'},'finish_reason':'stop'}]}
+                h.wfile.write(b'data: ' + json.dumps(event,ensure_ascii=False).encode() + b'\n\n')
+                h.wfile.write(b'data: [DONE]\n\n')
+            else:
+                for raw in buffered:
+                    h.wfile.write(raw)
+                    h.wfile.flush()
+                for slot in calls.values():
+                    self._record(turn, slot['id'], slot['name'], slot['args'])
+            if agent and (not calls or blocked):
+                self.last_reply = '' if blocked else ''.join(reply)
                 self.finished.add(turn)
         finally:
             conn.close()
-            if self.usage['total_tokens'] == previous:
-                self.usage_unknown = True
-                self.errors.append('gateway returned no token usage, stopping relay')
+            if not rejected and self.usage['total_tokens'] == previous:
+                # Conservative budget charge only. Never report it as metered usage.
+                limit = body.get('max_completion_tokens') or body.get('max_tokens') or model['max_tokens']
+                self.estimated_tokens += len(json.dumps(body, ensure_ascii=False).encode()) + limit
+
+    def _gateway_error(self, value):
+        error = value.get('error')
+        for choice in value.get('choices') or []:
+            error = error or choice.get('error') or (choice.get('delta') or {}).get('error')
+            if choice.get('finish_reason') == 'error' and not error:
+                error = {'code':'error'}
+        if not error:
+            return False
+        code = str(error.get('code') or error.get('type') or 'unknown') if isinstance(error, dict) else 'unknown'
+        if 'concurrency_limit' in str(error):
+            code = 'concurrency_limit'
+        self.errors.append('gateway error: ' + code[:64])
+        return True
 
     def _meter(self, usage, model):
         if model:
