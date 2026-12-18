@@ -1,0 +1,40 @@
+id: series-preset-writing
+title: 一起试试组合预设，从提纲连续修订到另写新稿
+plugins: [explore, writing, reading, drawing]
+preset: 一起试试 · Try Together
+covers: [P01, P02, P03]
+steps:
+  - say: 写一份渡口故事提纲，保存为渡口.md，第一行是“渡口”，第二行是“旧桥”，放在旁边。
+    script:
+      - {tool: writing_editor, args: {action: create, path: 渡口.md, text: "渡口\n旧桥"}}
+    expect:
+      system_counts: &rules {"你是「一起试试」的智能伙伴": 1, "写作协作": 1, "阅读协作": 1, "绘画协作": 1, "资料查找": 0, "You are a coding agent": 0}
+      each_offered: &tools [read, edit, grep, writing_editor, reading_document, drawing_canvas, activity_read]
+      ui: [{role: textbox, name: 写作正文, contains: 旧桥}]
+  - say: 把提纲里旧桥改成木船。
+    script:
+      - {tool: writing_editor, args: {action: replace, query: 旧桥, text: 木船}}
+    expect:
+      initial_views: [writing]
+      system_counts: *rules
+      each_offered: *tools
+      ui: [{role: textbox, name: 写作正文, contains: 木船}]
+      files: {渡口.md: {contains: [木船], absent: [旧桥]}}
+  - say: 再把木船换成渡船。
+    script:
+      - {tool: read, args: {file_path: 渡口.md}}
+      - {tool: edit, args: {file_path: 渡口.md, old_string: 木船, new_string: 渡船}}
+    expect:
+      system_counts: *rules
+      each_offered: *tools
+      ui: [{role: textbox, name: 写作正文, contains: 渡船}]
+      files: {渡口.md: {contains: [渡船], absent: [木船]}}
+  - say: 保留提纲，另写一篇 夜渡.md，正文是“夜里，渡船回来了。”，把新稿给我看。
+    script:
+      - {tool: writing_editor, args: {action: create, path: 夜渡.md, text: 夜里，渡船回来了。}}
+    expect:
+      system_counts: *rules
+      each_offered: *tools
+      ui: [{role: textbox, name: 写作正文, contains: 夜里，渡船回来了。}, {text: 夜渡.md}]
+      unchanged: [渡口.md]
+      files: {夜渡.md: {equals: 夜里，渡船回来了。}}

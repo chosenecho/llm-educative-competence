@@ -41,6 +41,7 @@ steps:
     script:
       - {tool: drawing_canvas, args: {action: close}}
     expect:
+      initial_views: [drawing]
       ui:
         - {role: img, name: 绘画画布, state: hidden}
         - {text: 旁白.md}

@@ -86,7 +86,7 @@ def contract_case(cfg, plugin, out, env):
     try:
         detail = json.loads(lines[-1])
         case['reason'] = '; '.join(detail['failures']) or None
-        case['detail'] = {k: detail[k] for k in ('tools', 'routes', 'contexts')}
+        case['detail'] = {k: detail[k] for k in ('tools', 'routes', 'contexts', 'sections')}
     except (IndexError, ValueError, KeyError):
         case['status'] = 'fail'
         case['reason'] = 'contract check produced no result'

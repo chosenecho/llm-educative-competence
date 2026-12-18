@@ -38,6 +38,8 @@ class ModelServer:
         self.requests = 0
         self.usage = {'prompt_tokens': 0, 'completion_tokens': 0, 'total_tokens': 0}
         self.offered = {}      # turn -> tool names offered to the agent
+        self.snapshots = {}
+        self.markers = ()
         self.finished = set()  # turns whose last agent response carried no tool call
         self.errors = []
         self.models = set()
@@ -62,9 +64,10 @@ class ModelServer:
         self.httpd.shutdown()
         self.httpd.server_close()
 
-    def begin_turn(self, script=()):
+    def begin_turn(self, script=(), markers=()):
         with self.lock:
             self.turn += 1
+            self.markers = tuple(markers)
             self.pending = [dict(step) for step in script]
 
     def turn_calls(self, turn=None):
@@ -90,6 +93,17 @@ class ModelServer:
             self._attach_results(body.get('messages', []))
             offered = {t.get('function', {}).get('name') for t in body.get('tools') or []}
             self.offered.setdefault(self.turn, set()).update(offered)
+            # Retain counts only, never the prompt or the user's files.
+            system = ' '.join(str(m.get('content', '')) for m in body.get('messages', [])
+                              if m.get('role') == 'system')
+            snapshots = self.snapshots.setdefault(self.turn, [])
+            reminder = next((str(m.get('content', '')) for m in reversed(body.get('messages', []))
+                             if m.get('role') == 'user' and '<system-reminder>' in str(m.get('content', ''))), '')
+            snapshots.append({'step': len(snapshots)+1, 'tools': sorted(filter(None, offered)),
+                              'views': [name for name, label in [('writing', '最近可见文稿快照'),
+                                        ('drawing', '最近可见画布快照'), ('reading', '当前会话的 PDF 阅读位置')]
+                                        if label in reminder],
+                              'system': {key: system.count(key) for key in self.markers}})
             body['_offered'] = offered
         try:
             if self.mode == 'scripted':

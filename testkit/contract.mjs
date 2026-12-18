@@ -20,13 +20,14 @@ function stub(path) {
   })
 }
 
-const tools = [], routes = [], contexts = [], handlers = new Map()
+const tools = [], routes = [], contexts = [], sections = [], handlers = new Map()
 const recorded = {
   effect: fn => fn(),
   on: (event, fn) => { handlers.set(event, [...(handlers.get(event) ?? []), fn]); return () => {} },
   tools: {register: tool => { tools.push(tool); return () => {} }, include: () => {}},
   webServer: {register: route => { routes.push(route); return () => {} }},
-  systemPrompt: {context: c => { contexts.push(c); return () => {} }, variable: () => () => {}},
+  systemPrompt: {section: s => { sections.push(s); return () => {} },
+    context: c => { contexts.push(c); return () => {} }, variable: () => () => {}},
   workspaceFiles: {scopeOf: async () => null},
 }
 const ctx = new Proxy(recorded, {get: (target, key) => key in target ? target[key] : stub('ctx.' + String(key))})
@@ -51,6 +52,10 @@ for (const entry of entries) {
   catch (error) { fail(`${entry}: apply(ctx) threw: ${error.message}`) }
 }
 
+if (['dsh-writing','dsh-drawing','dsh-reading'].includes(pkg.name)) {
+  const rules = sections.filter(s => s.name === pkg.name + '-guidance')
+  if (rules.length !== 1 || rules[0].complete || !rules[0].text) fail('missing or invalid domain guidance')
+}
 const names = new Set()
 for (const tool of tools) {
   if (!/^[a-z][a-z0-9_]{0,63}$/.test(tool?.name ?? '')) fail('tool name not snake_case: ' + tool?.name)
@@ -86,6 +91,7 @@ for (const fn of handlers.get('dispose') ?? []) {
 }
 
 const result = {plugin: pkg.name, pass: failures.length === 0, failures,
+  sections: sections.map(s => s.name),
   tools: tools.map(t => t?.name), routes: routes.map(r => r.path), contexts: contexts.map(c => c?.name)}
 console.log(JSON.stringify(result))
 process.exit(result.pass ? 0 : 1)

@@ -162,9 +162,10 @@ class Session:
             return record
         try:
             if 'say' in step:
-                model.begin_turn(step.get('script', []) if self.mode == 'scripted' else [])
+                model.begin_turn(step.get('script', []) if self.mode == 'scripted' else [], expect_.get('system_counts', {}))
                 self._say(page, model, step['say'])
                 record['tool_calls'] = model.turn_calls()
+                record['requests'] = list(model.snapshots.get(model.turn, []))
             for action in step.get('do', []):
                 self._do(page, action)
             self._check(page, host, model, record, expect_, before)
@@ -210,6 +211,18 @@ class Session:
 
     def _check(self, page, host, model, record, want, before):
         calls = record['tool_calls']
+        if 'system_counts' in want or 'each_offered' in want or 'initial_views' in want:
+            requests = [r for r in record.get('requests', []) if r['tools']]
+            if not requests:
+                raise StepFailed('no agent request with tools')
+            if not set(want.get('initial_views', [])).issubset(requests[0]['views']):
+                raise StepFailed(f'initial view context mismatch: {requests[0]["views"]}')
+            for request in requests:
+                if request['system'] != want.get('system_counts', {}):
+                    raise StepFailed(f'prompt mismatch: {request["system"]}')
+                missing = set(want.get('each_offered', [])) - set(request['tools'])
+                if missing:
+                    raise StepFailed(f'missing at step {request["step"]}: {sorted(missing)}')
         if want.get('tools'):
             missing = match_in_order(want['tools'], calls)
             if missing:
@@ -230,6 +243,8 @@ class Session:
                 expect(locator).to_be_visible(timeout=15000)
             else:
                 expect(locator).to_be_hidden(timeout=15000)
+            if 'contains' in spec:
+                expect(locator).to_contain_text(str(spec['contains']), timeout=15000)
             if 'value' in spec:
                 expect(locator).to_have_value(str(spec['value']), timeout=15000)
         for name, old in before.items():
