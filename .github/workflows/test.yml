@@ -15,6 +15,6 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - run: python -m pip install pytest httpx
+      - run: python -m pip install pytest httpx pyyaml
       - name: L1 unit tests
         run: python -B -m pytest -q tests -p no:cacheprovider

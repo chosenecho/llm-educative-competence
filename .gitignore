@@ -1,6 +1,5 @@
 # Dependencies
 node_modules/
-pi_bench/node_modules/
 __pycache__/
 *.py[cod]
 .venv/
@@ -8,20 +7,13 @@ venv/
 
 # Temporary / smoke test outputs
 results/smoke_records.jsonl
-results/pi_smoke_raw_trajectories.jsonl
-results/pi_v2_smoke_raw.jsonl
-results/blind_scratch/
 results/runs/
-pi_bench/*.db
-pi_bench/bare_sandbox/
-pi_bench/smoke_sdk.mjs
 
 # OS / Editor / Local secrets
 .DS_Store
 Thumbs.db
 .env
 .env.*
-!.env.example
 *.log
 
 # Local browser snapshots

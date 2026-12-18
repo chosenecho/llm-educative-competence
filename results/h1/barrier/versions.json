@@ -1,8 +1,0 @@
-{
-  "dsh-llm": "0.3.0-rc.2",
-  "dsh-commands": "0.3.0-rc.2",
-  "dsh-app-boot": "0.3.0-rc.2",
-  "dsh-agent-loop-testkit": "0.3.0-rc.2",
-  "dsh-agent-loop": "0.3.0-rc.2",
-  "cordis": "4.2.0"
-}

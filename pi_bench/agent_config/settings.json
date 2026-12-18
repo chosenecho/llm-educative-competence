@@ -1,6 +1,0 @@
-{
-  "compaction": {
-    "enabled": false
-  },
-  "quietStartup": true
-}

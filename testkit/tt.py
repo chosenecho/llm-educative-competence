@@ -1,9 +1,10 @@
 """Try Together test entry. Repositories are expected as siblings of try-together.
 
 python -B testkit/tt.py setup                          # pinned Node + DSH runtime, browser check
-python -B testkit/tt.py test                           # every repository, L0-L3
+python -B testkit/tt.py test                           # engineering regression, every repository, L0-L3
 python -B testkit/tt.py test reading --level L3 --case P02
-python -B testkit/tt.py test reading --level L4 --budget 80000   # real model through the local gateway
+python -B testkit/tt.py accept [WR-01 ...]             # load AI product-acceptance cards
+python -B testkit/tt.py evaluate [EV-01 ...]           # load real-model evaluations
 python -B testkit/tt.py up reading writing [--real --budget 80000]
 """
 import argparse
@@ -20,6 +21,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 import config  # noqa: E402
+import matrix  # noqa: E402
 import runtime  # noqa: E402
 
 LEVELS = ['L0', 'L1', 'L2', 'L3', 'L4']
@@ -93,24 +95,28 @@ def contract_case(cfg, plugin, out, env):
     return case
 
 
-def scenario_cases(cfg, target, level, case_filter, out):
+def regression_folder(cfg, target):
+    return (config.ROOT if target == SERIES else config.plugin_repo(cfg, target)) / 'tests' / matrix.REGRESSION_DIR
+
+
+def regression_cases(cfg, target, level, case_filter, out):
+    """Run only scripted engineering regressions; real-model lanes load separately."""
     import scenario
-    folder = (config.ROOT if target == SERIES else config.plugin_repo(cfg, target)) / 'tests' / 'scenarios'
-    found = scenario.load(folder, case_filter)
+    entries = matrix.load_regression(regression_folder(cfg, target))
+    found = entries if case_filter is None else [
+        entry for entry in entries if case_filter == entry.id or case_filter in entry.covers
+    ]
     if not found:
+        if case_filter is not None:
+            return
         yield {'id': f'{target}/{level}', 'level': level, 'status': 'unverified',
-               'reason': 'no scenario in tests/scenarios' + (f' matching {case_filter}' if case_filter else '')}
-    for sc in found:
+               'reason': 'no scenario in tests/scenarios'}
+    for entry in found:
+        sc = entry.data
         if level in sc.get('skip', {}):
             yield {'id': sc['id'], 'level': level, 'status': 'unverified', 'reason': sc['skip'][level]}
             continue
-        if level == 'L4' and cfg['model']['budget_tokens'] <= 0:
-            yield {'id': sc['id'], 'level': level, 'status': 'unverified', 'reason': 'token budget exhausted'}
-            continue
         result = scenario.Session(cfg, level, sc, out / level / sc['id']).run()
-        if level == 'L4':
-            cfg['model']['budget_tokens'] -= result['usage']['total_tokens']
-            cfg['model']['budget_tokens'] -= result.get('estimated_budget_tokens', 0)
         yield result
 
 
@@ -129,29 +135,33 @@ def write_summary(report, out):
 
 
 def cmd_test(cfg, args):
+    """Engineering regression: automatic, scripted model for L3, never real-model lanes."""
     levels = parse_levels(args.level)
     if 'L4' in levels:
-        if not args.budget or args.budget < 0:
-            raise SystemExit('L4 calls the real model and costs tokens; pass --budget <tokens> to confirm')
-        cfg['model']['budget_tokens'] = args.budget
-        print(f'L4 uses {cfg["model"]["route"]} via {cfg["model"]["gateway"]}, budget {args.budget} tokens', flush=True)
+        raise SystemExit('L4 真实模型不属于工程回归；产品验收卡用 tt.py accept，真实模型评估用 tt.py evaluate')
     plugins, others = resolve_targets(cfg, args.targets)
+    if args.case is not None:
+        available = []
+        for target in plugins:
+            available.extend(matrix.load_regression(regression_folder(cfg, target)))
+        matrix.select_regression(available, args.case)
     if any(level in levels for level in ('L2', 'L3', 'L4')) and plugins:
         runtime.ensure(cfg)
     run = datetime.now().strftime('%Y%m%d-%H%M%S') + '-' + uuid.uuid4().hex[:6]
     out = args.out or config.ROOT / 'results' / 'runs' / run
     out.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONUTF8': '1', 'PYTHONIOENCODING': 'utf-8'}
-    report = {'run': run, 'levels': levels,
+    report = {'run': run, 'lane': 'regression', 'levels': levels,
               'env': {'os': platform.platform(), 'python': platform.python_version(),
                       'node': subprocess.run(['node', '-v'], capture_output=True, text=True).stdout.strip() or None,
                       'test_node': cfg['runtime']['node'], 'dsh': cfg['runtime']['dsh'],
-                      'model_route': cfg['model']['route'] if 'L4' in levels else None},
+                      'model_route': None},
               'builds': {}, 'cases': []}
 
     def add(cases):
         for case in cases:
             case.setdefault('mocked', None)
+            case.setdefault('lane', 'regression')
             report['cases'].append(case)
             print(f"{STATUS_MARK[case['status']]} {case['id']:40} {case['level']} {case.get('reason') or ''}"[:220], flush=True)
 
@@ -161,9 +171,8 @@ def cmd_test(cfg, args):
             add([command_case(f'{name}/L1', 'L1', PYTHON_REPOS[name], config.SERIES / name, out / f'{name}-L1.log', env)])
     for plugin in plugins:
         if plugin == SERIES:
-            for level in ('L3', 'L4'):
-                if level in levels:
-                    add(scenario_cases(cfg, SERIES, level, args.case, out))
+            if 'L3' in levels:
+                add(regression_cases(cfg, SERIES, 'L3', args.case, out))
             continue
         repo = config.plugin_repo(cfg, plugin)
         report['builds'][plugin] = {'repo': repo.name, **git_state(repo),
@@ -174,9 +183,8 @@ def cmd_test(cfg, args):
             add([command_case(f'{plugin}/L1', 'L1', [shutil.which('npm') or 'npm', 'test'], repo, out / f'{plugin}-L1.log', env)])
         if 'L2' in levels:
             add([contract_case(cfg, plugin, out, env)])
-        for level in ('L3', 'L4'):
-            if level in levels:
-                add(scenario_cases(cfg, plugin, level, args.case, out))
+        if 'L3' in levels:
+            add(regression_cases(cfg, plugin, 'L3', args.case, out))
     report['usage'] = {k: sum((c.get('usage') or {}).get(k, 0) for c in report['cases'])
                        for k in ('prompt_tokens', 'completion_tokens', 'total_tokens')}
     report['estimated_budget_tokens'] = sum(c.get('estimated_budget_tokens', 0) for c in report['cases'])
@@ -239,6 +247,50 @@ def cmd_up(cfg, args):
     return 0
 
 
+def cmd_accept(cfg, args):
+    """Show AI product-acceptance cards. This only loads cards; it does not judge them."""
+    entries = matrix.load_acceptance()
+    if not args.ids:
+        print('AI 验收卡（真实模型；工程回归之外的产品能力验收入口）')
+        for entry in entries:
+            pending = matrix.pending_acceptance_sections(entry)
+            state = '骨架待填：' + '、'.join(pending) if pending else '已填写'
+            print(f'{entry.id:8} {entry.plugin:8} {state:18} {entry.path.relative_to(config.ROOT)}')
+        return 0
+    selected = []
+    for case in args.ids:
+        selected.extend(entry for entry in matrix.select_entry(entries, case) if entry not in selected)
+    for index, entry in enumerate(selected):
+        if index:
+            print()
+        print(entry.text.rstrip())
+        pending = matrix.pending_acceptance_sections(entry)
+        if pending:
+            print(f'\n[骨架] {entry.id} 尚未填写：{"、".join(pending)}；不能据此判定通过或失败。')
+    return 0
+
+
+def cmd_evaluate(cfg, args):
+    """Show real-model evaluations. No evaluation entries are defined in the skeleton."""
+    entries = matrix.load_evaluations()
+    if not args.ids:
+        if not entries:
+            print('暂无真实模型评估用例。格式见 tests/evaluations/README.md；评估不是发版必过项。')
+            return 0
+        print('真实模型评估（独立记录，不作为日常提交或发版必过项）')
+        for entry in entries:
+            print(f'{entry.id:8} {entry.plugin:8} {entry.path.relative_to(config.ROOT)}')
+        return 0
+    selected = []
+    for case in args.ids:
+        selected.extend(entry for entry in matrix.select_entry(entries, case) if entry not in selected)
+    for index, entry in enumerate(selected):
+        if index:
+            print()
+        print(entry.text.rstrip())
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest='command', required=True)
@@ -247,15 +299,23 @@ def main():
     test.add_argument('targets', nargs='*')
     test.add_argument('--level', default='L0-L3')
     test.add_argument('--case')
-    test.add_argument('--budget', type=int)
     test.add_argument('--out', type=Path)
+    accept = sub.add_parser('accept')
+    accept.add_argument('ids', nargs='*')
+    evaluate = sub.add_parser('evaluate')
+    evaluate.add_argument('ids', nargs='*')
     up = sub.add_parser('up')
     up.add_argument('targets', nargs='+')
     up.add_argument('--real', action='store_true')
     up.add_argument('--budget', type=int)
     args = parser.parse_args()
     cfg = config.load()
-    return {'setup': cmd_setup, 'test': cmd_test, 'up': cmd_up}[args.command](cfg, args)
+    try:
+        return {'setup': cmd_setup, 'test': cmd_test, 'accept': cmd_accept,
+                'evaluate': cmd_evaluate, 'up': cmd_up}[args.command](cfg, args)
+    except matrix.MatrixLookupError as error:
+        print(error, file=sys.stderr)
+        return 2
 
 
 if __name__ == '__main__':

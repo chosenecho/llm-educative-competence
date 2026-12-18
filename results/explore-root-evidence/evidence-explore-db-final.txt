@@ -1,9 +1,0 @@
-profiles [{"id": 1, "uuid": "e5fe2e34-f07c-4b4f-b64b-77d9433ff09c", "name": "Test", "created": "2026-12-17T05:06:45.754Z", "since": "2026-12-17T05:06:45.754Z", "generation": 0}]
-selection [{"id": 1, "profile": 1, "version": 1}]
-session_profiles [{"session": "session-35b9a792-60e3-4c84-811b-9f7eb778b0a8", "profile": 1}, {"session": "session-855fe170-d6c7-4892-a050-ad94ec63da82", "profile": 1}, {"session": "session-8c88001b-29c0-4516-b005-162f91c912a6", "profile": 1}]
-notes [{"id": 1, "profile": 1, "space": "/home/lab/series-isolated/writing/home", "topic": "\u5de5\u5177\u7ed3\u679c", "quote": "\u5199\u4f5c\u5de5\u5177\u5df2\u4fdd\u5b58\u5e76\u5c55\u793a ocean-note.md", "time": "2026-12-17T05:07:44.757Z", "source": "[\"session-35b9a792-60e3-4c84-811b-9f7eb778b0a8\",\"call_00_wU6gJpYOnqtxRa5SIT4x8046\",\"tool\"]"}, {"id": 2, "profile": 1, "space": "/home/lab/series-isolated/writing/home", "topic": "\u53ef\u80fd\u6027", "quote": "\u6211\u4eca\u5929\u60f3\u968f\u4fbf\u63a2\u7d22\u4e00\u4e0b\uff0c\u4e5f\u60f3\u63a5\u89e6\u4e00\u4e2a\u6211\u6ca1\u8bd5\u8fc7\u7684\u964c\u751f\u9886\u57df\u3002", "time": "2026-12-17T05:12:04.536Z", "source": "[\"session-8c88001b-29c0-4516-b005-162f91c912a6\",\"30989e60-2dcc-471a-89de-c93222cf5ca5\"]"}]
-activities [{"id": 1, "profile": 1, "space": "/home/lab/series-isolated/writing/home", "title": "\u5199\u4f5c \u00b7 ocean-note.md"}]
-activity_events [{"note": 1, "activity": 1, "progress": "\u5199\u4f5c\u5de5\u5177\u5df2\u4fdd\u5b58\u5e76\u5c55\u793a ocean-note.md", "decision": null, "question": null, "file": null, "related": null, "reason": null}]
-votes []
-processed []
-FILE /opt/ka-dsh-lab/home/lab/series-isolated/writing/home/ocean-note.md
