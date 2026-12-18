@@ -2,10 +2,11 @@ import {mkdtempSync,rmSync,appendFileSync,writeFileSync,readFileSync} from 'node
 import assert from 'node:assert/strict'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
-import {instruction,update,parseResult} from '../plugins/dsh-explore/inference.mjs'
-import {connect} from '../plugins/dsh-explore/store.mjs'
+import {instruction,update,parseResult} from '../../explore-together/inference.mjs'
+import {createProfile} from '../../explore-together/profiles.mjs'
+import {connect} from '../../explore-together/store.mjs'
 
-import {search,detail} from '../plugins/dsh-explore/activities.mjs'
+import {search,detail} from '../../explore-together/activities.mjs'
 const live=process.argv[2]==='--live'
 const file=process.argv[3]??'results/explore-activities.jsonl'
 if(live)writeFileSync(file,'',{flag:'wx'})
@@ -14,6 +15,7 @@ const root=mkdtempSync(join(tmpdir(),'ka-synthetic-'))
 process.env.DSH_HOME=root
 let close,calls=0
 const db=connect({on(_,fn){close=fn}})
+const profile=createProfile(db,'Synthetic').id
 const model='auto/deepseek-v4.1-flash'
 async function ask(input,r,system=instruction) {
   if(calls>=7) throw Error('limit')
@@ -41,7 +43,7 @@ async function ask(input,r,system=instruction) {
   if(system===instruction)try{r.output=parseResult(answer)}catch{r.invalidLength=answer.length}
   return answer
 }
-const space=root
+const scope={profile,space:root}
 writeFileSync(join(root,'old-street.md'),'旧街旁白合成样例')
 const cases=[
  '我有点想做一段家乡声音纪录片，但还没开始。',
@@ -51,17 +53,17 @@ const cases=[
  '我今天给老街声音纪录片补录了三段环境声，下一步还没决定用哪一段。',
  '把这句话翻译成英语，只给译文：我在桥边等你。',
  '我想试点新东西，但只有十分钟，不想再做老街的事了。']
-const guide=readFileSync(new URL('../plugins/dsh-explore/guidance.md',import.meta.url),'utf8')
+const guide=readFileSync(new URL('../../explore-together/guidance.md',import.meta.url),'utf8')
 try{
  for(const [i,text] of cases.entries()){
   const r={text,source:'synthetic-'+i,time:new Date(Date.UTC(2026,0,1+i)).toISOString()}
   const row=rows[i]
   if(!live)assert.equal(row.text,text)
   try{
-   if(i<5)await update(db,{...r,space},input=>live?ask(input,r):JSON.stringify(row.output??{}),()=>true)
-   else r.reply=live?await ask(text,r,guide+'\n近期活动 '+JSON.stringify(search(db,space))):row.reply
+   if(i<5)await update(db,{...r,...scope},input=>live?ask(input,r):JSON.stringify(row.output??{}),()=>true)
+   else r.reply=live?await ask(text,r,guide+'\n近期活动 '+JSON.stringify(search(db,scope))):row.reply
   }catch(e){r.error=e.name}
-  r.index=search(db,space)
+  r.index=search(db,scope)
   if(!live){
    assert.equal(r.error,undefined)
    if(i===0)assert.deepEqual(r.index,[])
@@ -71,9 +73,9 @@ try{
   console.log(i,r.error??r.reply??r.index)
  }
  if(!live){
-  const items=search(db,space)
+  const items=search(db,scope)
   assert.equal(items.length,2)
-  const events=title=>detail(db,space,items.find(x=>x.title===title).id).events
+  const events=title=>detail(db,scope,items.find(x=>x.title===title).id).events
   const story=events('家庭口述史'),film=events('老街声音纪录片')
   assert.equal(story.length,2)
   assert.equal(film.length,2)

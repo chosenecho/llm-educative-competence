@@ -5,7 +5,7 @@ import {join,resolve,sep} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import vm from 'node:vm'
 import assert from 'node:assert/strict'
-import {nativeBridge} from '../plugins/dsh-writing/native.mjs'
+import {nativeBridge} from '../../write-together/native.mjs'
 if(!process.argv[2])throw Error('Supply local node_modules/@deepseek-ai path')
 const root=resolve(process.argv[2])
 const load=p=>import(pathToFileURL(join(root,p,'lib/index.js')).href)
@@ -40,7 +40,7 @@ try {
    const info=await fs.stat(target),bytes=await fs.readBytes(target,undefined,1048576)
    return {ok:true,json:async()=>({text:new TextDecoder().decode(bytes),version:info.version,workspaceId:dir})}
   }}
- const source=await readFile(new URL('../plugins/dsh-writing/client.js',import.meta.url),'utf8')
+ const source=await readFile(new URL('../../write-together/client.js',import.meta.url),'utf8')
  vm.runInNewContext(source.replace('const editors=new Map()','const editors=new Map();globalThis.model=editor("synthetic")'),sandbox)
  const m=sandbox.model
  assert.ok(await m.open('read',file))

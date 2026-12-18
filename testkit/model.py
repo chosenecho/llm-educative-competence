@@ -1,0 +1,268 @@
+"""OpenAI-compatible model endpoint for the test host.
+
+scripted: each user turn gets a list of tool calls; they are returned one per agent request,
+          then the turn ends with a short text reply. No network. A string argument "$last.a.b"
+          is replaced with that field of the previous tool result (JSON), e.g. a document id.
+          Requests that offer no tools (background helpers) get the short reply and keep the script.
+relay:    requests are forwarded to the gateway with the configured route. Usage is metered and
+          the run stops at the token budget.
+Both modes record every tool call the model made and the result the host returned.
+"""
+import http.client
+import json
+import threading
+import time
+import uuid
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlsplit
+
+MODEL_ID = 'tt-model'
+FINAL_TEXT = '好的，已完成。'
+
+
+class BudgetExceeded(Exception):
+    pass
+
+
+class ModelServer:
+    def __init__(self, cfg, mode):
+        if mode not in ('scripted', 'relay'):
+            raise ValueError(mode)
+        self.cfg, self.mode = cfg, mode
+        self.lock = threading.Lock()
+        self.relay_lock = threading.Lock()
+        self.usage_unknown = False
+        self.turn = 0
+        self.pending = []
+        self.calls = []        # every tool call: {turn, name, args, id, result}
+        self.requests = 0
+        self.usage = {'prompt_tokens': 0, 'completion_tokens': 0, 'total_tokens': 0}
+        self.offered = {}      # turn -> tool names offered to the agent
+        self.finished = set()  # turns whose last agent response carried no tool call
+        self.errors = []
+        self.models = set()
+        server = self
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_POST(self):
+                server._handle(self)
+
+        self.httpd = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+        self.port = self.httpd.server_address[1]
+        threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
+
+    @property
+    def base_url(self):
+        return f'http://127.0.0.1:{self.port}/v1'
+
+    def close(self):
+        self.httpd.shutdown()
+        self.httpd.server_close()
+
+    def begin_turn(self, script=()):
+        with self.lock:
+            self.turn += 1
+            self.pending = [dict(step) for step in script]
+
+    def turn_calls(self, turn=None):
+        turn = self.turn if turn is None else turn
+        return [c for c in self.calls if c['turn'] == turn]
+
+    def _attach_results(self, messages):
+        by_id = {c['id']: c for c in self.calls}
+        for m in messages:
+            if m.get('role') == 'tool' and m.get('tool_call_id') in by_id:
+                content = m.get('content')
+                if isinstance(content, list):
+                    content = ' '.join(p.get('text', '[' + p.get('type', '?') + ']') for p in content if isinstance(p, dict))
+                by_id[m['tool_call_id']]['result'] = str(content)[:4000]
+
+    def _handle(self, h):
+        if urlsplit(h.path).path != '/v1/chat/completions':
+            h.send_error(404)
+            return
+        body = json.loads(h.rfile.read(int(h.headers.get('Content-Length') or 0)) or b'{}')
+        with self.lock:
+            self.requests += 1
+            self._attach_results(body.get('messages', []))
+            offered = {t.get('function', {}).get('name') for t in body.get('tools') or []}
+            self.offered.setdefault(self.turn, set()).update(offered)
+            body['_offered'] = offered
+        try:
+            if self.mode == 'scripted':
+                self._scripted(h, body)
+            else:
+                with self.relay_lock:
+                    self._relay(h, body)
+        except BudgetExceeded:
+            self.errors.append('token budget exceeded')
+            h.send_error(429, 'testkit token budget exceeded')
+        except Exception as error:
+            self.errors.append(f'{type(error).__name__}: {error}')
+            try:
+                h.send_error(502)
+            except OSError:
+                pass
+
+    def _resolve(self, value):
+        if isinstance(value, dict):
+            return {k: self._resolve(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [self._resolve(v) for v in value]
+        if isinstance(value, str) and value.startswith('$last.'):
+            last = next((c for c in reversed(self.calls) if c['result']), None)
+            current = json.loads(last['result']) if last else None
+            for key in value[len('$last.'):].split('.'):
+                current = current[int(key)] if isinstance(current, list) else (current or {}).get(key)
+            if current is None:
+                raise ValueError(f'{value} not found in previous tool result')
+            return current
+        return value
+
+    def _scripted(self, h, body):
+        agent = bool(body['_offered'])
+        with self.lock:
+            turn = self.turn
+            step = None
+            if agent and self.pending:
+                head = self.pending[0]
+                last = self.calls[-1] if self.calls and self.calls[-1]['turn'] == turn else None
+                polling = 'until' in head and last and last['name'] == head['tool'] and head.get('_tries')
+                if polling and head['until'] not in (last['result'] or '') and head['_tries'] < head.get('max', 10):
+                    step = head
+                elif polling:
+                    self.pending.pop(0)
+                    head = self.pending[0] if self.pending else None
+                    step = head
+                else:
+                    step = head
+                if step is not None:
+                    step['_tries'] = step.get('_tries', 0) + 1
+                    if 'until' not in step:
+                        self.pending.pop(0)
+        if step and step.get('_tries', 1) > 1:
+            time.sleep(step.get('interval_ms', 1000) / 1000)
+        if step and step['tool'] not in body['_offered']:
+            self.errors.append(f'scripted tool {step["tool"]} not offered by host')
+            step = None
+        if step:
+            call = {'turn': turn, 'id': 'call_' + uuid.uuid4().hex[:12], 'name': step['tool'],
+                    'args': self._resolve(step.get('args', {})), 'result': None}
+            self.calls.append(call)
+            delta = {'role': 'assistant', 'content': None, 'tool_calls': [{
+                'index': 0, 'id': call['id'], 'type': 'function',
+                'function': {'name': call['name'], 'arguments': json.dumps(call['args'], ensure_ascii=False)}}]}
+            finish = 'tool_calls'
+        else:
+            delta, finish = {'role': 'assistant', 'content': FINAL_TEXT}, 'stop'
+            if agent:
+                self.finished.add(turn)
+        usage = {'prompt_tokens': 0, 'completion_tokens': 0, 'total_tokens': 0}
+        chunks = [{'choices': [{'index': 0, 'delta': delta, 'finish_reason': None}]},
+                  {'choices': [{'index': 0, 'delta': {}, 'finish_reason': finish}]},
+                  {'choices': [], 'usage': usage}]
+        if not body.get('stream'):
+            message = {k: v for k, v in delta.items() if v is not None}
+            self._json(h, {'id': 'chatcmpl-tt', 'object': 'chat.completion', 'created': int(time.time()), 'model': MODEL_ID,
+                           'choices': [{'index': 0, 'message': message, 'finish_reason': finish}], 'usage': usage})
+            return
+        h.send_response(200)
+        h.send_header('Content-Type', 'text/event-stream')
+        h.end_headers()
+        for chunk in chunks:
+            event = {'id': 'chatcmpl-tt', 'object': 'chat.completion.chunk', 'created': int(time.time()), 'model': MODEL_ID, **chunk}
+            h.wfile.write(b'data: ' + json.dumps(event, ensure_ascii=False).encode() + b'\n\n')
+        h.wfile.write(b'data: [DONE]\n\n')
+
+    def _json(self, h, value):
+        data = json.dumps(value, ensure_ascii=False).encode()
+        h.send_response(200)
+        h.send_header('Content-Type', 'application/json')
+        h.send_header('Content-Length', str(len(data)))
+        h.end_headers()
+        h.wfile.write(data)
+
+    def _relay(self, h, body):
+        model = self.cfg['model']
+        if self.usage_unknown or self.usage['total_tokens'] >= model['budget_tokens']:
+            raise BudgetExceeded()
+        agent = bool(body.pop('_offered'))
+        body = {**body, 'model': model['route']}
+        if body.get('stream'):
+            body['stream_options'] = {'include_usage': True}
+        target = urlsplit(model['gateway'])
+        conn = http.client.HTTPConnection(target.hostname, target.port, timeout=300)
+        previous = self.usage['total_tokens']
+        try:
+            conn.request('POST', target.path.rstrip('/') + '/chat/completions', json.dumps(body).encode(),
+                         {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + model['gateway_key']})
+            response = conn.getresponse()
+            h.send_response(response.status)
+            h.send_header('Content-Type', response.getheader('Content-Type', 'application/json'))
+            h.end_headers()
+            with self.lock:
+                turn = self.turn
+            if not body.get('stream'):
+                data = response.read()
+                h.wfile.write(data)
+                if response.status == 200:
+                    value = json.loads(data)
+                    self._meter(value.get('usage'), value.get('model'))
+                    tool_calls = (value.get('choices') or [{}])[0].get('message', {}).get('tool_calls') or []
+                    for tc in tool_calls:
+                        self._record(turn, tc['id'], tc['function']['name'], tc['function'].get('arguments'))
+                    if not tool_calls and agent:
+                        self.finished.add(turn)
+                else:
+                    self.errors.append(f'gateway HTTP {response.status}')
+                return
+            if response.status != 200:
+                h.wfile.write(response.read())
+                self.errors.append(f'gateway HTTP {response.status}')
+                return
+            calls = {}
+            for raw in response:
+                h.wfile.write(raw)
+                h.wfile.flush()
+                line = raw.strip()
+                if not line.startswith(b'data:') or line[5:].strip() == b'[DONE]':
+                    continue
+                chunk = json.loads(line[5:])
+                self._meter(chunk.get('usage'), chunk.get('model'))
+                for choice in chunk.get('choices') or []:
+                    for tc in (choice.get('delta') or {}).get('tool_calls') or []:
+                        slot = calls.setdefault(tc.get('index', 0), {'id': None, 'name': '', 'args': ''})
+                        slot['id'] = tc.get('id') or slot['id']
+                        fn = tc.get('function') or {}
+                        slot['name'] += fn.get('name') or ''
+                        slot['args'] += fn.get('arguments') or ''
+            for slot in calls.values():
+                self._record(turn, slot['id'], slot['name'], slot['args'])
+            if not calls and agent:
+                self.finished.add(turn)
+        finally:
+            conn.close()
+            if self.usage['total_tokens'] == previous:
+                self.usage_unknown = True
+                self.errors.append('gateway returned no token usage, stopping relay')
+
+    def _meter(self, usage, model):
+        if model:
+            self.models.add(model)
+        if usage:
+            if not usage.get('total_tokens'):
+                usage = {**usage, 'total_tokens': (usage.get('prompt_tokens') or 0) + (usage.get('completion_tokens') or 0)}
+            with self.lock:
+                for key in self.usage:
+                    self.usage[key] += usage.get(key) or 0
+
+    def _record(self, turn, call_id, name, arguments):
+        try:
+            args = json.loads(arguments) if arguments else {}
+        except json.JSONDecodeError:
+            args = {'_raw': arguments}
+        with self.lock:
+            self.calls.append({'turn': turn, 'id': call_id, 'name': name, 'args': args, 'result': None})

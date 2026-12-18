@@ -10,23 +10,29 @@
 | --- | --- | --- | --- | --- |
 | L0 静态检查 | 插件清单、导出文件、图标、补丁文件、测试入口，提交的构建产物与重新构建一致 | 本机或 CI | 无 | 离线模拟 |
 | L1 单元测试 | 各仓库 `npm test`，本仓库和插件索引的 Python 测试 | 本机或 CI | 无 | 离线模拟 |
-| L2 宿主契约 | 共享假宿主加载 `index.mjs`，核对工具注册、路由鉴权、工具调用回放 | 本机或 CI | 无 | 离线模拟 |
+| L2 宿主契约 | 共享假宿主加载 `index.mjs`，核对工具注册、路由鉴权和资源释放 | 本机 | 无 | 离线模拟 |
 | L3 真宿主加剧本模型 | 临时目录启动真实 DSH Web，模型按剧本返回工具调用，Playwright 操作界面 | 本机或算力机 | 无 | 实际宿主，模拟模型 |
-| L4 真宿主加真模型 | 算力机隔离宿主，经 Magpie 网关调用 DeepSeek V4.1 Flash | 算力机 | 按量计费 | 实际宿主，真实模型 |
+| L4 真宿主加真模型 | 隔离宿主经本机 Magpie 网关调用配置的模型 | 本机 | 按量计费 | 实际宿主，真实模型 |
 
 本人试用和真人研究不属于自动化测试，按 [AGENTS.md](../AGENTS.md) 单独记录。L3 验证工具链和呈现，结果应稳定可重复。L4 只回答真实模型能否自主选对工具，同一场景至少跑两次再下结论。
 
 ## 现在就能用
 
-从本仓库根目录运行。各仓库需与 try-together 并排检出。
+从本仓库根目录运行。完整测试需要同级目录中的 read-together、draw-together、write-together、explore-together、search-together 和 dsh-plugin-index。准备 Python 3.12、Node 24 和 npm。首次使用先安装依赖并运行 `setup`。只跑单个插件时可省略其他仓库及其专用依赖。
 
 ~~~powershell
-python -B testkit/run.py                          # 全部仓库的 L0 与 L1
-python -B testkit/run.py read-together            # 只测一个仓库
-node testkit/check_plugin.mjs ../draw-together    # 只做 L0
+python -m pip install pytest httpx -r testkit/requirements.txt -r ../search-together/requirements-ocr.txt
+python -m playwright install chromium
+python -B testkit/tt.py setup
+python -B testkit/tt.py test                          # 全部仓库的 L0 至 L3
+python -B testkit/tt.py test reading --level L0-L1    # 只测一个插件的静态检查和单元测试
+python -B testkit/tt.py test reading --level L3 --case P02
+python -B testkit/tt.py test series --level L3        # 跨插件场景
+python -B testkit/tt.py test reading --level L4 --case P01 --budget 50000
+python -B testkit/tt.py up reading writing            # 保留隔离宿主，供手动试用
 ~~~
 
-结果写到 `results/runs/<时间>-<编号>/`，包括 `report.json` 和每一步的日志，目录不提交。需要存档的报告另行复制到 `results/` 下对应插件目录。
+结果写到 `results/runs/<时间>-<编号>/`，包括 `report.json`、`summary.md`、每一步日志和场景截图，目录不提交。需要存档的报告另行复制到 `results/` 下对应插件目录。
 
 各插件仓库的 `npm test` 是唯一的单元测试入口，不要直接调用 `node --test`。写作插件依赖 `npm test` 先安装 `markdown/` 的依赖。查找插件的 Python 测试需要 `requirements-ocr.txt` 中的依赖。每个仓库的 GitHub Actions 在推送和 PR 时运行 L0 与 L1。阅读和绘画另外重新构建，核对提交的 `bundle.js` 与构建结果一致。
 
@@ -63,57 +69,52 @@ node testkit/check_plugin.mjs ../draw-together    # 只做 L0
 
 `status` 的取值为 `pass`、`fail`、`unverified`、`na`，分别对应通过、未通过、未验证、不适用。插件仓库的 `acceptance.md` 引用报告，只补充人工结论和遗留风险。
 
-## 规划中：L2 至 L4
+## L2 至 L4
 
-### 环境配置和命令
+### 环境
 
-`testkit/env.toml` 集中记录 SSH 别名、实验室根目录、端口段、DSH 与 Node 版本、模型路由，可用环境变量覆盖。脚本不再写死 `pc-gpu`、`/opt/ka-dsh-lab`、`/mnt/d/Compute/...` 和固定端口。入口命令暂定为：
+`testkit/env.toml` 集中记录运行时版本、端口起点、模型路由和插件仓库名，可用 `TT_<分组>_<键>` 覆盖，例如 `TT_MODEL_BUDGET_TOKENS=50000`。每次运行使用新的临时目录和独立端口。登录 token、模型服务和宿主进程由 `tt.py` 管理。
 
-~~~powershell
-python -B testkit/tt.py env up --plugin reading --model scripted --where local
-python -B testkit/tt.py deploy reading
-python -B testkit/tt.py test reading --level L3
-python -B testkit/tt.py test reading --level L4 --case P01 --budget 50000
-python -B testkit/tt.py env down
-~~~
+L3 的模型服务按场景里的 `script` 返回工具调用，不访问外部模型。`up` 默认只回复，不调用工具。L4 和 `up --real` 经本机 Magpie 网关调用真实模型，必须显式传入正整数 `--budget`。一次运行的所有场景共用预算。按网关回报的用量在请求之间检查，最后一次请求可能超出余额。网关未返回用量时停止后续调用。
 
-这些命令合并现有的隔离宿主脚本（`series_isolated_host.py`、`dsh_web/start.ps1`、各插件的 `install-remote.py`），以及三种模型桩和中继（`StubModel`、`FlashRelay`、`LocalRelay`）。登录 token 由命令统一取得，测试脚本不再自己读日志。
-
-### 假宿主
-
-`testkit/fake_host.mjs` 提供 `apply(ctx)` 所需的 `tools`、`webServer`、`systemPrompt`、`workspaceFiles`、`fs` 和事件接口，并记录注册结果与调用。替代各仓库 `desktop-http.test.mjs` 中替换 import 的写法。
+命令退出码为 0 表示所选检查通过，1 表示失败，2 表示存在未验证的场景或命令行参数错误。报告和截图可能包含本机临时宿主信息，存档前先检查内容。
 
 ### 场景文件
 
-每个插件在 `tests/scenarios/` 下按验收编号写场景，L3 与 L4 共用。L3 按 `script` 回放模型响应，L4 交给真实模型，只核对断言。
+每个插件在 `tests/scenarios/` 下按验收编号写场景，跨插件场景放在本仓库的 `tests/scenarios/`。L3 与 L4 共用同一文件。L3 按 `script` 回放，L4 只核对 `expect`。
 
 ~~~yaml
 id: reading-P02-current-page
-plugin: reading
-covers: [P02]
+plugins: [reading]
+covers: [P02, P03]
 fixtures: [reading-demo.pdf]
 steps:
-  - say: 打开 reading-demo.pdf，翻译这一页
-    expect_tools: [{name: pages, args: {page: 1}}]
-    expect_ui: [{role: img, name: PDF 第 1 页}]
-  - manual: goto_page 3
-  - say: 翻译这一页
-    expect_tools: [{name: pages, args: {page: 3}}]
-    expect_files_unchanged: true
-script:
-  - {tool: open, args: {path: reading-demo.pdf}}
-  - {tool: pages, args: {page: 1}}
+  - say: 打开 reading-demo.pdf。
+    script:
+      - {tool: reading_document, args: {action: open, path: reading-demo.pdf, page: 1}}
+    expect:
+      ui:
+        - {label: PDF 第 1 页}
+  - do:
+      - {click: {role: button, name: 下一页}}
+  - say: 翻译这一页。
+    script:
+      - {tool: reading_document, args: {action: pages}}
+    expect:
+      tools:
+        - {name: reading_document, args: {action: pages}, result_contains: ['"pages":[2]']}
+      unchanged: [reading-demo.pdf]
 ~~~
 
-`say` 是用户原话，`manual` 是用户手动操作，`expect_*` 是可观察的通过条件。跨插件流程（如 `series_real_suite.py`）写成一个场景，`plugin` 列出涉及的插件。
+`say` 是用户原话，`do` 是界面操作，`expect` 检查工具调用、界面、文件内容和文件是否被改动。需要轮询的工具可在剧本步骤写 `until`。某个层级暂时不能跑时，在场景顶层写 `skip`，报告记为未验证并给出原因。
 
 ## 推进顺序
 
 | 步骤 | 内容 | 状态 |
 | --- | --- | --- |
-| 1 | 统一 `npm test` 入口，L0 检查，`testkit/run.py`，各仓库 CI 与 `TESTING.md` | 已完成，CI 待推送后首次运行确认 |
-| 2 | 环境配置、`tt` 命令、假宿主、剧本模型，以阅读插件为试点，把 `live-*.py` 迁成场景 | 未开始 |
-| 3 | 推广到绘画、写作、查找、探索和跨插件流程，覆盖 P01 至 P08 | 未开始 |
-| 4 | 旧脚本和截图归档到 `results/`，删除 `plugins/dsh-*` 副本，脚本改为引用独立仓库 | 未开始 |
+| 1 | 统一 `npm test` 入口、L0 检查、各仓库 CI 与 `TESTING.md` | 已完成，首次 CI 通过 |
+| 2 | `env.toml`、`tt.py`、宿主契约、剧本模型，阅读场景迁入 `tests/scenarios/` | 已完成本地实现 |
+| 3 | 绘画、写作、查找、探索和跨插件场景 | 已覆盖各插件现有 P 级场景，未覆盖全部 P01 至 P08 |
+| 4 | 五个插件的脚本、文档和查找基准迁入独立仓库或改用独立仓库路径 | 已移除五份重复源码 |
 
-`plugins/dsh-*` 与独立仓库已有差异。步骤 4 前修改插件只改独立仓库，副本仅供尚未迁移的旧脚本使用。
+历史记录中的旧路径可对照[迁移前的插件目录](https://github.com/ChosenEcho/try-together/tree/37546f55df5d4dfac60ecbc944203eaa22c1e8b7/plugins)。制作与地图仍保留在本仓库。查找插件的旧基准见 [benchmarks](https://github.com/ChosenEcho/search-together/tree/main/benchmarks)。

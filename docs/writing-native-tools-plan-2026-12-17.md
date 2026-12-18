@@ -1,5 +1,7 @@
 # 写作插件复用 Harness 原生文件工具实施计划
 
+本文保留当时的路径和命令。可查阅[迁移前的插件目录](https://github.com/ChosenEcho/try-together/tree/37546f55df5d4dfac60ecbc944203eaa22c1e8b7/plugins)，当前测试入口见[测试约定](testing.md)。
+
 2026-12-17 制定，2026-12-18 实现并完成本地验证。远端部署、真实模型自主选择及桌面端仍未验证。
 
 ## 目标与范围
@@ -186,7 +188,7 @@
 
 - [Harness 原生 read/write/edit 工具](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/fs/tool-fs/README.zh.md)
 - [Harness str_replace_editor](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/fs/tool-str-replace-editor/README.zh.md)
-- [本地插件说明](../plugins/dsh-writing/README.md)
+- [本地插件说明](https://github.com/ChosenEcho/try-together/blob/37546f55df5d4dfac60ecbc944203eaa22c1e8b7/plugins/dsh-writing/README.md)
 - [插件开发约定](domain-plugins.md)
 - [交互原则](decisions/004-workspace-interaction.md)
 

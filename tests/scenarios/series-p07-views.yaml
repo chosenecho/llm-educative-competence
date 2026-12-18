@@ -1,0 +1,50 @@
+id: series-P07-multiple-views
+title: 保留文稿，依次打开并收起阅读器和画布，核对作品内容
+plugins: [writing, reading, drawing]
+covers: [P07]
+fixtures: [reading-demo.pdf]
+steps:
+  - say: 新建 旁白.md，写一句“老街的桥边有个渡口。”，在旁边展开。
+    script:
+      - {tool: writing_editor, args: {action: create, path: 旁白.md, text: 老街的桥边有个渡口。}}
+    expect:
+      ui:
+        - {role: textbox, name: 写作正文}
+      files:
+        旁白.md: {contains: [老街的桥边有个渡口。]}
+  - say: 打开 reading-demo.pdf 第二页给我看，文稿保留。
+    script:
+      - {tool: reading_document, args: {action: open, path: reading-demo.pdf, page: 2}}
+    expect:
+      ui:
+        - {label: PDF 第 2 页}
+        - {text: 旁白.md}
+  - say: 只收起阅读器，文稿保留。
+    script:
+      - {tool: reading_document, args: {action: close}}
+    expect:
+      ui:
+        - {label: PDF 第 2 页, state: hidden}
+        - {text: 旁白.md}
+      files:
+        旁白.md: {contains: [老街的桥边有个渡口。]}
+  - say: 画一座桥的简笔画，保存为 bridge.svg 并展开。
+    script:
+      - {tool: drawing_canvas, args: {action: draw, objects: [{type: line, x: 80, y: 240, x2: 420, y2: 240, stroke: '#1f2937'}, {type: path, d: 'M80 240 Q250 120 420 240', stroke: '#1f2937', fill: none}]}}
+      - {tool: drawing_canvas, args: {action: save, path: bridge.svg}}
+    expect:
+      ui:
+        - {role: img, name: 绘画画布}
+      files:
+        drawings/bridge.svg: {contains: ['<line', '<path']}
+  - say: 只收起画布，其他作品保留。
+    script:
+      - {tool: drawing_canvas, args: {action: close}}
+    expect:
+      ui:
+        - {role: img, name: 绘画画布, state: hidden}
+        - {text: 旁白.md}
+      files:
+        旁白.md: {contains: [老街的桥边有个渡口。]}
+        drawings/bridge.svg: {contains: ['<path']}
+      unchanged: [reading-demo.pdf]

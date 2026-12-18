@@ -20,7 +20,7 @@
 
 ## 项目文档
 
-[文档导航](docs/README.md) · [产品职责](docs/decisions/003-free-development.md) · [路线图](docs/knowledge-agent-roadmap.md) · [写作插件](plugins/dsh-writing/README.md) · [验收用例](docs/mvp/acceptance.md) · [连接与排障](scripts/dsh_lab/README.md)
+[文档导航](docs/README.md) · [产品职责](docs/decisions/003-free-development.md) · [路线图](docs/knowledge-agent-roadmap.md) · [写作插件](https://github.com/ChosenEcho/write-together) · [验收用例](docs/mvp/acceptance.md) · [连接与排障](scripts/dsh_lab/README.md) · [测试约定](docs/testing.md)
 
 ## 系列项目
 

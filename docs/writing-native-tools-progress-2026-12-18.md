@@ -1,5 +1,7 @@
 # 写作插件原生读写验证记录
 
+本文保留当时的路径和命令。可查阅[迁移前的插件目录](https://github.com/ChosenEcho/try-together/tree/37546f55df5d4dfac60ecbc944203eaa22c1e8b7/plugins)，当前测试入口见[测试约定](testing.md)。
+
 2026-12-18，本地源码和 bundle 已更新。未安装到用户环境，未发布。
 
 ## 工具与使用流程

@@ -2,7 +2,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-bundle = (Path(__file__).resolve().parents[1] / 'plugins/dsh-writing/bundle.js').read_text(encoding='utf8')
+bundle = (Path(__file__).resolve().parents[2] / 'write-together/bundle.js').read_text(encoding='utf8')
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     page = browser.new_page()

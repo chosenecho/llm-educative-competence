@@ -10,20 +10,20 @@
 
 ## 已完成的基础能力
 
-截至 2026-12-16，算力机部署「一起探索」0.5.0。具体行为和限制见[插件说明](../plugins/dsh-explore/README.md)。
+截至 2026-12-16，算力机部署「一起探索」0.5.0。具体行为和限制见[插件说明](https://github.com/ChosenEcho/explore-together/blob/main/README.md)。
 
 | 阶段 | 结果 |
 | --- | --- |
 
 | M1 个人记忆 | 默认开启。保存带时间和来源的原话，后台提出多个候选，后续证据可改变权重。设置中可关闭或删除。 |
-| M2 活动引导 | [通用引导词](../plugins/dsh-explore/guidance.md)随预设加载。用户想尝试时再建议，拒绝后可以转向。 |
+| M2 活动引导 | [通用引导词](https://github.com/ChosenEcho/explore-together/blob/main/guidance.md)随预设加载。用户想尝试时再建议，拒绝后可以转向。 |
 | M3 活动接续 | 同一工作区跨会话查找进展、决定、未决问题和文件引用。按需展开细节。 |
 
 沿用会话和设置入口。独立首页已取消。
 
 ## 写作插件 · W2.5-A 与 W2.5-B
 
-[写作插件说明](../plugins/dsh-writing/README.md) 的本地版本已接入 Harness 原生文件读写，并完成本地测试、合成稿宿主文件工具和 Chromium 长稿验证。尚未安装到算力机。完整 Harness Web / 桌面集成、真实模型自主工具选择待验证。
+[写作插件说明](https://github.com/ChosenEcho/write-together/blob/main/README.md) 的本地版本已接入 Harness 原生文件读写，并完成本地测试、合成稿宿主文件工具和 Chromium 长稿验证。尚未安装到算力机。完整 Harness Web / 桌面集成、真实模型自主工具选择待验证。
 
 写作插件提供文稿状态、定位、高亮、编辑器替换、撤销和重做，并将正文读写交给 Harness 原生工具。局部修改按需读取相关上下文，同时保留分页通读和整篇修改能力。见[写作方案与待验证接口](writing.md)。其他方向的建议顺序见[领域插件约定](domain-plugins.md)。
 

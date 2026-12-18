@@ -11,4 +11,4 @@
 | 核对作品 | 对用户明确提到的工作区相对路径，活动详情可复查文件是否存在。文件内容不会因此自动读入。 |
 | 管理记忆 | 账号菜单 → 设置 → 个人记忆。可展开查看、逐条删除或关闭跨会话记忆。已有会话内容不会撤回。 |
 
-算力机另装有[写作插件](../plugins/dsh-writing/README.md)。本地源码现已接入 Harness 原生 read、edit 和 apply_patch，并同步当前稿件与撤销历史，详见[实施计划](writing-native-tools-plan-2026-12-17.md)及[验证记录](writing-native-tools-progress-2026-12-18.md)。当前部署仍是旧版本，新的自主选工具行为尚未部署验证。当前网关的网页搜索能力及费用未确认。
+算力机另装有[写作插件](https://github.com/ChosenEcho/write-together/blob/main/README.md)。本地源码现已接入 Harness 原生 read、edit 和 apply_patch，并同步当前稿件与撤销历史，详见[实施计划](writing-native-tools-plan-2026-12-17.md)及[验证记录](writing-native-tools-progress-2026-12-18.md)。当前部署仍是旧版本，新的自主选工具行为尚未部署验证。当前网关的网页搜索能力及费用未确认。

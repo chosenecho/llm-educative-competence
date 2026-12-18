@@ -1,6 +1,6 @@
 # 写作插件 · 第一版设计
 
-**状态更新**　[写作插件](../plugins/dsh-writing/README.md) 已接入 Harness 原生 read、edit、write 和 apply_patch，同步编辑器正文、选区及撤销历史。局部修改按需读取上下文，不限制全文通读与整篇改写。本地测试、合成文件工具集成和 Chromium 长稿复验已通过。尚未部署，真实 Harness 宿主及模型自主选工具待验证。下文保留初版设计与待验证项目。沿用[领域插件约定](domain-plugins.md)，单独安装即可写作。装有「一起探索」时，再接入跨会话记忆和活动引导。
+**状态更新**　[写作插件](https://github.com/ChosenEcho/write-together/blob/main/README.md) 已接入 Harness 原生 read、edit、write 和 apply_patch，同步编辑器正文、选区及撤销历史。局部修改按需读取上下文，不限制全文通读与整篇改写。本地测试、合成文件工具集成和 Chromium 长稿复验已通过。尚未部署，真实 Harness 宿主及模型自主选工具待验证。下文保留初版设计与待验证项目。沿用[领域插件约定](domain-plugins.md)，单独安装即可写作。装有「一起探索」时，再接入跨会话记忆和活动引导。
 
 ## 一次完整的写作
 

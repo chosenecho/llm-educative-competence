@@ -2,8 +2,9 @@ import {mkdtempSync,rmSync,appendFileSync,writeFileSync,readFileSync} from 'node
 import assert from 'node:assert/strict'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
-import {instruction,update,candidates,parseResult} from '../plugins/dsh-explore/inference.mjs'
-import {connect} from '../plugins/dsh-explore/store.mjs'
+import {instruction,update,candidates,parseResult} from '../../explore-together/inference.mjs'
+import {createProfile} from '../../explore-together/profiles.mjs'
+import {connect} from '../../explore-together/store.mjs'
 
 const cases={
   study:['我今天早上八点去上课了，困死了。','我课余时间其实挺多的，就是不知道干什么。','我们学院的辅导员又通知开会了。','你误会了，我不是大学生，我是去给大学生上课的兼职老师。'],
@@ -33,6 +34,7 @@ const root=mkdtempSync(join(tmpdir(),'ka-synthetic-'))
 process.env.DSH_HOME=root
 let close,calls=0
 const db=connect({on(_,fn){close=fn}})
+const profile=createProfile(db,'Synthetic').id
 const model='auto/deepseek-v4.1-flash'
 async function ask(input,r) {
   if(calls>=(focused?6:13)) throw Error('limit')
@@ -64,7 +66,7 @@ try{
  for(const [space,texts] of Object.entries(cases)){
   if(focused&&!['practice','change'].includes(space))continue
   for(const [i,text] of texts.entries()){
-   const r={space,source:space+i,time:new Date(Date.UTC(2026,i*2,1)).toISOString(),text}
+   const r={profile,space,source:space+i,time:new Date(Date.UTC(2026,i*2,1)).toISOString(),text}
    if(!live){
      const row=records.get(r.source)
      records.delete(r.source)
@@ -76,21 +78,21 @@ try{
        return JSON.stringify(row.output??{})
      },()=>true)
      assert.equal(asked,!!row.call)
-     const after=candidates(db,space)
+     const after=candidates(db,{profile,space})
      for(const [claim,weight] of Object.entries(expected[r.source])) {
        assert.equal(after.find(c=>c.claim===claim)?.weight,weight,r.source+' '+claim)
      }
      if(space==='other')assert.ok(!after.some(c=>/电竞|游戏/.test(c.claim)))
      if(space==='past')assert.ok(after.every(c=>c.topic==='经历'))
      const saved=db.prepare('SELECT quote FROM notes WHERE source=?').get(r.source)
-     assert.equal(!!saved,!['other1','refuse0'].includes(r.source))
+     assert.equal(saved?.quote,row.saved,r.source)
      console.log(r.source,row.error?'no valid result':asked?'replayed':'skipped')
      continue
    }
    const start=Date.now()
    try{await update(db,r,input=>ask(input,r),()=>true)}catch(e){r.error=e.name==='SyntaxError'?'parse':e.message.slice(0,45)}
    r.ms=Date.now()-start
-   r.after=candidates(db,space)
+   r.after=candidates(db,{profile,space})
    r.saved=db.prepare('SELECT quote FROM notes WHERE source=?').get(r.source)?.quote
    appendFileSync(file,JSON.stringify(r)+'\n')
    console.log(r.source,r.call||'skip',r.error||r.finish||'-',r.ms)
