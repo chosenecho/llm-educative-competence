@@ -26,10 +26,13 @@
 
 | 中文 | English | 仓库或模块 |
 | --- | --- | --- |
+| 一起试试 · 总目录 | Try Together | [try-together](https://github.com/ChosenEcho/try-together) |
 | 一起探索 | Explore Together | [explore-together](https://github.com/ChosenEcho/explore-together) |
 | 一起写作 | Write Together | [write-together](https://github.com/ChosenEcho/write-together) |
 | 一起阅读 | Read Together | [read-together](https://github.com/ChosenEcho/read-together) |
 | 一起画画 | Draw Together | [draw-together](https://github.com/ChosenEcho/draw-together) |
+| 一起查找 · PDF 检索 | Search Together | [search-together](https://github.com/ChosenEcho/search-together) |
+| 插件市场 | Plugin Index | [dsh-plugin-index](https://github.com/ChosenEcho/dsh-plugin-index) |
 | 一起动手 | Make Together | dsh-make |
 | 一起制图 | Map Together | dsh-map |
 
