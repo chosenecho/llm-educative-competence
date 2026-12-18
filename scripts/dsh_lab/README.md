@@ -4,7 +4,7 @@
 
 ## 连接与退出
 
-启动本机 Magpie 网关，双击 [open.cmd](open.cmd)。浏览器打开后保留终端，选择 `work` 和「一起探索 · Explore」。Ctrl+C 断开隧道。远端服务和作品会保留。
+启动本机 Magpie 网关，双击 [open.cmd](open.cmd)。浏览器打开后保留终端，选择 `work` 和「一起探索 · Explore Together」。Ctrl+C 断开隧道。远端服务和作品会保留。
 
 从仓库根目录运行异地入口需要预先配置 `pc-gpu-away`。异地链路尚未复验。
 

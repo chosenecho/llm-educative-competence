@@ -1,4 +1,4 @@
-# 一起阅读 · dsh-reading 0.1.0
+# 一起阅读 · Read Together · dsh-reading 0.1.0
 
 完全独立的 DeepSeek Harness PDF 插件。不依赖写作插件、Explore 或个人记忆。
 

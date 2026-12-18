@@ -1,4 +1,4 @@
-# 地图插件 P0
+# 一起制图 · Map Together · 地图插件 P0
 
 在仓库根目录运行 `node --test plugins/dsh-map/test/*.test.mjs` 做模拟测试。运行 `python plugins/dsh-map/test/iso.py` 在 pc-gpu 的 WSL 实验环境做宿主验证。需要 SSH 和 WSL systemd。脚本使用独立 HOME、DSH_HOME、私有网络和限时服务。仅测试副本用 probe 作为入口，由它挂载和销毁真实 index.mjs。
 
