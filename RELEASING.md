@@ -19,4 +19,4 @@
 
 四张验收卡的能力目标和验收结果尚未定义，`tt.py accept` 目前只负责加载和展示，不调用模型、不判定通过，也没有可执行的真实模型评估条目。因此当前只能执行日常 L0–L1 和发版候选的工程回归；**在四张卡填写并接入实际运行前，真实模型验收这一必跑项尚未完成，骨架本身不能放行发版。**
 
-发版后沿用各插件发布清单检查安装与用户流程；写作见[写作发布清单](https://github.com/ChosenEcho/write-together/blob/main/RELEASING.md)，探索见[探索发布清单](https://github.com/ChosenEcho/explore-together/blob/main/RELEASING.md)。
+发版后沿用各插件发布清单检查安装与用户流程；写作见[写作发布清单](https://github.com/ChosenEcho/write-together/blob/main/RELEASING.md)，记忆与活动见[一起探索 · Explore Together 发布清单](https://github.com/ChosenEcho/explore-together/blob/main/RELEASING.md)。

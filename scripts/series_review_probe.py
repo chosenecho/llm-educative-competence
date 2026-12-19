@@ -16,7 +16,7 @@ with sync_playwright() as p:
     page.on('pageerror', lambda e: errors.append(str(e)))
     root = Path('/mnt/d/Compute/ka-review-20261217')
     bundles = {name: (root / ('dsh-' + name) / 'bundle.js').read_bytes() for name in ('writing', 'reading', 'drawing')}
-    bundles['explore'] = (root / 'dsh-explore' / 'client.js').read_bytes()
+    bundles['explore-together'] = (root / 'dsh-explore-together' / 'client.js').read_bytes()
     def override(route):
         url = route.request.url
         if '/ka-pdf-index' in url:
@@ -41,13 +41,13 @@ with sync_playwright() as p:
     page.get_by_text('Settings', exact=True).last.click()
     page.wait_for_timeout(1000)
     (out / 'settings.txt').write_text(page.locator('body').inner_text(), encoding='utf8')
-    page.get_by_text('个人记忆', exact=True).click()
+    page.get_by_text('一起探索 · Explore Together', exact=True).click()
     page.wait_for_timeout(1500)
     page.screenshot(path=str(out / 'explore-settings.png'))
     (out / 'explore-settings.txt').write_text(page.locator('body').inner_text(), encoding='utf8')
     page.get_by_text('General', exact=True).last.click()
     page.get_by_text('Dark', exact=True).click()
-    page.get_by_text('个人记忆', exact=True).click()
+    page.get_by_text('一起探索 · Explore Together', exact=True).click()
     page.wait_for_timeout(1000)
     page.screenshot(path=str(out / 'explore-dark.png'))
     page.get_by_text('General', exact=True).last.click()

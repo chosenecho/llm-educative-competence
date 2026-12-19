@@ -2,11 +2,11 @@ import {mkdtempSync,rmSync,appendFileSync,writeFileSync,readFileSync} from 'node
 import assert from 'node:assert/strict'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
-import {instruction,update,parseResult} from '../../explore-together/inference.mjs'
-import {createProfile} from '../../explore-together/profiles.mjs'
-import {connect} from '../../explore-together/store.mjs'
+import {instruction,update,parseResult} from '../../dsh-explore-together/inference.mjs'
+import {createProfile} from '../../dsh-explore-together/profiles.mjs'
+import {connect} from '../../dsh-explore-together/store.mjs'
 
-import {search,detail} from '../../explore-together/activities.mjs'
+import {search,detail} from '../../dsh-explore-together/activities.mjs'
 const live=process.argv[2]==='--live'
 const file=process.argv[3]??'results/explore-activities.jsonl'
 if(live)writeFileSync(file,'',{flag:'wx'})
@@ -53,7 +53,7 @@ const cases=[
  '我今天给老街声音纪录片补录了三段环境声，下一步还没决定用哪一段。',
  '把这句话翻译成英语，只给译文：我在桥边等你。',
  '我想试点新东西，但只有十分钟，不想再做老街的事了。']
-const guide=readFileSync(new URL('../../explore-together/guidance.md',import.meta.url),'utf8')
+const guide=readFileSync(new URL('../../dsh-explore-together/guidance.md',import.meta.url),'utf8')
 try{
  for(const [i,text] of cases.entries()){
   const r={text,source:'synthetic-'+i,time:new Date(Date.UTC(2026,0,1+i)).toISOString()}

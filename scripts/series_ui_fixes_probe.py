@@ -19,10 +19,10 @@ with sync_playwright() as p:
   settings();q.get_by_text('General',exact=True).last.click();q.get_by_text(t,exact=True).click();q.get_by_role('button',name='Close',exact=True).last.click()
  def snap(label):
   q.wait_for_timeout(400)
-  if n=='explore' and label not in ('load-error',):q.get_by_role('textbox',name='档案代号').wait_for()
+  if n=='explore-together' and label not in ('load-error',):q.get_by_role('textbox',name='档案代号').wait_for()
   q.screenshot(path=str(out/(n+'-'+label+'.png')))
  try:
-  if n=='explore':
+  if n=='explore-together':
    sample={'profiles':[{'id':'synthetic','name':'合成验收档案 · 长名称显示与换行测试','since':1}],'current':{'id':'synthetic'},'profile':{'id':'synthetic','since':1},'notes':[{'id':'synthetic-note','topic':'合成数据','quote':'仅供界面验收，不是真实个人记忆。','time':0}]}
    calls=[];fail=[True]
    def route(r):
@@ -32,7 +32,7 @@ with sync_playwright() as p:
     if a['action'] in ('off','on'):
      sample['profile']['since']=1 if a['action']=='on' else None;sample['profiles'][0]['since']=sample['profile']['since']
     r.fulfill(content_type='application/json',body=json.dumps(sample))
-   q.route('**/explore/settings',route);settings();q.get_by_text('一起试试 · Try Together',exact=True).click();q.get_by_role('alert').filter(has_text='暂时无法加载').wait_for();snap('load-error')
+   q.route('**/explore-together/settings',route);settings();q.get_by_text('一起探索 · Explore Together',exact=True).click();q.get_by_role('alert').filter(has_text='暂时无法加载').wait_for();snap('load-error')
    fail[0]=False;q.get_by_role('button',name='重试',exact=True).click();q.get_by_role('switch',name='个人记忆').wait_for()
    assert q.get_by_role('button',name='已设为默认').is_disabled()
    q.get_by_role('switch').click();q.wait_for_timeout(150);assert q.get_by_role('switch').get_attribute('aria-checked')=='false'
@@ -42,7 +42,7 @@ with sync_playwright() as p:
    q.get_by_role('button',name='删除',exact=True).click();assert not any(x['action']=='delete' for x in calls);snap('delete-confirm');q.get_by_role('button',name='取消',exact=True).click();assert not any(x['action']=='delete' for x in calls)
    q.get_by_role('button',name='删除',exact=True).click();q.get_by_role('button',name='确认删除',exact=True).click();q.get_by_text('暂无记忆',exact=True).wait_for()
    for t in ['Dark','Light']:
-    q.get_by_text('General',exact=True).last.click();q.get_by_text(t,exact=True).click();q.get_by_text('一起试试 · Try Together',exact=True).click();snap(t);q.set_viewport_size({'width':768,'height':900});snap(t+'-narrow');q.set_viewport_size({'width':1440,'height':900})
+    q.get_by_text('General',exact=True).last.click();q.get_by_text(t,exact=True).click();q.get_by_text('一起探索 · Explore Together',exact=True).click();snap(t);q.set_viewport_size({'width':768,'height':900});snap(t+'-narrow');q.set_viewport_size({'width':1440,'height':900})
   else:
    q.get_by_role('button',name='Open right sidebar',exact=True).click();q.get_by_text({'writing':'写作','drawing':'绘画','reading':'阅读'}[n],exact=True).last.click();q.wait_for_timeout(400)
    if n=='writing':
@@ -64,7 +64,7 @@ with sync_playwright() as p:
    if n=='drawing' and not live:
     canvas=q.get_by_role('img',name='绘画画布');box=canvas.bounding_box();q.mouse.move(box['x']+100,box['y']+100);q.mouse.down();q.mouse.move(box['x']+160,box['y']+130,steps=5);q.mouse.up();q.get_by_role('button',name='文件操作',exact=True).click();q.get_by_role('menuitem',name='新建作品',exact=True).click();q.get_by_role('alertdialog',name='放弃未保存的修改').wait_for();snap('discard-confirm');q.get_by_role('button',name='保留修改').click();assert canvas.locator('[data-id]').count()>0
   assert not errors,errors
-  (out/(n+'-result.json')).write_text(json.dumps({'passed':True,'browserErrors':errors,'settingsData':'browser-stubbed synthetic only' if n=='explore' else None},ensure_ascii=False));print(n,'UI fixes PASS',flush=True)
+  (out/(n+'-result.json')).write_text(json.dumps({'passed':True,'browserErrors':errors,'settingsData':'browser-stubbed synthetic only' if n=='explore-together' else None},ensure_ascii=False));print(n,'UI fixes PASS',flush=True)
  except:
   snap('failure');(out/(n+'-failure.txt')).write_text(q.locator('body').inner_text());raise
  finally:b.close()

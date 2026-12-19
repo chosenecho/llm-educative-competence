@@ -45,7 +45,7 @@ python -B testkit/tt.py test reading --level L3 --case reading-P02-current-page
 
 ### 产品能力验收卡
 
-AI 默认只读[验收卡索引](../tests/acceptance/README.md)和目标卡。四张卡分别是 `WR-01`（写作）、`RD-01`（阅读）、`DR-01`（绘画）、`EX-01`（探索与记忆）。每张卡只放一个插件、一个能力目标和一个验收结果，不使用剧本 DSL，不写内部工具选择要求。
+AI 默认只读[验收卡索引](../tests/acceptance/README.md)和目标卡。四张卡分别是 `WR-01`（写作）、`RD-01`（阅读）、`DR-01`（绘画）、`EX-01`（一起探索 · Explore Together）。每张卡只放一个插件、一个能力目标和一个验收结果，不使用剧本 DSL，不写内部工具选择要求。
 
 ```powershell
 python -B testkit/tt.py accept                 # 列出四张卡和待填项
@@ -104,4 +104,4 @@ python -B testkit/tt.py evaluate EV-01         # 读取已定义的评估
 - 哪些真实模型行为需要重复观察，如何取样、记录和解释；目前只留评估目录与模板，不预设具体问题。
 - 原记忆 A/M、插件交互 P 等草稿是早期设计讨论，不是当前验收基线，也不代表已实现或已通过。新卡片与评估不沿用其中的编号和判定。
 
-实现与设计方向仍见[产品方向](README.md)；当前探索与记忆插件的行为和边界见[一起试试插件说明](https://github.com/ChosenEcho/explore-together/blob/main/README.md)。验证时区分设计目标、离线测试、实际宿主、本人试用与真人研究证据。
+实现与设计方向仍见[产品方向](README.md)；当前「一起探索 · Explore Together」插件的行为和边界见[一起探索 · Explore Together 插件说明](https://github.com/ChosenEcho/explore-together/blob/main/README.md)。验证时区分设计目标、离线测试、实际宿主、本人试用与真人研究证据。

@@ -9,7 +9,7 @@ class AcceptanceLoadingTests(unittest.TestCase):
         cards = matrix.load_acceptance()
         self.assertEqual(
             {card.id: card.plugin for card in cards},
-            {'WR-01': 'writing', 'RD-01': 'reading', 'DR-01': 'drawing', 'EX-01': 'explore'},
+            {'WR-01': 'writing', 'RD-01': 'reading', 'DR-01': 'drawing', 'EX-01': 'explore-together'},
         )
         self.assertTrue(all(card.lane == 'acceptance' for card in cards))
 

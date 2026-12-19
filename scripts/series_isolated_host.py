@@ -12,7 +12,7 @@ LAB = Path('/opt/ka-dsh-lab')
 BASE = LAB / 'home/lab/series-isolated'
 SOURCE = Path('/mnt/d/Compute/ka-review-20261217')
 name = sys.argv[1]
-if name not in {'writing', 'reading', 'drawing', 'explore'}:
+if name not in {'writing', 'reading', 'drawing', 'explore-together'}:
     raise SystemExit('unknown plugin')
 root = BASE / name
 profile = root / 'home/.dsh/profiles/web'

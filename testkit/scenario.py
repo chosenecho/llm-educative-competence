@@ -151,10 +151,10 @@ class Session:
             page.wait_for_timeout(300)
         else:
             raise StepFailed('host page did not reach a session with the default workspace')
-        if name := self.scenario.get('explore_profile'):
+        if name := self.scenario.get('explore_together_profile'):
             profile = page.evaluate("""async name => {
-                const response = await fetch('/explore/settings', {method:'POST',
-                    headers:{'X-Explore-Settings':'1','Content-Type':'application/json'},
+                const response = await fetch('/explore-together/settings', {method:'POST',
+                    headers:{'X-Explore-Together-Settings':'1','Content-Type':'application/json'},
                     body:JSON.stringify({action:'create',name})})
                 if (!response.ok) throw Error('create profile: ' + response.status)
                 return response.json()
@@ -236,7 +236,7 @@ class Session:
         page.wait_for_timeout(300)
 
     def _check_activity(self, page, host, model, record, rule):
-        path = host.home / '.dsh' / 'explore' / 'profiles.sqlite'
+        path = host.home / '.dsh' / 'explore-together' / 'profiles.sqlite'
         deadline = time.monotonic() + (50 if self.level == 'L4' else 5)
         with closing(sqlite3.connect(path.as_uri() + '?mode=ro', uri=True)) as db:
             while True:
@@ -245,7 +245,7 @@ class Session:
                 sessions = db.execute('''SELECT s.session FROM memory_sources s
                     JOIN profiles p ON p.id=s.profile AND p.since IS NOT NULL
                     JOIN session_profiles b ON b.profile=p.id AND b.session=s.session
-                    WHERE p.name=? AND s.processed=1 ORDER BY s.id''', (self.scenario['explore_profile'],)).fetchall()
+                    WHERE p.name=? AND s.processed=1 ORDER BY s.id''', (self.scenario['explore_together_profile'],)).fetchall()
                 if len(sessions) >= rule['sessions']:
                     break
                 if time.monotonic() >= deadline:

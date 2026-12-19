@@ -2,9 +2,9 @@ import {mkdtempSync,rmSync,appendFileSync,writeFileSync,readFileSync} from 'node
 import assert from 'node:assert/strict'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
-import {instruction,update,candidates,parseResult} from '../../explore-together/inference.mjs'
-import {createProfile} from '../../explore-together/profiles.mjs'
-import {connect} from '../../explore-together/store.mjs'
+import {instruction,update,candidates,parseResult} from '../../dsh-explore-together/inference.mjs'
+import {createProfile} from '../../dsh-explore-together/profiles.mjs'
+import {connect} from '../../dsh-explore-together/store.mjs'
 
 const cases={
   study:['我今天早上八点去上课了，困死了。','我课余时间其实挺多的，就是不知道干什么。','我们学院的辅导员又通知开会了。','你误会了，我不是大学生，我是去给大学生上课的兼职老师。'],

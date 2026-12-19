@@ -4,7 +4,7 @@ from pathlib import Path
 source=Path('/mnt/d/Compute/ka-review-20261217')
 profile=Path('/opt/ka-dsh-lab/home/lab/.dsh/profiles/web')
 backup=Path('/opt/ka-dsh-lab/home/lab/series-deploy-backups')/str(time.time_ns())
-names=['writing','reading','drawing','explore']
+names=['writing','reading','drawing','explore-together']
 backup.mkdir(parents=True)
 for name in names:
     target=profile/'node_modules'/('dsh-'+name)

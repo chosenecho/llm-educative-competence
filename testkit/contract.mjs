@@ -32,7 +32,7 @@ const recorded = {
 }
 const ctx = new Proxy(recorded, {get: (target, key) => key in target ? target[key] : stub('ctx.' + String(key))})
 
-// Every entry of this package that the bundle patch loads, e.g. dsh-explore and dsh-explore/agent.
+// Every entry of this package that the bundle patch loads, e.g. dsh-explore-together/runtime.
 const patch = pkg.dsh?.bundle?.patch ? readFileSync(join(dir, pkg.dsh.bundle.patch), 'utf8') : ''
 const entries = new Set(['.'])
 for (const [, ref] of patch.matchAll(/name:\s*['"]?([@\w./-]+)['"]?\s*$/gm)) {

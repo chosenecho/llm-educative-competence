@@ -1,7 +1,7 @@
 ---
 id: EV-XX
 lane: evaluation
-plugin: explore
+plugin: explore-together
 ---
 
 # EV-XX · 待填写

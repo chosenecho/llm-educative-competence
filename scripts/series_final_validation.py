@@ -1,7 +1,7 @@
 from pathlib import Path
 import hashlib,json,subprocess
 S=Path('/mnt/d/Compute/ka-review-20261217');out=S/'evidence/isolated'
-names=['writing','reading','drawing','explore']
+names=['writing','reading','drawing','explore-together']
 def hashes():return {str(p.relative_to(S)):hashlib.sha256(p.read_bytes()).hexdigest() for n in names for p in (S/('dsh-'+n)).iterdir() if p.is_file() and p.suffix in ['.mjs','.js','.json','.yml','.py','.txt']}
 before=hashes()
 commands=[['/opt/ka-dsh-lab/node/bin/node','--test']+[str(p) for n in names for p in sorted((S/('dsh-'+n)).glob('*.test.mjs'))]]

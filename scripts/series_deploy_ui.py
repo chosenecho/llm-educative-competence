@@ -4,7 +4,7 @@ import hashlib,json,shutil,subprocess,time
 source=Path('/mnt/d/Compute/ka-review-20261217')
 profile=Path('/opt/ka-dsh-lab/home/lab/.dsh/profiles/web')
 backup=Path('/opt/ka-dsh-lab/home/lab/series-deploy-backups')/('ui-'+str(time.time_ns()))
-files={'writing':['client.js','bundle.js'],'reading':['ui.mjs','client.js','bundle.js'],'drawing':['ui.mjs','state.mjs','bundle.js'],'explore':['client.js']}
+files={'writing':['client.js','bundle.js'],'reading':['ui.mjs','client.js','bundle.js'],'drawing':['ui.mjs','state.mjs','bundle.js'],'explore-together':['client.js']}
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 records=[]
 for name,paths in files.items():

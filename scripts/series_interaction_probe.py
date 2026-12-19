@@ -6,8 +6,8 @@ with sync_playwright() as p:
  b=p.chromium.launch();q=b.new_page(viewport={'width':1440,'height':900});t=(base/'logs/web.log').read_text().split('18970/?token=')[-1].split()[0];q.goto('http://127.0.0.1:18970/?token='+t,wait_until='networkidle');q.wait_for_timeout(800)
  if q.get_by_text('Continue',exact=True).count():q.get_by_text('Continue',exact=True).click();q.wait_for_timeout(500)
  q.get_by_text('New Session',exact=True).last.click();q.wait_for_timeout(700)
- if n=='explore':
-  q.get_by_role('button',name='Account menu',exact=True).click();q.get_by_text('Settings',exact=True).last.click();q.get_by_text('一起试试 · Try Together',exact=True).click();q.wait_for_timeout(700)
+ if n=='explore-together':
+  q.get_by_role('button',name='Account menu',exact=True).click();q.get_by_text('Settings',exact=True).last.click();q.get_by_text('一起探索 · Explore Together',exact=True).click();q.wait_for_timeout(700)
   q.get_by_placeholder('输入代号').fill('合成隔离档案');q.get_by_role('button',name='新建档案',exact=True).click();q.wait_for_timeout(700)
   if q.get_by_role('button',name='关闭记忆',exact=True).count():q.get_by_role('button',name='关闭记忆',exact=True).click();q.wait_for_timeout(500)
   assert '个人记忆已关闭' in q.locator('body').inner_text()

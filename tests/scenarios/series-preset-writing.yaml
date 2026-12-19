@@ -1,15 +1,14 @@
 id: series-preset-writing
-title: 一起试试组合预设，从提纲连续修订到另写新稿
-plugins: [explore, writing, reading, drawing]
-preset: 一起试试 · Try Together
+title: 官方标准模式组合插件，从提纲连续修订到另写新稿
+plugins: [explore-together, writing, reading, drawing]
 covers: [P01, P02, P03]
 steps:
   - say: 写一份渡口故事提纲，保存为渡口.md，第一行是“渡口”，第二行是“旧桥”，放在旁边。
     script:
       - {tool: writing_editor, args: {action: create, path: 渡口.md, text: "渡口\n旧桥"}}
     expect:
-      system_counts: &rules {"你是「一起试试」的智能伙伴": 1, "写作协作": 1, "阅读协作": 1, "绘画协作": 1, "资料查找": 0, "You are a coding agent": 0}
-      each_offered: &tools [read, edit, grep, writing_editor, reading_document, drawing_canvas, activity_read]
+      system_counts: &rules {"你是「一起探索」的智能伙伴": 0, "写作协作": 1, "阅读协作": 1, "绘画协作": 1, "资料查找": 0, "You are a coding agent": 1}
+      each_offered: &tools [read, edit, grep, writing_editor, reading_document, drawing_canvas, explore_together_recall, explore_together_remember, explore_together_memory]
       ui: [{role: textbox, name: 写作正文, contains: 旧桥}]
   - say: 把提纲里旧桥改成木船。
     script:

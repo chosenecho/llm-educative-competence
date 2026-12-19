@@ -1,6 +1,6 @@
 # 一起试试 · 产品方向、开发导航与研究结论
 
-[Agent 预设与提示词设计规范](agent-preset.md) · [Agent 预设与提示词开发文档](agent-preset-development.md)
+[官方默认预设与个人记忆设计规范](agent-preset.md) · [官方默认预设与个人记忆实现与审查](agent-preset-development.md)
 
 [系列插件与安装](../README.md) · [交互与职责](domain-plugins.md) · [视觉规范](visual-style.md) · [测试与验收](testing.md) · [连接与排障](../scripts/dsh_lab/README.md)
 
@@ -8,10 +8,10 @@
 
 ## 现在做什么
 
-四个独立插件分别负责探索、写作、阅读与绘画。各仓 README 说明用法和限制，[插件索引](https://github.com/ChosenEcho/dsh-plugin-index)列出可安装版本。源码、发布包和算力机可能处于不同版本，判断部署情况时核对目标环境实际加载的包。
+四个独立插件分别负责个人记忆与活动、写作、阅读与绘画。其中「一起探索 · Explore Together」插件不是独立预设：安装并启用后，它自动向官方默认预设注入记忆工具与上下文。各仓 README 说明用法和限制，[插件索引](https://github.com/ChosenEcho/dsh-plugin-index)列出可安装版本。源码、发布包和算力机可能处于不同版本，判断部署情况时核对目标环境实际加载的包。
 
 - **完成一次活动。** 先验证只靠对话能否找到对象、操作、展示、撤销和收起，再验证手动接手后 AI 能否跟上最新状态。写作还要检查原生文件工具、编辑器和撤销历史是否一致。
-- **接续活动。** 个人记忆与活动引导由一起试试负责。当前文件记忆、工具、关闭与删除边界以[一起试试插件说明](https://github.com/ChosenEcho/explore-together/blob/main/README.md)为准。
+- **接续活动。** 「一起探索 · Explore Together」插件负责个人记忆与活动引导：安装并启用后，官方五个默认预设自动获得记忆工具与必需的记忆上下文，用户仍用标准模式等官方预设，无需单独选择。当前文件记忆、工具、关闭与删除边界以[一起探索 · Explore Together 插件说明](https://github.com/ChosenEcho/explore-together/blob/main/README.md)为准。
 - **扩展方向。** [一起动手](../plugins/dsh-make/skills/make-an-idea/SKILL.md)和[一起制图](../plugins/dsh-map/)仍在总仓试验。按实际使用决定是否独立，暂不建设统一首页。
 
 ## 去哪里改

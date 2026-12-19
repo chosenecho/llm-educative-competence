@@ -15,4 +15,6 @@ python -B testkit/tt.py accept WR-01 RD-01     # 读取多张卡
 | WR-01 | writing | `WR-01.md` |
 | RD-01 | reading | `RD-01.md` |
 | DR-01 | drawing | `DR-01.md` |
-| EX-01 | explore | `EX-01.md` |
+| EX-01 | explore-together | `EX-01.md` |
+
+插件列沿用 testkit 键：`explore-together` 对应「一起探索 · Explore Together」插件。

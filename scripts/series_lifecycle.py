@@ -5,7 +5,7 @@ SOURCE=Path('/mnt/d/Compute/ka-review-20261217');BASE=Path('/opt/ka-dsh-lab/home
 import sqlite3
 from contextlib import closing
 def profiles(root):
- db=root/'home/.dsh/explore/profiles.sqlite'
+ db=root/'home/.dsh/explore-together/profiles.sqlite'
  with closing(sqlite3.connect(db.as_uri()+'?mode=ro',uri=True)) as conn:
   rows=conn.execute('SELECT id,name,since,generation FROM profiles ORDER BY id').fetchall()
   assert rows
@@ -14,10 +14,10 @@ results={}
 def host(n,remove=False):
  subprocess.run(['python3',str(SOURCE/'series_isolated_host.py'),n]+(['remove'] if remove else []),check=True)
 def stop(n):subprocess.run(['systemctl','stop','series-review-'+n],check=True)
-for n in ['writing','reading','drawing','explore']:
+for n in ['writing','reading','drawing','explore-together']:
  subprocess.run(['systemctl','stop','series-review-'+n],stderr=subprocess.DEVNULL)
  root=BASE/n
- if n=='explore':before=profiles(root)
+ if n=='explore-together':before=profiles(root)
  files=list((root/'home').glob('*.md'))+list((root/'home').glob('*.svg'))+list((root/'home').glob('*.pdf'))
  hashes={str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
  host(n,True)
@@ -30,7 +30,7 @@ for n in ['writing','reading','drawing','explore']:
  stop(n);assert all(hashlib.sha256(Path(f).read_bytes()).hexdigest()==h for f,h in hashes.items())
  host(n);stop(n);assert all(hashlib.sha256(Path(f).read_bytes()).hexdigest()==h for f,h in hashes.items())
  results[n]={'remove_reinstall_preserves_artifacts':len(hashes),'host_without_plugin':True}
- if n=='explore':
+ if n=='explore-together':
   assert before==profiles(root)
   results[n]['profiles_preserved']=len(before)
  else:assert hashes
