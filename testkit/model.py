@@ -107,7 +107,7 @@ class ModelServer:
             reminder = next((str(m.get('content', '')) for m in reversed(body.get('messages', []))
                              if m.get('role') == 'user' and '<system-reminder>' in str(m.get('content', ''))), '')
             snapshots.append({'step': len(snapshots)+1, 'tools': sorted(filter(None, offered)),
-                              'views': [name for name, label in [('writing', '最近可见文稿快照'),
+                              'views': [name for name, label in [('writing', 'Recent visible writing snapshot'),
                                         ('drawing', '最近可见画布快照'), ('reading', '当前会话的 PDF 阅读位置')]
                                         if label in reminder],
                               'system': {key: system.count(key) for key in self.markers}})
