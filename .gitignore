@@ -6,8 +6,7 @@ __pycache__/
 venv/
 
 # Temporary / smoke test outputs
-results/smoke_records.jsonl
-results/runs/
+results/
 
 # OS / Editor / Local secrets
 .DS_Store
@@ -18,9 +17,3 @@ Thumbs.db
 
 # Local browser snapshots
 .playwright-cli/
-
-# Generated screenshots and reports from earlier UI checks
-/results/ui-audit/
-/results/ui-alignment/
-/results/ui-copy/
-/results/ui-fixes/
