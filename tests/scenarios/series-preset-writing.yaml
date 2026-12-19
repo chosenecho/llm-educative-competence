@@ -7,7 +7,7 @@ steps:
     script:
       - {tool: writing_editor, args: {action: create, path: 渡口.md, text: "渡口\n旧桥"}}
     expect:
-      system_counts: &rules {"你是「一起探索」的智能伙伴": 0, "Writing collaboration": 1, "native-text workspace PDFs": 1, "绘画协作": 1, "资料查找": 0, "You are a coding agent": 1}
+      system_counts: &rules {"你是「一起探索」的智能伙伴": 0, "Writing collaboration": 1, "native-text workspace PDFs": 1, "Drawing: use drawing_canvas": 1, "资料查找": 0, "You are a coding agent": 1}
       each_offered: &tools [read, edit, grep, writing_editor, reading_document, drawing_canvas, explore_together_recall, explore_together_remember, explore_together_memory]
       ui: [{role: textbox, name: 写作正文, contains: 旧桥}]
   - say: 把提纲里旧桥改成木船。
